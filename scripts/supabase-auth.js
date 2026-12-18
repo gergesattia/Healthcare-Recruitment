@@ -181,6 +181,26 @@ if (!supabase) {
     const roleForOAuth = !registerForm.hidden && selectedRole === "employer" ? "employer" : "job_seeker";
     sessionStorage.setItem("medlink_oauth_role", roleForOAuth);
     setBusy(googleAuthButton, true);
+
+    try {
+      const cfg = window.MEDLINK_SUPABASE_CONFIG;
+      if (cfg?.url && cfg?.publishableKey) {
+        const res = await fetch(`${cfg.url.replace(/\/$/, "")}/auth/v1/settings`, {
+          headers: { apikey: cfg.publishableKey },
+        });
+        if (res.ok) {
+          const settings = await res.json();
+          if (settings?.external && !settings.external.google) {
+            setBusy(googleAuthButton, false);
+            showMessage("تسجيل الدخول عبر Google غير مفعّل بعد في لوحة تحكم Supabase (Authentication → Providers → Google). استخدم البريد الإلكتروني وكلمة المرور مؤقتًا أو فعّل Google Provider.", true);
+            return;
+          }
+        }
+      }
+    } catch {
+      // Proceed to signInWithOAuth if settings preflight check fails
+    }
+
     const { error } = await requestAuth(() =>
       supabase.auth.signInWithOAuth({
         provider: "google",
