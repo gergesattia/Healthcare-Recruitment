@@ -1,0 +1,375 @@
+import { supabase } from "./supabase-client.js";
+
+const signInButton = document.querySelector('[data-i18n="btnSignIn"]');
+const registerForm = document.getElementById("registerForm");
+if (!signInButton || !registerForm) {
+  throw new Error("Supabase authentication controls are missing from the sign-in screen.");
+}
+
+const section = signInButton.closest("main") || document.querySelector("main");
+const feedback = document.createElement("div");
+feedback.className = "medlink-auth-feedback";
+feedback.setAttribute("role", "status");
+feedback.setAttribute("aria-live", "polite");
+feedback.style.cssText = "display:none;margin:16px auto;max-width:512px;padding:12px 14px;border-radius:8px;font:14px/1.5 system-ui,sans-serif";
+section.parentElement.insertBefore(feedback, section);
+
+function showMessage(message, isError = false) {
+  feedback.textContent = message;
+  feedback.style.display = "block";
+  feedback.style.color = isError ? "#8f1d16" : "#14532d";
+  feedback.style.background = isError ? "#fff0ee" : "#dcfce7";
+  feedback.style.border = `1px solid ${isError ? "#f2c4bf" : "#b7e4c4"}`;
+}
+
+function normalizeEgyptianPhone(value) {
+  const compact = value.trim().replace(/[^\d+]/g, "");
+  if (!compact) return "";
+  if (compact.startsWith("+")) return compact;
+  if (compact.startsWith("0")) return `+20${compact.slice(1)}`;
+  if (compact.startsWith("20")) return `+${compact}`;
+  return `+20${compact}`;
+}
+
+function setBusy(element, busy) {
+  element.setAttribute("aria-disabled", String(busy));
+  element.style.pointerEvents = busy ? "none" : "";
+  element.style.opacity = busy ? "0.65" : "";
+}
+
+async function requestAuth(operation) {
+  try {
+    return await operation();
+  } catch (error) {
+    return { error };
+  }
+}
+
+async function redirectForAccount(fallbackRole = "job_seeker") {
+  const { data: sessionData, error: sessionError } = await supabase.auth.getUser();
+  if (sessionError) {
+    showMessage(sessionError.message, true);
+    return;
+  }
+  if (!sessionData.user) {
+    showMessage("تم التحقق، لكن لم يتم إنشاء جلسة مستخدم.", true);
+    return;
+  }
+
+  let { data: assignments, error: assignmentError } = await supabase
+    .from("user_roles")
+    .select("role_id")
+    .eq("user_id", sessionData.user.id);
+  if (assignmentError) {
+    showMessage(assignmentError.message, true);
+    return;
+  }
+
+  // Fallback if user signed up before trigger/role assignment ran
+  if (!assignments.length) {
+    await supabase.rpc("ensure_user_account", {
+      requested_role: fallbackRole,
+      lang: document.documentElement.lang === "en" ? "en" : "ar",
+    });
+    const retry = await supabase
+      .from("user_roles")
+      .select("role_id")
+      .eq("user_id", sessionData.user.id);
+    assignments = retry.data || [];
+  }
+
+  if (!assignments.length) {
+    showMessage("لم يتم تعيين دور لهذا الحساب. تواصل مع مسؤول المنصة.", true);
+    return;
+  }
+
+  const { data: roles, error: rolesError } = await supabase
+    .from("roles")
+    .select("name")
+    .in("id", assignments.map((assignment) => assignment.role_id));
+  if (rolesError) {
+    showMessage(rolesError.message, true);
+    return;
+  }
+
+  const accountRoles = roles.map((role) => role.name);
+  const destination = accountRoles.includes("admin")
+    ? "admin-management.html"
+    : accountRoles.includes("employer")
+      ? "employer-dashboard.html"
+      : "profile.html";
+  window.location.href = destination;
+}
+
+if (!supabase) {
+  showMessage("أضف رابط مشروع Supabase والمفتاح العام في scripts/supabase-config.js لتفعيل تسجيل الدخول.", true);
+} else {
+  let migrationError;
+  try {
+    const { error: schemaError } = await supabase.from("specialties").select("id").limit(1);
+    if (schemaError) {
+      migrationError = schemaError;
+    } else {
+      const { error: securityError } = await supabase.rpc("is_verified_employer");
+      migrationError = securityError;
+    }
+  } catch (error) {
+    migrationError = error;
+  }
+
+  if (migrationError) {
+    showMessage(`تعذّر التحقق من إعداد قاعدة البيانات في Supabase: ${migrationError.message || migrationError}`, true);
+  } else {
+    const identifier = document.querySelector('#signInForm input[type="text"]');
+    const password = document.getElementById("loginPassword");
+    const firstNameInput = document.getElementById("regFirstName");
+    const lastNameInput = document.getElementById("regLastName");
+    const emailInput = document.getElementById("regEmail") || registerForm.querySelector('input[type="email"]');
+    const regPasswordInput = document.getElementById("regPassword");
+    const phoneInput = document.getElementById("regPhone") || registerForm.querySelector('input[type="tel"]');
+    const otpInput = document.querySelector("#otpPanel input");
+    const verifyLink = document.querySelector('#otpPanel a[href="profile.html"]');
+    const sendOtpButton = document.getElementById("sendOtpBtn");
+    const resendOtpButton = document.getElementById("resendOtpBtn");
+
+    if (!identifier || !password || !emailInput || !otpInput || !verifyLink || !sendOtpButton || !resendOtpButton) {
+      throw new Error("The sign-in screen is missing a required authentication field.");
+    }
+
+    // If already signed in, show quick banner
+    const { data: existingSession } = await supabase.auth.getSession();
+    if (existingSession?.session?.user) {
+      const info = document.createElement("div");
+      info.className = "mb-3 flex items-center justify-between gap-2 text-sm";
+      info.textContent = `Signed in as ${existingSession.session.user.email || existingSession.session.user.phone}. `;
+      const goBtn = document.createElement("button");
+      goBtn.type = "button";
+      goBtn.className = "underline font-semibold text-light-primary";
+      goBtn.textContent = "Go to Dashboard →";
+      goBtn.addEventListener("click", () => redirectForAccount());
+      const outBtn = document.createElement("button");
+      outBtn.type = "button";
+      outBtn.className = "underline text-light-error ml-2";
+      outBtn.textContent = "Sign out";
+      outBtn.addEventListener("click", async () => {
+        await supabase.auth.signOut();
+        window.location.reload();
+      });
+      showMessage(`أنت مسجل الدخول حاليًا باسم ${existingSession.session.user.email || existingSession.session.user.phone}`);
+      feedback.append(" ", goBtn, " ", outBtn);
+    }
+
+    signInButton.addEventListener("click", async (event) => {
+      event.preventDefault();
+      const value = identifier.value.trim();
+      if (!value || !password.value) {
+        showMessage("أدخل البريد الإلكتروني أو رقم الهاتف وكلمة المرور.", true);
+        return;
+      }
+
+      setBusy(signInButton, true);
+      const credentials = value.includes("@")
+        ? { email: value, password: password.value }
+        : { phone: normalizeEgyptianPhone(value), password: password.value };
+      const { error } = await requestAuth(() => supabase.auth.signInWithPassword(credentials));
+      setBusy(signInButton, false);
+      if (error) {
+        showMessage(error.message, true);
+        return;
+      }
+      await redirectForAccount();
+    });
+
+    let otpRequestInFlight = false;
+    let otpCooldownTimer;
+    let lastSignupMode = "signup";
+    const otpButtons = [sendOtpButton, resendOtpButton];
+    const baseOtpLabels = new Map(otpButtons.map((button) => [button, button.textContent]));
+
+    function startOtpCooldown(seconds) {
+      window.clearInterval(otpCooldownTimer);
+      const expiresAt = Date.now() + seconds * 1000;
+      otpButtons.forEach((button) => { button.disabled = true; });
+      const updateCountdown = () => {
+        const remaining = Math.max(0, Math.ceil((expiresAt - Date.now()) / 1000));
+        otpButtons.forEach((button) => {
+          button.textContent = remaining
+            ? `${baseOtpLabels.get(button)} (${remaining}s)`
+            : baseOtpLabels.get(button);
+          button.disabled = remaining > 0;
+        });
+        if (!remaining) window.clearInterval(otpCooldownTimer);
+      };
+      updateCountdown();
+      otpCooldownTimer = window.setInterval(updateCountdown, 1000);
+    }
+
+    function isRateLimitError(error) {
+      const details = `${error?.message || ""} ${error?.code || ""}`.toLowerCase();
+      return error?.status === 429 || details.includes("rate limit") || details.includes("too many requests");
+    }
+
+    function showOtpRateLimitMessage() {
+      const isArabic = document.documentElement.lang === "ar";
+      const message = isArabic
+        ? "وصل المشروع إلى حد إرسال البريد في Supabase (رسالتان في الساعة بالخدمة الافتراضية). انتظر تجدد الحد أو أعد إعداد SMTP مخصصًا في Authentication → SMTP Settings، أو فعّل Confirm Email = OFF للتجربة المباشرة."
+        : "Supabase's built-in email limit (2 emails/hour) was reached. Wait for quota reset, configure custom SMTP in Authentication → SMTP Settings, or toggle Confirm Email off in Supabase Auth settings for instant sign-up.";
+      showMessage(message, true);
+    }
+
+    async function handleRegister(event) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      if (otpRequestInFlight) return;
+
+      const email = emailInput.value.trim();
+      const pw = regPasswordInput ? regPasswordInput.value : "";
+      const phone = phoneInput ? normalizeEgyptianPhone(phoneInput.value) : "";
+      const firstName = firstNameInput ? firstNameInput.value.trim() : "";
+      const lastName = lastNameInput ? lastNameInput.value.trim() : "";
+
+      if (!email) {
+        showMessage("أدخل بريدًا إلكترونيًا صالحًا للتسجيل.", true);
+        return;
+      }
+      if (regPasswordInput && pw.length < 8) {
+        showMessage("كلمة المرور يجب أن تكون 8 أحرف على الأقل.", true);
+        return;
+      }
+
+      const selectedRole = document.querySelector(".role-pick-btn.border-light-primary")?.dataset.rolePick;
+      const role = selectedRole === "employer" ? "employer" : "job_seeker";
+      const userData = {
+        role,
+        preferred_language: document.documentElement.lang === "en" ? "en" : "ar",
+        first_name: firstName,
+        last_name: lastName,
+        phone: phone || undefined,
+      };
+
+      otpRequestInFlight = true;
+      otpButtons.forEach((button) => setBusy(button, true));
+
+      const result = await requestAuth(() =>
+        supabase.auth.signUp({
+          email,
+          password: pw,
+          options: {
+            data: userData,
+            emailRedirectTo: `${window.location.origin}/sign-in.html`,
+          },
+        }));
+
+      otpRequestInFlight = false;
+      otpButtons.forEach((button) => setBusy(button, false));
+
+      if (result.error) {
+        if (isRateLimitError(result.error)) {
+          startOtpCooldown(60);
+          showOtpRateLimitMessage();
+        } else {
+          showMessage(result.error.message, true);
+        }
+        return;
+      }
+
+      // If autoconfirm is enabled, session is created immediately!
+      if (result.data?.session) {
+        if (role === "job_seeker" && firstName && lastName && result.data.user) {
+          await supabase.from("job_seeker_profiles").upsert({
+            user_id: result.data.user.id,
+            first_name: firstName,
+            last_name: lastName,
+          }, { onConflict: "user_id" });
+        }
+        await redirectForAccount(role);
+        return;
+      }
+
+      lastSignupMode = "signup";
+      registerForm.hidden = true;
+      document.getElementById("otpPanel").hidden = false;
+      showMessage("تم إنشاء الحساب! تحقق من بريدك الإلكتروني واضغط رابط التفعيل أو أدخل رمز التحقق المكوّن من 6 أرقام.");
+      startOtpCooldown(60);
+    }
+
+    async function resendCode(event) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      if (otpRequestInFlight) return;
+      const email = emailInput.value.trim();
+      if (!email) {
+        showMessage("أدخل بريدك الإلكتروني أولاً.", true);
+        return;
+      }
+      otpRequestInFlight = true;
+      otpButtons.forEach((button) => setBusy(button, true));
+      const result = await requestAuth(() =>
+        supabase.auth.resend({ type: "signup", email }));
+      otpRequestInFlight = false;
+      otpButtons.forEach((button) => setBusy(button, false));
+      if (result.error) {
+        if (isRateLimitError(result.error)) {
+          startOtpCooldown(60);
+          showOtpRateLimitMessage();
+        } else {
+          showMessage(result.error.message, true);
+        }
+        return;
+      }
+      showMessage("أُعيد إرسال رمز التحقق إلى بريدك الإلكتروني.");
+      startOtpCooldown(60);
+    }
+
+    sendOtpButton.addEventListener("click", handleRegister, { capture: true });
+    resendOtpButton.addEventListener("click", resendCode, { capture: true });
+
+    verifyLink.addEventListener("click", async (event) => {
+      event.preventDefault();
+      const token = otpInput.value.trim();
+      if (!/^\d{6}$/.test(token)) {
+        showMessage("أدخل رمز التحقق المكوّن من 6 أرقام.", true);
+        return;
+      }
+
+      const email = emailInput.value.trim();
+      const selectedRole = document.querySelector(".role-pick-btn.border-light-primary")?.dataset.rolePick;
+      const role = selectedRole === "employer" ? "employer" : "job_seeker";
+
+      let result = await requestAuth(() =>
+        supabase.auth.verifyOtp({ email, token, type: lastSignupMode === "signup" ? "signup" : "email" }));
+      if (result.error && lastSignupMode === "signup") {
+        result = await requestAuth(() => supabase.auth.verifyOtp({ email, token, type: "email" }));
+      }
+      if (result.error) {
+        showMessage(result.error.message, true);
+        return;
+      }
+
+      const firstName = firstNameInput ? firstNameInput.value.trim() : "";
+      const lastName = lastNameInput ? lastNameInput.value.trim() : "";
+      if (role === "job_seeker" && firstName && lastName && result.data?.user) {
+        await supabase.from("job_seeker_profiles").upsert({
+          user_id: result.data.user.id,
+          first_name: firstName,
+          last_name: lastName,
+        }, { onConflict: "user_id" });
+      }
+      await redirectForAccount(role);
+    });
+
+    const forgotPassword = document.querySelector('[data-i18n="forgotPw"]');
+    forgotPassword?.addEventListener("click", async (event) => {
+      event.preventDefault();
+      const value = identifier.value.trim();
+      if (!value.includes("@")) {
+        showMessage("أدخل بريدك الإلكتروني لاستعادة كلمة المرور.", true);
+        return;
+      }
+      const { error } = await requestAuth(() => supabase.auth.resetPasswordForEmail(value, {
+        redirectTo: `${window.location.origin}/sign-in.html`,
+      }));
+      showMessage(error ? error.message : "تم إرسال رابط إعادة تعيين كلمة المرور.");
+    });
+  }
+}

@@ -1,0 +1,516 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ICU Specialist Physician — As-Salam International Hospital | MedLink Egypt</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D97706',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#005454',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0D6E6E',
+        'light-on-primary-container': '#9DEDEC',
+        'light-secondary': '#904D00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FE932C',
+        'light-on-secondary-container': '#663500',
+        'light-tertiary': '#743C1D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#915332',
+        'light-on-tertiary-container': '#FFD8C6',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FAF9',
+        'light-on-background': '#181C1C',
+        'light-surface': '#F7FAF9',
+        'light-surface-dim': '#D7DBDA',
+        'light-surface-bright': '#F7FAF9',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F3',
+        'light-surface-container': '#EBEEEE',
+        'light-surface-container-high': '#E6E9E8',
+        'light-surface-container-highest': '#E0E3E2',
+        'light-on-surface': '#181C1C',
+        'light-surface-variant': '#DAE5E4',
+        'light-on-surface-variant': '#3E4948',
+        'light-outline': '#6E7979',
+        'light-outline-variant': '#BEC9C8',
+        'light-inverse-surface': '#2D3131',
+        'light-inverse-on-surface': '#EEF1F0',
+        'light-inverse-primary': '#84D4D3',
+        'dark-primary': '#84D4D3',
+        'dark-on-primary': '#003737',
+        'dark-primary-container': '#0D6E6E',
+        'dark-on-primary-container': '#9DEDEC',
+        'dark-secondary': '#FFB77D',
+        'dark-on-secondary': '#4D2600',
+        'dark-secondary-container': '#D97707',
+        'dark-on-secondary-container': '#3C1C00',
+        'dark-tertiary': '#FFB692',
+        'dark-on-tertiary': '#532205',
+        'dark-tertiary-container': '#915332',
+        'dark-on-tertiary-container': '#FFD8C6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101414',
+        'dark-on-background': '#E0E3E2',
+        'dark-surface': '#101414',
+        'dark-surface-dim': '#101414',
+        'dark-surface-bright': '#363A3A',
+        'dark-surface-container-lowest': '#0B0F0F',
+        'dark-surface-container-low': '#181C1C',
+        'dark-surface-container': '#1C2020',
+        'dark-surface-container-high': '#272B2B',
+        'dark-surface-container-highest': '#313635',
+        'dark-on-surface': '#E0E3E2',
+        'dark-surface-variant': '#3E4948',
+        'dark-on-surface-variant': '#BEC9C8',
+        'dark-outline': '#889392',
+        'dark-outline-variant': '#3E4948',
+        'dark-inverse-surface': '#E0E3E2',
+        'dark-inverse-on-surface': '#2D3131',
+        'dark-inverse-primary': '#016A6A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    html[dir="rtl"] body { font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif; }
+  </style>
+  <link rel="stylesheet" href="styles/app.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Navigation (identical shell to MedLinkEgyptLanding) -->
+  <header class="bg-light-surface-container-lowest border-b border-light-outline-variant sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-gutter-md sm:px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm sm:gap-gutter-lg">
+      <a href="index.html" class="flex items-center gap-gutter-sm shrink-0">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-primary text-light-on-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">medical_services</span>
+        </span>
+        <span class="font-headline text-title-lg text-light-on-surface" data-i18n="brand" data-design-text-token="title-lg">MedLink Egypt</span>
+      </a>
+
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-xl">
+        <a href="index.html#jobs" class="font-label text-label-lg text-light-primary hover:text-light-primary-container transition-colors duration-state-change" data-i18n="navJobs" data-design-text-token="label-lg">Browse Jobs</a>
+        <a href="index.html#organizations" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change" data-i18n="navOrgs" data-design-text-token="label-lg">Organizations</a>
+        <a href="index.html#two-way" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change" data-i18n="navEmployers" data-design-text-token="label-lg">For Employers</a>
+        <a href="index.html#sectors" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change" data-i18n="navSectors" data-design-text-token="label-lg">Specialties</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button id="langToggleBtn" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center gap-gutter-xs bg-light-surface-container-low text-light-on-surface border border-light-outline-variant px-gutter-sm sm:px-gutter-md py-gutter-sm rounded-full font-label text-label-md hover:bg-light-surface-variant transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">translate</span>
+          <span id="langToggleLabel" data-design-text-token="label-md">العربية</span>
+        </button>
+
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm bg-light-surface-container-lowest text-light-primary border border-light-outline px-gutter-md py-gutter-sm rounded font-label text-label-lg hover:bg-light-surface-variant transition-colors duration-state-change">
+          <span data-i18n="signIn" data-design-text-token="label-lg">Sign In</span>
+        </button>
+
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary px-gutter-md sm:px-gutter-lg py-gutter-sm rounded font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+          <span data-i18n="register" data-design-text-token="label-lg">Create Account</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md sm:px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+    <!-- Contextual Breadcrumb / Back Link -->
+    <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-sm">
+      <a href="index.html#jobs" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:text-light-primary-container transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        <span data-i18n="backLink" data-design-text-token="label-lg">Back to Browse Jobs</span>
+      </a>
+    </nav>
+
+    <!-- Job Header Card -->
+    <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">verified</span>
+              <span data-i18n="verifiedOrg" data-design-text-token="label-sm">Verified Organization</span>
+            </span>
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Medicine &amp; Doctors • Critical Care</span>
+          </div>
+
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="headline" data-design-text-token="headline-lg" data-i18n="jobTitle" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">ICU Specialist Physician</h1>
+
+          <p class="font-body text-body-lg text-light-on-surface-variant" data-i18n="orgLocation" data-design-text-token="body-lg">
+            As-Salam International Hospital • Maadi, Cairo
+          </p>
+        </div>
+
+        <!-- Key Actions Row -->
+        <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+          <button id="saveRoleBtn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm bg-light-surface-container-lowest text-light-primary border border-light-outline px-gutter-md py-gutter-sm rounded font-label text-label-lg hover:bg-light-surface-variant transition-colors duration-state-change">
+            <span id="saveRoleIcon" class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark_border</span>
+            <span id="saveRoleText" data-design-text-token="label-lg">Save Role</span>
+          </button>
+
+          <button id="shareRoleBtn" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center gap-gutter-sm bg-light-surface-container-low text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-sm rounded font-label text-label-lg hover:bg-light-surface-variant transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">share</span>
+            <span id="shareRoleText" data-design-text-token="label-lg">Share</span>
+          </button>
+
+          <a href="#apply-panel" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm rounded font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+            <span data-i18n="applyAction" data-design-text-token="label-lg">Apply Now</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Key Attributes Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface-variant" data-i18n="attrSalary" data-design-text-token="label-md">Monthly Compensation</span>
+          <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">35,000 – 45,000 EGP</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface-variant" data-i18n="attrType" data-design-text-token="label-md">Employment Type</span>
+          <span class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Full-time (On-site)</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface-variant" data-i18n="attrVacancies" data-design-text-token="label-md">Openings</span>
+          <span class="font-body text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">2 vacancies</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface-variant" data-i18n="attrDeadline" data-design-text-token="label-md">Application Deadline</span>
+          <span class="font-body text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">30 Dec 2026</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main 2-Column Content -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+      <!-- Left Column: Full Job Specification -->
+      <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+        <!-- Role Description -->
+        <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-i18n="secOverview" data-design-text-token="headline-md">Role overview &amp; clinical responsibilities</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
+            As-Salam International Hospital is seeking two dedicated Intensive Care Unit (ICU) Specialist Physicians to join our 28-bed multidisciplinary critical care unit in Maadi, Cairo. You will work alongside senior consultants, clinical pharmacists, and critical care nurses to deliver evidence-based acute care.
+          </p>
+          <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface-variant list-disc pl-5">
+            <li>Manage critically ill medical and post-surgical patients, including invasive and non-invasive mechanical ventilation.</li>
+            <li>Lead daily multidisciplinary ICU rounds, family updates, and handover briefings with nursing and pharmacy teams.</li>
+            <li>Perform bedside procedures including central venous cannulation, arterial line placement, intubation, and point-of-care ultrasound.</li>
+            <li>Participate in a structured 24-hour on-call rotation (8–10 shifts per month) with dedicated rest days.</li>
+          </ul>
+        </section>
+
+        <!-- Qualifications & Required Skills -->
+        <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-i18n="secQuals" data-design-text-token="headline-md">Required qualifications &amp; skills</h2>
+          <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface-variant list-disc pl-5">
+            <li>MBBCh plus Master&#39;s degree (M.Sc.) or Doctorate (MD) in Critical Care Medicine, Anesthesia, or Internal Medicine.</li>
+            <li>Minimum 3 years of post-Master&#39;s clinical experience in a tertiary hospital ICU setting.</li>
+            <li>Active registration with the Egyptian Medical Syndicate and valid Specialist practice license.</li>
+            <li>Current ACLS and BLS certification; fluent Arabic and strong clinical English documentation.</li>
+          </ul>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-sm">
+            <span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Mechanical Ventilation</span>
+            <span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Hemodynamic Monitoring</span>
+            <span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface" data-design-text-token="label-md">ACLS / BLS</span>
+            <span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Point-of-Care Ultrasound</span>
+          </div>
+        </section>
+
+        <!-- Compensation & Benefits -->
+        <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-i18n="secBenefits" data-design-text-token="headline-md">Compensation &amp; benefits</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="bg-light-surface-container-low rounded p-gutter-md flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary" aria-hidden="true">payments</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Transparent Base + Shift Pay</span>
+                <span class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">35,000 – 45,000 EGP monthly plus extra shift allowance.</span>
+              </div>
+            </div>
+            <div class="bg-light-surface-container-low rounded p-gutter-md flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary" aria-hidden="true">health_and_safety</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Comprehensive Medical Coverage</span>
+                <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Full hospital health insurance for physician and immediate family.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column: Quick Apply & Organization Summary -->
+      <aside class="lg:col-span-4 flex flex-col gap-gutter-lg">
+        <!-- Interactive Quick Apply Card -->
+        <section id="apply-panel" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-title-lg text-light-on-surface" data-i18n="applyCardTitle" data-design-text-token="title-lg">Submit your application</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-i18n="applyCardSub" data-design-text-token="body-md">Your verified profile and CV will be shared directly with the hospital&#39;s medical recruitment team.</p>
+          </div>
+
+          <form id="applyForm" class="flex flex-col gap-gutter-md" onsubmit="return false;">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Attached CV</span>
+              <select id="applicationCv" required class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option value="">Select an uploaded CV</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Cover letter (optional)</span>
+              <textarea id="applicationCoverLetter" rows="4" placeholder="Briefly highlight your experience and availability to start..." class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary"></textarea>
+            </label>
+
+            <button id="submitApplicationBtn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm rounded font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+              <span data-i18n="submitApp" data-design-text-token="label-lg">Submit Application</span>
+            </button>
+          </form>
+
+          <div id="applySuccessBanner" hidden class="bg-success-container text-on-success-container rounded p-gutter-md flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">check_circle</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Application submitted</span>
+              <span class="font-body text-body-md" data-design-text-token="body-md">Status: Applied • Track progress anytime in your Job Seeker Dashboard.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Organization Card -->
+        <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">As-Salam International Hospital</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Tertiary Hospital • Maadi, Cairo</p>
+            </div>
+            <span class="inline-flex items-center gap-gutter-xs bg-success-container text-on-success-container px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm shrink-0">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">verified</span>
+              <span data-design-text-token="label-sm">Verified</span>
+            </span>
+          </header>
+
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            JCI-accredited multi-specialty hospital on Corniche El Nil, Maadi, serving patients across Greater Cairo with 300+ beds and 14 active openings on MedLink Egypt.
+          </p>
+
+          <div class="flex items-center justify-between gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
+            <a href="index.html#organizations" class="font-label text-label-lg text-light-primary hover:text-light-primary-container" data-design-text-token="label-lg">View Organization</a>
+            <button type="button" class="font-label text-label-md text-light-on-surface-variant hover:text-light-error transition-colors duration-state-change" data-design-text-token="label-md">Report listing</button>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Footer (identical shell to MedLinkEgyptLanding) -->
+  <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant py-gutter-xl mt-section">
+    <div class="max-w-7xl mx-auto px-page-margin flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">MedLink Egypt • ميدلينك مصر</span>
+        <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Free, bilingual healthcare recruitment across Egypt.</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-gutter-lg">
+        <a href="index.html#jobs" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary" data-design-text-token="label-md">Browse Jobs</a>
+        <a href="index.html#organizations" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary" data-design-text-token="label-md">Organizations</a>
+        <a href="#top" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary" data-design-text-token="label-md">Privacy Policy</a>
+        <a href="#top" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary" data-design-text-token="label-md">Terms &amp; Conditions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Save Role toggle
+      const saveBtn = document.getElementById('saveRoleBtn');
+      const saveIcon = document.getElementById('saveRoleIcon');
+      const saveText = document.getElementById('saveRoleText');
+      let isSaved = false;
+
+      saveBtn.addEventListener('click', () => {
+        isSaved = !isSaved;
+        saveIcon.textContent = isSaved ? 'bookmark' : 'bookmark_border';
+        saveIcon.style.fontVariationSettings = isSaved ? "'FILL' 1" : "'FILL' 0";
+        const isAr = document.documentElement.getAttribute('lang') === 'ar';
+        saveText.textContent = isSaved ? (isAr ? 'تم الحفظ' : 'Saved') : (isAr ? 'حفظ الوظيفة' : 'Save Role');
+      });
+
+      // Share feedback
+      const shareBtn = document.getElementById('shareRoleBtn');
+      const shareText = document.getElementById('shareRoleText');
+      shareBtn.addEventListener('click', () => {
+        const isAr = document.documentElement.getAttribute('lang') === 'ar';
+        shareText.textContent = isAr ? 'تم نسخ الرابط' : 'Link Copied';
+        setTimeout(() => {
+          shareText.textContent = document.documentElement.getAttribute('lang') === 'ar' ? 'مشاركة' : 'Share';
+        }, 2000);
+      });
+
+      // Quick Apply submission is handled by scripts/supabase-screen-data.js
+
+      // EN / AR Language & RTL Switcher
+      const i18n = {
+        en: {
+          brand: 'MedLink Egypt',
+          navJobs: 'Browse Jobs',
+          navOrgs: 'Organizations',
+          navEmployers: 'For Employers',
+          navSectors: 'Specialties',
+          signIn: 'Sign In',
+          register: 'Create Account',
+          backLink: 'Back to Browse Jobs',
+          verifiedOrg: 'Verified Organization',
+          jobTitle: 'ICU Specialist Physician',
+          orgLocation: 'As-Salam International Hospital • Maadi, Cairo',
+          applyAction: 'Apply Now',
+          attrSalary: 'Monthly Compensation',
+          attrType: 'Employment Type',
+          attrVacancies: 'Openings',
+          attrDeadline: 'Application Deadline',
+          secOverview: 'Role overview & clinical responsibilities',
+          secQuals: 'Required qualifications & skills',
+          secBenefits: 'Compensation & benefits',
+          applyCardTitle: 'Submit your application',
+          applyCardSub: "Your verified profile and CV will be shared directly with the hospital's medical recruitment team.",
+          submitApp: 'Submit Application',
+          toggleLabel: 'العربية'
+        },
+        ar: {
+          brand: 'ميدلينك مصر',
+          navJobs: 'تصفح الوظائف',
+          navOrgs: 'المؤسسات الطبية',
+          navEmployers: 'لأصحاب العمل',
+          navSectors: 'التخصصات',
+          signIn: 'تسجيل الدخول',
+          register: 'إنشاء حساب',
+          backLink: 'العودة إلى الوظائف',
+          verifiedOrg: 'جهة طبية موثقة',
+          jobTitle: 'أخصائي عناية مركزة',
+          orgLocation: 'مستشفى السلام الدولي • المعادي، القاهرة',
+          applyAction: 'تقديم الآن',
+          attrSalary: 'الراتب الشهري',
+          attrType: 'نوع العمل',
+          attrVacancies: 'الوظائف المتاحة',
+          attrDeadline: 'آخر موعد للتقديم',
+          secOverview: 'نظرة عامة والمسؤوليات الطبية',
+          secQuals: 'المؤهلات والمهارات المطلوبة',
+          secBenefits: 'الراتب والمزايا',
+          applyCardTitle: 'تقديم طلب التوظيف',
+          applyCardSub: 'سيتم مشاركة ملفك الطبي الموثق والسيرة الذاتية مباشرة مع فريق التوظيف بالمستشفى.',
+          submitApp: 'إرسال الطلب',
+          toggleLabel: 'English'
+        }
+      };
+
+      document.getElementById('langToggleBtn').addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('lang') === 'ar' ? 'ar' : 'en';
+        const next = current === 'en' ? 'ar' : 'en';
+        document.documentElement.setAttribute('lang', next);
+        document.documentElement.setAttribute('dir', next === 'ar' ? 'rtl' : 'ltr');
+        const dict = i18n[next];
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key]) el.textContent = dict[key];
+        });
+        document.getElementById('langToggleLabel').textContent = dict.toggleLabel;
+        saveText.textContent = isSaved ? (next === 'ar' ? 'تم الحفظ' : 'Saved') : (next === 'ar' ? 'حفظ الوظيفة' : 'Save Role');
+        shareText.textContent = next === 'ar' ? 'مشاركة' : 'Share';
+      });
+    })();
+  </script>
+
+
+<script src="scripts/supabase-config.js"></script>
+<script type="module" src="scripts/supabase-screen-data.js"></script>
+<script src="scripts/app.js"></script></body></html>

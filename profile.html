@@ -1,0 +1,524 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Seeker Profile &amp; CV Manager — MedLink Egypt</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D97706',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#005454',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0D6E6E',
+        'light-on-primary-container': '#9DEDEC',
+        'light-secondary': '#904D00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FE932C',
+        'light-on-secondary-container': '#663500',
+        'light-tertiary': '#743C1D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#915332',
+        'light-on-tertiary-container': '#FFD8C6',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FAF9',
+        'light-on-background': '#181C1C',
+        'light-surface': '#F7FAF9',
+        'light-surface-dim': '#D7DBDA',
+        'light-surface-bright': '#F7FAF9',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F3',
+        'light-surface-container': '#EBEEEE',
+        'light-surface-container-high': '#E6E9E8',
+        'light-surface-container-highest': '#E0E3E2',
+        'light-on-surface': '#181C1C',
+        'light-surface-variant': '#DAE5E4',
+        'light-on-surface-variant': '#3E4948',
+        'light-outline': '#6E7979',
+        'light-outline-variant': '#BEC9C8',
+        'light-inverse-surface': '#2D3131',
+        'light-inverse-on-surface': '#EEF1F0',
+        'light-inverse-primary': '#84D4D3',
+        'dark-primary': '#84D4D3',
+        'dark-on-primary': '#003737',
+        'dark-primary-container': '#0D6E6E',
+        'dark-on-primary-container': '#9DEDEC',
+        'dark-secondary': '#FFB77D',
+        'dark-on-secondary': '#4D2600',
+        'dark-secondary-container': '#D97707',
+        'dark-on-secondary-container': '#3C1C00',
+        'dark-tertiary': '#FFB692',
+        'dark-on-tertiary': '#532205',
+        'dark-tertiary-container': '#915332',
+        'dark-on-tertiary-container': '#FFD8C6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101414',
+        'dark-on-background': '#E0E3E2',
+        'dark-surface': '#101414',
+        'dark-surface-dim': '#101414',
+        'dark-surface-bright': '#363A3A',
+        'dark-surface-container-lowest': '#0B0F0F',
+        'dark-surface-container-low': '#181C1C',
+        'dark-surface-container': '#1C2020',
+        'dark-surface-container-high': '#272B2B',
+        'dark-surface-container-highest': '#313635',
+        'dark-on-surface': '#E0E3E2',
+        'dark-surface-variant': '#3E4948',
+        'dark-on-surface-variant': '#BEC9C8',
+        'dark-outline': '#889392',
+        'dark-outline-variant': '#3E4948',
+        'dark-inverse-surface': '#E0E3E2',
+        'dark-inverse-on-surface': '#2D3131',
+        'dark-inverse-primary': '#016A6A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    html[dir="rtl"] body { font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif; }
+  </style>
+  <link rel="stylesheet" href="styles/app.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Dashboard Header -->
+  <header class="bg-light-surface-container-lowest border-b border-light-outline-variant sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-gutter-md sm:px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm sm:gap-gutter-lg">
+      <div class="flex items-center gap-gutter-md">
+        <a href="index.html" class="flex items-center gap-gutter-sm shrink-0">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-primary text-light-on-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">medical_services</span>
+          </span>
+          <span class="font-headline text-title-lg text-light-on-surface" data-i18n="brand" data-design-text-token="title-lg">MedLink Egypt</span>
+        </a>
+        <span class="hidden sm:inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm" data-i18n="portalBadge" data-design-text-token="label-sm">Job Seeker Portal</span>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button id="langToggleBtn" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center gap-gutter-xs bg-light-surface-container-low text-light-on-surface border border-light-outline-variant px-gutter-sm sm:px-gutter-md py-gutter-sm rounded-full font-label text-label-md hover:bg-light-surface-variant transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">translate</span>
+          <span id="langToggleLabel" data-design-text-token="label-md">العربية</span>
+        </button>
+
+        <button id="headerNotifBtn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-variant hover:text-light-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+          <span id="headerNotifDot" data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Unread notifications" class="absolute top-2 right-2 w-2 h-2 rounded-full bg-accent" hidden></span>
+        </button>
+
+        <div class="hidden sm:flex items-center gap-gutter-sm pl-gutter-sm border-l border-light-outline-variant">
+          <img id="headerUserAvatar" src="assets/doctor-avatar.svg" alt="Profile avatar" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant">
+          <div class="flex flex-col">
+            <span id="headerUserName" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">My Account</span>
+            <span id="headerUserSub" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Healthcare Professional</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Dashboard Body: Sidebar + Main Content -->
+  <div class="flex-1 max-w-7xl w-full mx-auto px-gutter-md sm:px-page-margin py-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+    <!-- Left Navigation Rail -->
+    <aside class="lg:col-span-3 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+      <nav aria-label="Job Seeker Dashboard" class="flex flex-row lg:flex-col gap-gutter-xs overflow-x-auto">
+        <a href="index.html#jobs" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg shrink-0 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">work_outline</span>
+          <span data-i18n="navBrowse" data-design-text-token="label-lg">Browse Jobs</span>
+        </a>
+        <a href="profile.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+          <span data-i18n="navProfile" data-design-text-token="label-lg">My Profile &amp; CV</span>
+        </a>
+        <a href="applications.html" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg shrink-0 transition-colors duration-state-change">
+          <span class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">assignment_turned_in</span>
+            <span data-i18n="navApps" data-design-text-token="label-lg">My Applications</span>
+          </span>
+          <span id="navAppsCount" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-6 h-6 px-gutter-sm rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm tabular-nums">0</span>
+        </a>
+        <a href="applications.html?tab=saved" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg shrink-0 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark_border</span>
+          <span data-i18n="navSaved" data-design-text-token="label-lg">Saved Jobs</span>
+        </a>
+        <a href="applications.html?tab=interviews" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg shrink-0 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">event_available</span>
+          <span data-i18n="navInterviews" data-design-text-token="label-lg">Interviews</span>
+        </a>
+        <a href="messages.html" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg shrink-0 transition-colors duration-state-change">
+          <span class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat_bubble_outline</span>
+            <span data-i18n="navMessages" data-design-text-token="label-lg">Messages</span>
+          </span>
+          <span id="navMsgDot" class="w-2 h-2 rounded-full bg-accent" hidden></span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Profile & CV Content -->
+    <main id="profile" class="lg:col-span-9 flex flex-col gap-gutter-lg">
+
+      <!-- Page Title & Visibility Controls -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 class="font-headline text-headline-lg-mobile md:text-headline-md text-light-on-surface" data-i18n="pageTitle" data-design-text-token="headline-md">Professional Profile &amp; CV</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-i18n="pageSub" data-design-text-token="body-md">Keep your clinical credentials and CV updated for verified hospitals across Egypt.</p>
+          </div>
+
+          <button id="saveProfileBtn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="self-start sm:self-auto inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm rounded font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">save</span>
+            <span id="saveProfileText" data-i18n="btnSave" data-design-text-token="label-lg">Save Changes</span>
+          </button>
+        </div>
+
+        <!-- Profile Completion + Discoverability Bar -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md pt-gutter-md border-t border-light-outline-variant items-center">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Profile Completion</span>
+              <span id="profileCompletionPct" class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">0%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-light-surface-container-high overflow-hidden">
+              <div id="profileCompletionBar" class="h-full bg-light-primary rounded-full" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-md bg-light-surface-container-low rounded p-gutter-sm">
+            <div class="flex flex-col">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Profile Visibility</span>
+              <span id="visibilityDesc" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Discoverable to verified employers</span>
+            </div>
+            <button id="visibilityToggleBtn" type="button" role="switch" aria-checked="true" class="px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0 transition-colors duration-state-change">
+              <span id="visibilityStateLabel" data-design-text-token="label-sm">Public</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2-Column Workspace -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Left 7 Cols: Identity, Experience, Education & Skills -->
+        <div class="xl:col-span-7 flex flex-col gap-gutter-lg">
+
+          <!-- Identity & Preferences Card -->
+          <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <img src="assets/doctor-avatar.svg" alt="Profile avatar" class="w-16 h-16 rounded-full object-cover border border-light-outline-variant shrink-0">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Professional Profile</h2>
+                  <span id="profileVerificationBadge" hidden class="inline-flex items-center gap-gutter-xs bg-success-container text-on-success-container px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">verified</span>
+                    <span data-design-text-token="label-sm">Syndicate Verified</span>
+                  </span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Complete your profile details below</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface">First name</span>
+                <input id="profileFirstName" type="text" autocomplete="given-name" required class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface">Last name</span>
+                <input id="profileLastName" type="text" autocomplete="family-name" required class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">
+              </label>
+              <label class="sm:col-span-2 flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface">Professional headline</span>
+                <input id="profileHeadline" type="text" maxlength="255" placeholder="e.g. ICU Specialist Physician" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">
+              </label>
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Primary Specialty</span>
+                <select id="profileSpecialty" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option value="">Select a specialty</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Preferred Location</span>
+                <select id="profileCity" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option value="">Select a city</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Expected Salary (EGP / mo)</span>
+                <input id="profileSalary" type="text" placeholder="35000 - 45000" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Availability to Start</span>
+                <select id="profileAvailability" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option value="immediately">Immediately</option>
+                  <option value="within_notice">Within 2 weeks</option>
+                  <option value="open">1 month notice</option>
+                  <option value="not_available">Not available</option>
+                </select>
+              </label>
+            </div>
+          </section>
+
+          <!-- Work Experience Card -->
+          <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <h2 class="font-headline text-title-lg text-light-on-surface" data-i18n="secExp" data-design-text-token="title-lg">Work Experience</h2>
+              <button id="toggleAddExpBtn" type="button" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:text-light-primary-container">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+                <span data-design-text-token="label-lg">Add Role</span>
+              </button>
+            </div>
+
+            <form id="addExperienceForm" hidden class="bg-light-surface-container-low rounded p-gutter-md grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm" onsubmit="return false;">
+              <input id="expTitleInput" type="text" placeholder="Job Title (e.g. ICU Physician)" class="rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md">
+              <input id="expEmployerInput" type="text" placeholder="Hospital / Organization" class="rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md">
+              <input id="expStartInput" type="date" class="rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md">
+              <input id="expEndInput" type="date" class="rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md">
+              <label class="sm:col-span-2 flex items-center gap-gutter-xs font-body text-body-md">
+                <input id="expCurrentInput" type="checkbox" class="rounded border-light-outline-variant">
+                <span>Currently working here</span>
+              </label>
+              <textarea id="expDescInput" rows="2" placeholder="Role summary (optional)" class="sm:col-span-2 rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md"></textarea>
+              <div class="sm:col-span-2 flex justify-end gap-gutter-sm">
+                <button id="saveExpBtn" type="button" class="px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-md">Save Experience</button>
+              </div>
+            </form>
+
+            <div id="profileExperienceList" class="flex flex-col gap-gutter-md">
+              <p class="font-body text-body-md text-light-on-surface-variant">Loading…</p>
+            </div>
+          </section>
+
+          <!-- Education & Skills Card -->
+          <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <h2 class="font-headline text-title-lg text-light-on-surface" data-i18n="secEdu" data-design-text-token="title-lg">Education &amp; Clinical Skills</h2>
+              <button id="toggleAddEduBtn" type="button" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:text-light-primary-container">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+                <span data-design-text-token="label-lg">Add Education</span>
+              </button>
+            </div>
+
+            <form id="addEducationForm" hidden class="bg-light-surface-container-low rounded p-gutter-md grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm" onsubmit="return false;">
+              <input id="eduDegreeInput" type="text" placeholder="Degree (e.g. MBBCh, M.Sc.)" class="rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md">
+              <input id="eduInstitutionInput" type="text" placeholder="University / Institution" class="rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md">
+              <input id="eduFieldInput" type="text" placeholder="Field of Study (optional)" class="rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md">
+              <input id="eduYearInput" type="number" min="1950" max="2040" placeholder="Graduation Year" class="rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md">
+              <div class="sm:col-span-2 flex justify-end">
+                <button id="saveEduBtn" type="button" class="px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-md">Save Education</button>
+              </div>
+            </form>
+            <div id="profileEducationList" class="flex flex-col gap-gutter-sm">
+              <p class="font-body text-body-md text-light-on-surface-variant">Loading…</p>
+            </div>
+
+            <div id="profileSkillsList" class="flex flex-wrap items-center gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+            </div>
+            <form class="flex items-center gap-gutter-sm pt-gutter-xs" onsubmit="return false;">
+              <input id="newSkillInput" type="text" placeholder="Add clinical skill (e.g. ACLS)" class="flex-1 min-w-0 rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md">
+              <button id="addSkillBtn" type="button" class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-md hover:bg-light-surface-variant shrink-0">Add Skill</button>
+            </form>
+          </section>
+        </div>
+
+        <!-- Right 5 Cols: CV Manager & Licenses -->
+        <div class="xl:col-span-5 flex flex-col gap-gutter-lg">
+
+          <!-- CV & Resume Manager Card -->
+          <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-title-lg text-light-on-surface" data-i18n="secCV" data-design-text-token="title-lg">CV &amp; Resume Manager</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Stored privately. Shared only when you apply or accept an employer invitation.</p>
+            </div>
+
+            <div id="cvList" class="flex flex-col gap-gutter-sm">
+              <p class="font-body text-body-md text-light-on-surface-variant">Loading…</p>
+            </div>
+            <input id="cvUploadInput" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
+            <p id="profileFeedback" role="status" aria-live="polite" class="font-body text-body-md" hidden></p>
+
+            <!-- Upload New CV -->
+            <button id="uploadCvBtn" type="button" class="border border-dashed border-light-outline rounded-md p-gutter-lg flex flex-col items-center justify-center gap-gutter-xs text-center hover:bg-light-surface-container-low hover:border-light-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">upload_file</span>
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Upload New CV</span>
+              <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">PDF or DOCX • Max 5 MB</span>
+            </button>
+          </section>
+
+          <!-- Licenses & Certificates Card -->
+          <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-title-lg text-light-on-surface" data-i18n="secLicenses" data-design-text-token="title-lg">Licenses &amp; Certificates</h2>
+              <button id="uploadLicenseBtn" type="button" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:text-light-primary-container">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+                <span data-design-text-token="label-lg">Upload</span>
+              </button>
+            </div>
+
+            <div id="licenseList" class="flex flex-col gap-gutter-sm">
+              <p class="font-body text-body-md text-light-on-surface-variant">Loading…</p>
+            </div>
+            <input id="licenseUploadInput" type="file" accept=".pdf,.jpg,.jpeg,.png" hidden>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      // EN / AR Language & RTL Switcher
+      const i18n = {
+        en: {
+          brand: 'MedLink Egypt',
+          portalBadge: 'Job Seeker Portal',
+          navBrowse: 'Browse Jobs',
+          navProfile: 'My Profile & CV',
+          navApps: 'My Applications',
+          navSaved: 'Saved Jobs',
+          navInterviews: 'Interviews',
+          navMessages: 'Messages',
+          pageTitle: 'Professional Profile & CV',
+          pageSub: 'Keep your clinical credentials and CV updated for verified hospitals across Egypt.',
+          btnSave: 'Save Changes',
+          secExp: 'Work Experience',
+          secEdu: 'Education & Clinical Skills',
+          secCV: 'CV & Resume Manager',
+          secLicenses: 'Licenses & Certificates',
+          toggleLabel: 'العربية'
+        },
+        ar: {
+          brand: 'ميدلينك مصر',
+          portalBadge: 'بوابة الباحث عن عمل',
+          navBrowse: 'تصفح الوظائف',
+          navProfile: 'ملفي والسيرة الذاتية',
+          navApps: 'طلبات التوظيف',
+          navSaved: 'الوظائف المحفوظة',
+          navInterviews: 'المقابلات',
+          navMessages: 'الرسائل',
+          pageTitle: 'الملف المهني والسيرة الذاتية',
+          pageSub: 'حافظ على تحديث مؤهلاتك الطبية وسيرتك الذاتية للمستشفيات الموثقة في مصر.',
+          btnSave: 'حفظ التغييرات',
+          secExp: 'الخبرة العملية',
+          secEdu: 'التعليم والمهارات الطبية',
+          secCV: 'إدارة السيرة الذاتية',
+          secLicenses: 'التراخيص والشهادات',
+          toggleLabel: 'English'
+        }
+      };
+
+      document.getElementById('langToggleBtn').addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('lang') === 'ar' ? 'ar' : 'en';
+        const next = current === 'en' ? 'ar' : 'en';
+        document.documentElement.setAttribute('lang', next);
+        document.documentElement.setAttribute('dir', next === 'ar' ? 'rtl' : 'ltr');
+        const dict = i18n[next];
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key]) el.textContent = dict[key];
+        });
+        document.getElementById('langToggleLabel').textContent = dict.toggleLabel;
+      });
+    })();
+  </script>
+
+
+<script src="scripts/supabase-config.js"></script>
+<script type="module" src="scripts/supabase-screen-data.js"></script>
+<script src="scripts/app.js"></script></body></html>
