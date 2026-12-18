@@ -369,6 +369,7 @@ if (!supabase) {
     }
 
     sendOtpButton.addEventListener("click", handleRegister, { capture: true });
+    registerForm.addEventListener("submit", handleRegister);
     resendOtpButton.addEventListener("click", resendCode, { capture: true });
 
     verifyLink.addEventListener("click", async (event) => {
@@ -461,8 +462,4 @@ if (!supabase) {
         }
       });
     }
-}
-
-if (new URLSearchParams(window.location.search).get("tab") === "register") {
-  document.getElementById("tabRegister")?.click();
 }

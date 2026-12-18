@@ -10,12 +10,13 @@
     const button = event.target.closest("button");
     if (!button) return;
 
+    const isAuthPage = /(^|\/)sign-in\.html$/i.test(window.location.pathname);
     const label = (button.innerText || "").trim().toLowerCase();
     const key = button.getAttribute("data-i18n") || button.querySelector("[data-i18n]")?.getAttribute("data-i18n");
-    if (key === "signIn" || label === "sign in" || label === "تسجيل الدخول") {
+    if (!isAuthPage && (key === "signIn" || label === "sign in" || label === "تسجيل الدخول")) {
       window.location.href = "sign-in.html";
-    } else if (key === "register" || label === "create account" || label === "إنشاء حساب"
-      || label === "register organization" || label === "create seeker profile") {
+    } else if (!isAuthPage && (key === "register" || label === "create account" || label === "إنشاء حساب"
+      || label === "register organization" || label === "create seeker profile")) {
       window.location.href = "sign-in.html?tab=register";
     } else if (key === "btnSearchTalent" || label === "find talent") {
       window.location.href = "talent-search.html";
