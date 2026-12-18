@@ -331,6 +331,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       tabSignIn.addEventListener('click', () => setMode('signin'));
       tabRegister.addEventListener('click', () => setMode('register'));
+      if (new URLSearchParams(window.location.search).get('tab') === 'register') {
+        setMode('register');
+      }
 
       document.getElementById('togglePwBtn').addEventListener('click', () => {
         const pw = document.getElementById('loginPassword');
