@@ -93,6 +93,26 @@ async function redirectForAccount(fallbackRole = "job_seeker") {
   }
 
   const accountRoles = roles.map((role) => role.name);
+
+  if (accountRoles.includes("job_seeker")) {
+    const metaName = sessionData.user.user_metadata?.full_name || sessionData.user.user_metadata?.name || "";
+    const parts = metaName.trim().split(/\s+/).filter(Boolean);
+    if (parts.length) {
+      const { data: existingProf } = await supabase
+        .from("job_seeker_profiles")
+        .select("id")
+        .eq("user_id", sessionData.user.id)
+        .maybeSingle();
+      if (!existingProf) {
+        await supabase.from("job_seeker_profiles").upsert({
+          user_id: sessionData.user.id,
+          first_name: sessionData.user.user_metadata?.given_name || parts[0],
+          last_name: sessionData.user.user_metadata?.family_name || parts.slice(1).join(" ") || parts[0],
+        }, { onConflict: "user_id" });
+      }
+    }
+  }
+
   const destination = accountRoles.includes("admin")
     ? "admin-management.html"
     : accountRoles.includes("employer")
@@ -136,28 +156,72 @@ if (!supabase) {
       throw new Error("The sign-in screen is missing a required authentication field.");
     }
 
-    // If already signed in, show quick banner
+    // Show OAuth errors if returned in query/hash
+    const authParams = new URLSearchParams(window.location.search);
+    const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+    const oauthErr = authParams.get("error_description") || hashParams.get("error_description");
+    if (oauthErr) {
+      showMessage(oauthErr, true);
+    }
+
+    // Handle Google OAuth return callback automatically
+    const isOAuthReturn = authParams.get("oauth") === "google" || authParams.has("code") || hashParams.has("access_token");
+    const pendingOAuthRole = sessionStorage.getItem("medlink_oauth_role") || "job_seeker";
+
+    // If already signed in, either complete OAuth redirect or show quick banner
     const { data: existingSession } = await supabase.auth.getSession();
     if (existingSession?.session?.user) {
-      const info = document.createElement("div");
-      info.className = "mb-3 flex items-center justify-between gap-2 text-sm";
-      info.textContent = `Signed in as ${existingSession.session.user.email || existingSession.session.user.phone}. `;
-      const goBtn = document.createElement("button");
-      goBtn.type = "button";
-      goBtn.className = "underline font-semibold text-light-primary";
-      goBtn.textContent = "Go to Dashboard →";
-      goBtn.addEventListener("click", () => redirectForAccount());
-      const outBtn = document.createElement("button");
-      outBtn.type = "button";
-      outBtn.className = "underline text-light-error ml-2";
-      outBtn.textContent = "Sign out";
-      outBtn.addEventListener("click", async () => {
-        await supabase.auth.signOut();
-        window.location.reload();
+      if (isOAuthReturn) {
+        sessionStorage.removeItem("medlink_oauth_role");
+        await redirectForAccount(pendingOAuthRole);
+      } else {
+        const goBtn = document.createElement("button");
+        goBtn.type = "button";
+        goBtn.className = "underline font-semibold text-light-primary";
+        goBtn.textContent = "Go to Dashboard →";
+        goBtn.addEventListener("click", () => redirectForAccount());
+        const outBtn = document.createElement("button");
+        outBtn.type = "button";
+        outBtn.className = "underline text-light-error ml-2";
+        outBtn.textContent = "Sign out";
+        outBtn.addEventListener("click", async () => {
+          await supabase.auth.signOut();
+          window.location.reload();
+        });
+        showMessage(`أنت مسجل الدخول حاليًا باسم ${existingSession.session.user.email || existingSession.session.user.phone}`);
+        feedback.append(" ", goBtn, " ", outBtn);
+      }
+    } else if (isOAuthReturn) {
+      const { data: sub } = supabase.auth.onAuthStateChange(async (event, session) => {
+        if (event === "SIGNED_IN" && session?.user) {
+          sub.subscription.unsubscribe();
+          sessionStorage.removeItem("medlink_oauth_role");
+          await redirectForAccount(pendingOAuthRole);
+        }
       });
-      showMessage(`أنت مسجل الدخول حاليًا باسم ${existingSession.session.user.email || existingSession.session.user.phone}`);
-      feedback.append(" ", goBtn, " ", outBtn);
     }
+
+    // Continue with Google button
+    const googleAuthButton = document.getElementById("googleAuthBtn");
+    googleAuthButton?.addEventListener("click", async () => {
+      const selectedRole = document.querySelector(".role-pick-btn.border-light-primary")?.dataset.rolePick;
+      const roleForOAuth = !registerForm.hidden && selectedRole === "employer" ? "employer" : "job_seeker";
+      sessionStorage.setItem("medlink_oauth_role", roleForOAuth);
+      setBusy(googleAuthButton, true);
+      const { error } = await requestAuth(() =>
+        supabase.auth.signInWithOAuth({
+          provider: "google",
+          options: {
+            redirectTo: `${window.location.origin}/sign-in.html?oauth=google`,
+            queryParams: { prompt: "select_account" },
+          },
+        }),
+      );
+      if (error) {
+        setBusy(googleAuthButton, false);
+        showMessage(`تعذّر تسجيل الدخول عبر Google: ${error.message || error}`, true);
+      }
+    });
 
     signInButton.addEventListener("click", async (event) => {
       event.preventDefault();
@@ -289,6 +353,8 @@ if (!supabase) {
       lastSignupMode = "signup";
       registerForm.hidden = true;
       document.getElementById("otpPanel").hidden = false;
+      const googleWrap = document.getElementById("googleOAuthWrap");
+      if (googleWrap) googleWrap.hidden = true;
       showMessage("تم إنشاء الحساب! تحقق من بريدك الإلكتروني واضغط رابط التفعيل أو أدخل رمز التحقق المكوّن من 6 أرقام.");
       startOtpCooldown(60);
     }

@@ -269,6 +269,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <button id="sendOtpBtn" type="button" class="w-full inline-flex items-center justify-center bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm rounded font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change" data-design-text-token="label-lg">Create Account</button>
       </form>
 
+      <!-- Google OAuth Option -->
+      <div id="googleOAuthWrap" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="flex-1 h-px bg-light-outline-variant"></div>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-i18n="orDivider" data-design-text-token="label-sm">or</span>
+          <div class="flex-1 h-px bg-light-outline-variant"></div>
+        </div>
+        <button id="googleAuthBtn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-gutter-lg py-gutter-sm rounded font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+            <path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.08.72-2.45 1.16-4.22 1.16-3.25 0-6-2.19-6.98-5.14H1.01v3.14C3.05 21.2 7.21 24 12 24Z"/>
+            <path fill="#FBBC05" d="M5.02 14.01A7.18 7.18 0 0 1 4.64 12c0-.7.13-1.38.38-2.01V6.85H1.01A11.98 11.98 0 0 0 0 12c0 1.94.46 3.77 1.01 5.15l4.01-3.14Z"/>
+            <path fill="#EA4335" d="M12 4.75c1.8 0 3.41.62 4.68 1.84l3.51-3.51C18.07 1.19 15.3 0 12 0 7.21 0 3.05 2.8 1.01 6.85l4.01 3.14c.98-2.95 3.73-5.24 6.98-5.24Z"/>
+          </svg>
+          <span data-i18n="btnGoogle" data-design-text-token="label-lg">Continue with Google</span>
+        </button>
+      </div>
+
       <!-- Verification Step -->
       <div id="otpPanel" hidden class="flex flex-col gap-gutter-md">
         <div class="bg-success-container text-on-success-container rounded p-gutter-md flex items-start gap-gutter-sm">
@@ -307,6 +325,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         signInForm.hidden = !isLogin;
         registerForm.hidden = isLogin;
         otpPanel.hidden = true;
+        const googleWrap = document.getElementById('googleOAuthWrap');
+        if (googleWrap) googleWrap.hidden = false;
       }
 
       tabSignIn.addEventListener('click', () => setMode('signin'));
@@ -336,6 +356,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           signInTitle: 'Welcome back', signInSub: 'Sign in with your email or Egyptian mobile number.',
           labelEmailOrPhone: 'Email or Phone (+20)', labelPassword: 'Password', forgotPw: 'Forgot password?',
           btnSignIn: 'Sign In to MedLink', regTitle: 'Create your free account', regSub: 'Select your account type to get started.',
+          orDivider: 'or', btnGoogle: 'Continue with Google',
           toggleLabel: 'العربية'
         },
         ar: {
@@ -343,6 +364,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           signInTitle: 'مرحباً بعودتك', signInSub: 'سجل الدخول بالبريد الإلكتروني أو رقم الهاتف المصري.',
           labelEmailOrPhone: 'البريد الإلكتروني أو الهاتف', labelPassword: 'كلمة المرور', forgotPw: 'نسيت كلمة المرور؟',
           btnSignIn: 'تسجيل الدخول', regTitle: 'أنشئ حسابك المجاني', regSub: 'اختر نوع الحساب للبدء.',
+          orDivider: 'أو', btnGoogle: 'المتابعة باستخدام Google',
           toggleLabel: 'English'
         }
       };
