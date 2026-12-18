@@ -11,10 +11,12 @@
     if (!button) return;
 
     const label = (button.innerText || "").trim().toLowerCase();
-    const key = button.getAttribute("data-i18n");
-    if (key === "signIn" || key === "register" || label === "register organization"
-      || label === "create seeker profile") {
+    const key = button.getAttribute("data-i18n") || button.querySelector("[data-i18n]")?.getAttribute("data-i18n");
+    if (key === "signIn" || label === "sign in" || label === "تسجيل الدخول") {
       window.location.href = "sign-in.html";
+    } else if (key === "register" || label === "create account" || label === "إنشاء حساب"
+      || label === "register organization" || label === "create seeker profile") {
+      window.location.href = "sign-in.html?tab=register";
     } else if (key === "btnSearchTalent" || label === "find talent") {
       window.location.href = "talent-search.html";
     } else if (key === "applyNow" || label === "apply now" || label === "تقديم الآن") {

@@ -373,3 +373,7 @@ if (!supabase) {
     });
   }
 }
+
+if (new URLSearchParams(window.location.search).get("tab") === "register") {
+  document.getElementById("tabRegister")?.click();
+}
