@@ -8,32 +8,9 @@ body {
   overflow-x: hidden;
 }
 
-.medlink-screen-link {
-  position: fixed;
-  z-index: 9998;
-  right: 20px;
-  bottom: 20px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 14px;
-  border: 1px solid #bec9c8;
-  border-radius: 999px;
-  background: #fff;
-  color: #005454;
-  font: 600 13px/1.2 system-ui, sans-serif;
-  text-decoration: none;
-  box-shadow: 0 3px 12px #00545412;
-}
-
-.medlink-screen-link:hover {
-  background: #f1f8f7;
-}
-
 @media (max-width: 1023px) {
   body {
     min-height: 100dvh !important;
-    padding-bottom: 64px;
   }
 
   aside nav > a {
@@ -47,14 +24,6 @@ body {
   select,
   textarea {
     font-size: 16px !important;
-  }
-
-  .medlink-screen-link {
-    right: 12px;
-    bottom: 12px;
-    padding: 6px 10px;
-    font-size: 11px;
-    opacity: 0.9;
   }
 
   header .font-headline.text-title-lg {

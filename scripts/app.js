@@ -1,11 +1,4 @@
 (() => {
-  const screenLink = document.createElement("a");
-  screenLink.className = "medlink-screen-link";
-  screenLink.href = "screens.html";
-  screenLink.textContent = "▦ All screens";
-  screenLink.setAttribute("aria-label", "Browse all MedLink screens");
-  document.body.appendChild(screenLink);
-
   document.addEventListener("click", (event) => {
     const button = event.target.closest("button");
     if (!button) return;
