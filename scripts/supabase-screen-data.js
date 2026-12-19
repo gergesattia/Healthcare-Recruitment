@@ -58,6 +58,18 @@ function createText(tag, className, value) {
   return element;
 }
 
+function createAppliedBadge(status = "applied") {
+  const label = status === "applied" ? "Applied" : `Applied • ${status.replaceAll("_", " ")}`;
+  const badge = document.createElement("span");
+  badge.dataset.appliedBadge = "1";
+  badge.className = "inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm";
+  badge.append(
+    createText("span", "material-symbols-outlined text-body-md", "check_circle"),
+    createText("span", "", label),
+  );
+  return badge;
+}
+
 function addEmptyMessage(container, message) {
   if (!container) return;
   container.append(createText("p", "font-body text-body-md text-light-on-surface-variant", message));
@@ -353,11 +365,18 @@ async function loadJobs() {
   }
 
   if (user) {
-    const { data: saved, error: savedError } = await supabase
-      .from("saved_jobs")
-      .select("job_id")
-      .eq("user_id", user.id)
-      .in("job_id", jobs.map((job) => job.id));
+    const [{ data: saved, error: savedError }, { data: profileRow }] = await Promise.all([
+      supabase
+        .from("saved_jobs")
+        .select("job_id")
+        .eq("user_id", user.id)
+        .in("job_id", jobs.map((job) => job.id)),
+      supabase
+        .from("job_seeker_profiles")
+        .select("id")
+        .eq("user_id", user.id)
+        .maybeSingle(),
+    ]);
     if (savedError) throw savedError;
     const savedIds = new Set(saved.map((row) => row.job_id));
     grid.querySelectorAll("[data-job-save]").forEach((button) => {
@@ -366,6 +385,38 @@ async function loadJobs() {
         button.firstElementChild.textContent = "bookmark";
       }
     });
+
+    if (profileRow?.id) {
+      const { data: myApps, error: appsError } = await supabase
+        .from("applications")
+        .select("job_id,status")
+        .eq("candidate_profile_id", profileRow.id)
+        .in("job_id", jobs.map((job) => job.id));
+      if (appsError) throw appsError;
+      const appByJobId = new Map(
+        (myApps || [])
+          .filter((row) => row.status !== "withdrawn")
+          .map((row) => [row.job_id, row.status]),
+      );
+      grid.querySelectorAll("[data-job-card]").forEach((card) => {
+        const appliedStatus = appByJobId.get(card.dataset.jobId);
+        if (!appliedStatus) return;
+        const metaRow = card.querySelector("div.flex.flex-wrap.items-center.gap-gutter-sm");
+        if (metaRow && !metaRow.querySelector("[data-applied-badge]")) {
+          metaRow.append(createAppliedBadge(appliedStatus));
+        }
+        const footerBtn = card.querySelector("footer button");
+        if (footerBtn) {
+          footerBtn.removeAttribute("data-i18n");
+          footerBtn.className = "inline-flex items-center justify-center gap-gutter-xs bg-success-container text-on-success-container border border-light-outline-variant px-gutter-md py-gutter-sm rounded font-label text-label-lg hover:bg-light-surface-variant";
+          footerBtn.textContent = "✓ Applied";
+          footerBtn.onclick = (e) => {
+            e.stopPropagation();
+            window.location.href = `job-details.html?job=${encodeURIComponent(card.dataset.jobId)}`;
+          };
+        }
+      });
+    }
   }
 
   grid.addEventListener("click", async (event) => {
@@ -469,6 +520,56 @@ async function loadJobDetails() {
     if (text) text.textContent = job.benefits || "No benefits information provided.";
   }
 
+  const markJobAsAppliedUi = (status, appliedAt) => {
+    const badgeRow = document.querySelector("main section:first-of-type .flex.flex-wrap.items-center.gap-gutter-sm");
+    if (badgeRow && !badgeRow.querySelector("[data-applied-badge]")) {
+      badgeRow.append(createAppliedBadge(status));
+    }
+    const headerApplyAnchor = document.querySelector('a[href="#apply-panel"]');
+    if (headerApplyAnchor) {
+      const span = headerApplyAnchor.querySelector("span") || headerApplyAnchor;
+      span.removeAttribute("data-i18n");
+      span.textContent = "✓ Applied";
+      headerApplyAnchor.className = "inline-flex items-center justify-center gap-gutter-sm bg-success-container text-on-success-container px-gutter-lg py-gutter-sm rounded font-label text-label-lg";
+    }
+    const form = document.getElementById("applyForm");
+    const banner = document.getElementById("applySuccessBanner");
+    if (form) form.hidden = true;
+    if (banner) {
+      banner.hidden = false;
+      const bodyEl = banner.querySelector(".font-body");
+      if (bodyEl) {
+        bodyEl.textContent = appliedAt
+          ? `You already applied on ${formatDate(appliedAt)} • Status: ${status.replaceAll("_", " ")}.`
+          : `Status: ${status.replaceAll("_", " ")}.`;
+      }
+      if (!banner.querySelector('a[href="applications.html"]')) {
+        const trackLink = createText("a", "font-label text-label-md underline", "Track in My Applications →");
+        trackLink.href = "applications.html";
+        banner.querySelector(".flex-col")?.append(trackLink);
+      }
+    }
+  };
+
+  if (currentUser) {
+    const { data: seekerProfile } = await supabase
+      .from("job_seeker_profiles")
+      .select("id")
+      .eq("user_id", currentUser.id)
+      .maybeSingle();
+    if (seekerProfile?.id) {
+      const { data: existingApp } = await supabase
+        .from("applications")
+        .select("id,status,applied_at")
+        .eq("candidate_profile_id", seekerProfile.id)
+        .eq("job_id", jobId)
+        .maybeSingle();
+      if (existingApp && existingApp.status !== "withdrawn") {
+        markJobAsAppliedUi(existingApp.status, existingApp.applied_at);
+      }
+    }
+  }
+
   // Save Role button
   const saveRoleBtn = document.getElementById("saveRoleBtn");
   if (saveRoleBtn && currentUser) {
@@ -557,8 +658,7 @@ async function loadJobDetails() {
       feedback(result.error.message, true);
       return;
     }
-    document.getElementById("applyForm").hidden = true;
-    document.getElementById("applySuccessBanner").hidden = false;
+    markJobAsAppliedUi("applied", new Date().toISOString());
     feedback("Application submitted. Track its progress from My Applications.");
   }, { capture: true });
 }
@@ -1340,21 +1440,37 @@ async function loadApplications(user) {
   }
 
   // Saved jobs tab cards
+  const appliedMap = new Map(
+    applications
+      .filter((app) => app.status !== "withdrawn")
+      .map((app) => [app.job_id, app.status]),
+  );
   for (const saved of savedJobs) {
     const job = saved.job;
     if (!job) continue;
+    const appliedStatus = appliedMap.get(job.id);
     const savedCard = document.createElement("article");
     savedCard.dataset.savedCard = "";
     savedCard.className = "bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md";
     const info = document.createElement("div");
     info.className = "flex flex-col gap-gutter-xs";
+    const titleRow = document.createElement("div");
+    titleRow.className = "flex flex-wrap items-center gap-gutter-sm";
+    titleRow.append(createText("h2", "font-title text-title-lg text-light-on-surface", job.title));
+    if (appliedStatus) titleRow.append(createAppliedBadge(appliedStatus));
     info.append(
-      createText("h2", "font-title text-title-lg text-light-on-surface", job.title),
+      titleRow,
       createText("p", "font-body text-body-md text-light-on-surface-variant", `${job.organization?.name || ""} • ${job.city?.name_en || ""} • ${job.salary_negotiable ? "Negotiable" : formatMoney(job.salary_min, job.salary_max, job.salary_currency)}`),
     );
     const acts = document.createElement("div");
     acts.className = "flex gap-gutter-sm shrink-0";
-    const viewLink = createText("a", "px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-md", "View & Apply");
+    const viewLink = createText(
+      "a",
+      appliedStatus
+        ? "px-gutter-md py-gutter-xs rounded bg-success-container text-on-success-container font-label text-label-md"
+        : "px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-md",
+      appliedStatus ? "Applied • View" : "View & Apply",
+    );
     viewLink.href = `job-details.html?job=${encodeURIComponent(job.id)}`;
     const unsaveBtn = createText("button", "px-gutter-md py-gutter-xs rounded border border-light-outline-variant text-light-error font-label text-label-md", "Remove");
     unsaveBtn.type = "button";
