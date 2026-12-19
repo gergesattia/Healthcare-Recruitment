@@ -2543,9 +2543,9 @@ async function loadAdminManagement() {
  * -------------------------------------------------------------------------- */
 async function initialize() {
   if (!supabase) {
-    if (page === "index.html") showEmpty(document.getElementById("jobsGrid"), "Configure Supabase in scripts/supabase-config.js to load current vacancies.");
+    if (page === "index.html") showEmpty(document.getElementById("jobsGrid"), "Vacancies are temporarily unavailable. Please try again later.");
     else document.querySelector("main")?.setAttribute("hidden", "");
-    feedback("Supabase is not configured. Add the project URL and publishable key in scripts/supabase-config.js.", true);
+    feedback("Service temporarily unavailable. Please try again later.", true);
     return;
   }
   try {

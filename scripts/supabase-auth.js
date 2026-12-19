@@ -136,7 +136,7 @@ async function redirectForAccount(fallbackRole = "job_seeker", knownUser = null)
 }
 
 if (!supabase) {
-  showMessage("أضف رابط مشروع Supabase والمفتاح العام في scripts/supabase-config.js لتفعيل تسجيل الدخول.", true);
+  showMessage("خدمة تسجيل الدخول غير متاحة مؤقتًا. يرجى المحاولة مرة أخرى لاحقًا.", true);
 } else {
   const identifier = document.querySelector('#signInForm input[type="text"]');
   const password = document.getElementById("loginPassword");
@@ -202,7 +202,7 @@ if (!supabase) {
           const settings = await res.json();
           if (settings?.external && !settings.external.google) {
             setBusy(googleAuthButton, false);
-            showMessage("تسجيل الدخول عبر Google غير مفعّل بعد في لوحة تحكم Supabase (Authentication → Providers → Google). استخدم البريد الإلكتروني وكلمة المرور مؤقتًا أو فعّل Google Provider.", true);
+            showMessage("تسجيل الدخول عبر Google غير متاح حاليًا. يرجى استخدام البريد الإلكتروني وكلمة المرور.", true);
             return;
           }
         }
@@ -258,8 +258,8 @@ if (!supabase) {
     function showOtpRateLimitMessage() {
       const isArabic = document.documentElement.lang === "ar";
       const message = isArabic
-        ? "وصل المشروع إلى حد إرسال البريد في Supabase (رسالتان في الساعة بالخدمة الافتراضية). انتظر تجدد الحد أو أعد إعداد SMTP مخصصًا في Authentication → SMTP Settings، أو فعّل Confirm Email = OFF للتجربة المباشرة."
-        : "Supabase's built-in email limit (2 emails/hour) was reached. Wait for quota reset, configure custom SMTP in Authentication → SMTP Settings, or toggle Confirm Email off in Supabase Auth settings for instant sign-up.";
+        ? "تم إرسال عدة طلبات تأكيد مؤخرًا. يرجى الانتظار قليلاً ثم المحاولة مرة أخرى، أو تسجيل الدخول عبر Google."
+        : "Too many confirmation requests were sent recently. Please wait a little while before trying again, or continue with Google.";
       showMessage(message, true);
     }
 
