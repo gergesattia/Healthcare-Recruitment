@@ -1652,14 +1652,29 @@ async function loadEmployerDashboard(user) {
     orgCreateBox.hidden = false;
     orgVerifyBox.hidden = true;
     showEmpty(container, "Register your healthcare organization above to create and publish vacancies.");
+    const jobsList = document.getElementById("employerJobsList");
+    if (jobsList) showEmpty(jobsList, "Register your organization above first.");
     document.querySelectorAll("main section.grid > div > span:last-child").forEach((value) => { value.textContent = "0"; });
 
-    document.getElementById("createOrgBtn")?.addEventListener("click", async () => {
+    const openPublishBtn = document.getElementById("openPublishBtn");
+    openPublishBtn?.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      document.getElementById("publishPanel").hidden = true;
+      feedback("Register your healthcare organization below before publishing a vacancy.", true);
+      document.getElementById("newOrgName")?.focus();
+    }, { capture: true });
+
+    const createOrgBtn = document.getElementById("createOrgBtn");
+    createOrgBtn?.addEventListener("click", async () => {
       const name = document.getElementById("newOrgName").value.trim();
       if (!name) {
         feedback("Organization name is required.", true);
         return;
       }
+      createOrgBtn.disabled = true;
+      const prevLabel = createOrgBtn.textContent;
+      createOrgBtn.textContent = "Registering…";
       const { error: orgErr } = await supabase.rpc("create_organization_with_owner", {
         org_name: name,
         org_type_id: Number(document.getElementById("newOrgType").value),
@@ -1671,6 +1686,8 @@ async function loadEmployerDashboard(user) {
         branch_city_id: Number(document.getElementById("newOrgCity").value),
         branch_address: document.getElementById("newOrgAddress").value.trim() || null,
       });
+      createOrgBtn.disabled = false;
+      createOrgBtn.textContent = prevLabel;
       if (orgErr) feedback(orgErr.message, true);
       else {
         feedback("Organization registered! Submit verification next to publish live jobs.");
@@ -2080,7 +2097,7 @@ async function loadTalentSearch(user) {
       actions.append(save);
       if (jobsResult.data.length) {
         const select = document.createElement("select");
-        select.className = "rounded border border-light-outline-variant px-gutter-sm py-gutter-xs";
+        select.className = "w-full sm:w-auto min-w-0 rounded border border-light-outline-variant px-gutter-sm py-gutter-xs";
         select.add(new Option("Choose a vacancy", ""));
         for (const job of jobsResult.data) select.add(new Option(job.title, job.id));
         const invite = document.createElement("button");

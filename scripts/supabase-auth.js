@@ -69,36 +69,46 @@ async function redirectForAccount(fallbackRole = "job_seeker", knownUser = null)
     return;
   }
 
-  // Fallback if user signed up before trigger/role assignment ran
-  if (!assignments.length) {
-    await supabase.rpc("ensure_user_account", {
+  let accountRoles = [];
+  if (assignments.length) {
+    const { data: roles, error: rolesError } = await supabase
+      .from("roles")
+      .select("name")
+      .in("id", assignments.map((assignment) => assignment.role_id));
+    if (rolesError) {
+      showMessage(rolesError.message, true);
+      return;
+    }
+    accountRoles = roles.map((role) => role.name);
+  }
+
+  // Ensure account row exists AND assign employer role if selected during OAuth/signup
+  if (!accountRoles.length || (fallbackRole === "employer" && !accountRoles.includes("employer"))) {
+    const { error: ensureErr } = await supabase.rpc("ensure_user_account", {
       requested_role: fallbackRole,
       lang: document.documentElement.lang === "en" ? "en" : "ar",
     });
+    if (ensureErr) {
+      showMessage(ensureErr.message, true);
+      return;
+    }
     const retry = await supabase
       .from("user_roles")
-      .select("role_id")
+      .select("role_id,role:roles(name)")
       .eq("user_id", user.id);
-    assignments = retry.data || [];
+    if (retry.error) {
+      showMessage(retry.error.message, true);
+      return;
+    }
+    accountRoles = (retry.data || []).map((row) => row.role?.name).filter(Boolean);
   }
 
-  if (!assignments.length) {
+  if (!accountRoles.length) {
     showMessage("لم يتم تعيين دور لهذا الحساب. تواصل مع مسؤول المنصة.", true);
     return;
   }
 
-  const { data: roles, error: rolesError } = await supabase
-    .from("roles")
-    .select("name")
-    .in("id", assignments.map((assignment) => assignment.role_id));
-  if (rolesError) {
-    showMessage(rolesError.message, true);
-    return;
-  }
-
-  const accountRoles = roles.map((role) => role.name);
-
-  if (accountRoles.includes("job_seeker")) {
+  if (fallbackRole !== "employer" && !accountRoles.includes("employer") && accountRoles.includes("job_seeker")) {
     const metaName = user.user_metadata?.full_name || user.user_metadata?.name || "";
     const parts = metaName.trim().split(/\s+/).filter(Boolean);
     if (parts.length) {
@@ -205,7 +215,7 @@ if (!supabase) {
       supabase.auth.signInWithOAuth({
         provider: "google",
         options: {
-          redirectTo: `${window.location.origin}/sign-in.html?oauth=google`,
+          redirectTo: `${window.location.origin}/sign-in.html?oauth=google&role=${encodeURIComponent(roleForOAuth)}`,
           queryParams: { prompt: "select_account" },
         },
       }),
@@ -429,7 +439,10 @@ if (!supabase) {
     }
 
     const isOAuthReturn = authParams.get("oauth") === "google" || authParams.has("code") || hashParams.has("access_token");
-    const pendingOAuthRole = sessionStorage.getItem("medlink_oauth_role") || "job_seeker";
+    const urlRole = authParams.get("role");
+    const pendingOAuthRole = (urlRole === "employer" || urlRole === "job_seeker")
+      ? urlRole
+      : (sessionStorage.getItem("medlink_oauth_role") || "job_seeker");
 
     const { data: existingSession } = await supabase.auth.getSession();
     if (existingSession?.session?.user) {
@@ -442,6 +455,11 @@ if (!supabase) {
         goBtn.className = "underline font-semibold text-light-primary";
         goBtn.textContent = "Go to Dashboard →";
         goBtn.addEventListener("click", () => redirectForAccount("job_seeker", existingSession.session.user));
+        const empBtn = document.createElement("button");
+        empBtn.type = "button";
+        empBtn.className = "underline font-semibold text-light-secondary ml-2";
+        empBtn.textContent = "Employer Portal →";
+        empBtn.addEventListener("click", () => redirectForAccount("employer", existingSession.session.user));
         const outBtn = document.createElement("button");
         outBtn.type = "button";
         outBtn.className = "underline text-light-error ml-2";
@@ -451,7 +469,7 @@ if (!supabase) {
           window.location.reload();
         });
         showMessage(`أنت مسجل الدخول حاليًا باسم ${existingSession.session.user.email || existingSession.session.user.phone}`);
-        feedback.append(" ", goBtn, " ", outBtn);
+        feedback.append(" ", goBtn, " ", empBtn, " ", outBtn);
       }
     } else if (isOAuthReturn) {
       const { data: sub } = supabase.auth.onAuthStateChange(async (event, session) => {

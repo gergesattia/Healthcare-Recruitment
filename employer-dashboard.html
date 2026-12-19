@@ -199,9 +199,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Left Navigation Rail -->
     <aside class="lg:col-span-3 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-sm sm:p-gutter-md flex flex-col gap-gutter-md">
       <div class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
-        <div class="flex flex-col">
-          <span id="sidebarOrgName" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Organization</span>
-          <span id="sidebarOrgSub" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Loading…</span>
+        <div class="flex flex-col min-w-0">
+          <span id="sidebarOrgName" class="font-label text-label-lg text-light-on-surface break-words" data-design-text-token="label-lg">Organization</span>
+          <span id="sidebarOrgSub" class="font-body text-body-md text-light-on-surface-variant break-words" data-design-text-token="body-md">Loading…</span>
         </div>
         <span id="sidebarOrgBadge" class="inline-flex items-center gap-gutter-xs bg-warning-container text-on-warning-container px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm shrink-0">
           <span class="material-symbols-outlined text-body-md" aria-hidden="true">verified</span>
@@ -259,7 +259,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </section>
 
       <!-- Organization Setup & Verification -->
-      <section id="orgSetupSection" hidden class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+      <section id="orgSetupSection" hidden class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md">
         <div id="orgCreateBox" hidden class="flex flex-col gap-gutter-md">
           <div>
             <h2 class="font-headline text-title-lg text-light-on-surface">Register Your Healthcare Organization</h2>
@@ -296,7 +296,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </label>
           </div>
           <div class="flex justify-end">
-            <button id="createOrgBtn" type="button" class="inline-flex items-center justify-center bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm rounded font-label text-label-lg hover:bg-light-primary-container">Register Organization</button>
+            <button id="createOrgBtn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm rounded font-label text-label-lg hover:bg-light-primary-container">Register Organization</button>
           </div>
         </div>
 
@@ -308,21 +308,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div id="orgVerifyForm" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
             <label class="flex flex-col gap-gutter-xs">
               <span class="font-label text-label-md">License / Registration Notes</span>
-              <input id="orgVerifyNotes" type="text" placeholder="e.g. MOH License #12345" class="rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md">
+              <input id="orgVerifyNotes" type="text" placeholder="e.g. MOH License #12345" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md">
             </label>
-            <label class="flex flex-col gap-gutter-xs">
+            <label class="flex flex-col gap-gutter-xs min-w-0">
               <span class="font-label text-label-md">Verification Document (PDF/JPG/PNG, optional)</span>
-              <input id="orgVerifyFile" type="file" accept=".pdf,.jpg,.jpeg,.png" class="rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-xs font-body text-body-md">
+              <input id="orgVerifyFile" type="file" accept=".pdf,.jpg,.jpeg,.png" class="w-full max-w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-xs font-body text-body-md">
             </label>
             <div class="sm:col-span-2 flex justify-end">
-              <button id="submitOrgVerifyBtn" type="button" class="inline-flex items-center justify-center bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm rounded font-label text-label-lg hover:bg-light-primary-container">Submit Verification Request</button>
+              <button id="submitOrgVerifyBtn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm rounded font-label text-label-lg hover:bg-light-primary-container">Submit Verification Request</button>
             </div>
           </div>
         </div>
       </section>
 
       <!-- Publish Vacancy Quick Drawer (Hidden by default) -->
-      <section id="publishPanel" hidden class="bg-light-surface-container-lowest border border-light-primary rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+      <section id="publishPanel" hidden class="bg-light-surface-container-lowest border border-light-primary rounded-md p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md">
         <div class="flex items-center justify-between gap-gutter-md">
           <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Publish New Vacancy (Free)</h2>
           <button id="closePublishBtn" type="button" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="label-md">Close</button>
@@ -384,20 +384,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <textarea id="jobReqsInput" rows="2" placeholder="Required degrees, syndicate license, certifications..." class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface"></textarea>
           </label>
         </div>
-        <div class="flex justify-end gap-gutter-sm">
-          <button id="saveDraftBtn" type="button" class="inline-flex items-center justify-center bg-light-surface-container-lowest text-light-primary border border-light-outline px-gutter-lg py-gutter-sm rounded font-label text-label-lg hover:bg-light-surface-variant">Save as Draft</button>
-          <button id="confirmPublishBtn" type="button" class="inline-flex items-center justify-center bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm rounded font-label text-label-lg hover:bg-light-primary-container" data-design-text-token="label-lg">Publish Now</button>
+        <div class="flex flex-col sm:flex-row sm:justify-end gap-gutter-sm">
+          <button id="saveDraftBtn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center bg-light-surface-container-lowest text-light-primary border border-light-outline px-gutter-lg py-gutter-sm rounded font-label text-label-lg hover:bg-light-surface-variant">Save as Draft</button>
+          <button id="confirmPublishBtn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm rounded font-label text-label-lg hover:bg-light-primary-container" data-design-text-token="label-lg">Publish Now</button>
         </div>
       </section>
 
       <!-- Applicant Pipeline Header -->
-      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
           <div class="flex flex-col gap-gutter-xs">
             <h1 class="font-headline text-headline-md text-light-on-surface" data-i18n="pageTitle" data-design-text-token="headline-md">Applicants for ICU Specialist Physician</h1>
             <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Maadi Branch • 2 vacancies • 35,000 – 45,000 EGP</p>
           </div>
-          <select id="stageFilter" class="rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">
+          <select id="stageFilter" class="w-full sm:w-auto rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">
             <option value="all">All Stages</option>
             <option value="applied">Applied</option>
             <option value="under review">Under Review</option>
