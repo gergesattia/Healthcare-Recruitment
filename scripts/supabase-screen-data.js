@@ -2052,7 +2052,7 @@ async function loadMessages(user) {
       for (const message of thread) {
         const outgoing = message.sender_id === user.id;
         const bubble = document.createElement("div");
-        bubble.className = `${outgoing ? "self-end bg-light-primary text-light-on-primary" : "self-start bg-light-surface-container-low text-light-on-surface"} max-w-prose rounded-md p-gutter-md flex flex-col gap-gutter-xs`;
+        bubble.className = `${outgoing ? "self-end bg-light-primary text-light-on-primary" : "self-start bg-light-surface-container-low text-light-on-surface"} max-w-[88%] sm:max-w-prose break-words rounded-md p-gutter-md flex flex-col gap-gutter-xs`;
         if (message.content) bubble.append(createText("p", "font-body text-body-md", message.content));
         if (message.attachment_key) {
           const attBtn = createText("button", "underline text-sm text-left", "📎 Download attachment");

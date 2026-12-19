@@ -2,6 +2,12 @@
   display: none !important;
 }
 
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
 .medlink-screen-link {
   position: fixed;
   z-index: 9998;
@@ -22,4 +28,37 @@
 
 .medlink-screen-link:hover {
   background: #f1f8f7;
+}
+
+@media (max-width: 1023px) {
+  body {
+    min-height: 100dvh !important;
+    padding-bottom: 64px;
+  }
+
+  aside nav > a {
+    font-size: 13px !important;
+    padding: 8px 12px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  .medlink-screen-link {
+    right: 12px;
+    bottom: 12px;
+    padding: 6px 10px;
+    font-size: 11px;
+    opacity: 0.9;
+  }
+
+  header .font-headline.text-title-lg {
+    font-size: 17px !important;
+    line-height: 22px !important;
+  }
 }

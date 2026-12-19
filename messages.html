@@ -179,18 +179,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <span class="hidden sm:inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm" data-design-text-token="label-sm">Recruitment Inbox</span>
       </div>
 
-      <div class="flex items-center gap-gutter-sm">
+      <div class="flex flex-wrap items-center justify-end gap-gutter-xs sm:gap-gutter-sm">
         <button id="langToggleBtn" type="button" class="inline-flex items-center justify-center gap-gutter-xs bg-light-surface-container-low text-light-on-surface border border-light-outline-variant px-gutter-sm sm:px-gutter-md py-gutter-sm rounded-full font-label text-label-md hover:bg-light-surface-variant transition-colors duration-state-change">
           <span class="material-symbols-outlined text-body-lg" aria-hidden="true">translate</span>
           <span id="langToggleLabel" data-design-text-token="label-md">العربية</span>
         </button>
 
-        <a id="backToPortalLink" href="applications.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-light-outline-variant font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low" data-design-text-token="label-lg">Back to Portal</a>
+        <a id="backToPortalLink" href="applications.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm sm:px-gutter-md py-gutter-sm rounded border border-light-outline-variant font-label text-label-md sm:text-label-lg text-light-on-surface hover:bg-light-surface-container-low" data-design-text-token="label-lg">Back to Portal</a>
       </div>
     </div>
   </header>
 
-  <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md sm:px-page-margin py-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md sm:px-page-margin py-gutter-md sm:py-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-md sm:gap-gutter-lg items-start">
 
     <!-- Left 4 Cols: Authorized Conversations + Notification Alerts -->
     <aside class="lg:col-span-4 flex flex-col gap-gutter-md">
@@ -212,8 +212,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </aside>
 
     <!-- Right 8 Cols: Active Message Thread -->
-    <section class="lg:col-span-8 bg-light-surface-container-lowest border border-light-outline-variant rounded-md flex flex-col justify-between min-h-[540px]">
-      <header class="p-gutter-lg border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+    <section class="lg:col-span-8 bg-light-surface-container-lowest border border-light-outline-variant rounded-md flex flex-col justify-between min-h-[360px] lg:min-h-[540px]">
+      <header class="p-gutter-md sm:p-gutter-lg border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
         <div class="flex flex-col gap-gutter-xs">
           <div class="flex items-center gap-gutter-sm">
             <h2 id="threadTitle" class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Select a conversation</h2>
@@ -224,7 +224,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </header>
 
       <!-- Messages -->
-      <div id="threadMessages" class="p-gutter-lg flex flex-col gap-gutter-md flex-1">
+      <div id="threadMessages" class="p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md flex-1 max-h-[55vh] lg:max-h-[60vh] overflow-y-auto">
         <p class="font-body text-body-md text-light-on-surface-variant">Loading messages…</p>
       </div>
 

@@ -186,7 +186,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <span class="hidden sm:inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm" data-i18n="portalBadge" data-design-text-token="label-sm">Job Seeker Portal</span>
       </div>
 
-      <div class="flex items-center gap-gutter-sm">
+      <div class="flex flex-wrap items-center justify-end gap-gutter-xs sm:gap-gutter-sm">
         <button id="langToggleBtn" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center gap-gutter-xs bg-light-surface-container-low text-light-on-surface border border-light-outline-variant px-gutter-sm sm:px-gutter-md py-gutter-sm rounded-full font-label text-label-md hover:bg-light-surface-variant transition-colors duration-state-change">
           <span class="material-symbols-outlined text-body-lg" aria-hidden="true">translate</span>
           <span id="langToggleLabel" data-design-text-token="label-md">العربية</span>
@@ -197,11 +197,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span id="headerNotifDot" data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Unread notifications" class="absolute top-2 right-2 w-2 h-2 rounded-full bg-accent" hidden></span>
         </button>
 
-        <div class="hidden sm:flex items-center gap-gutter-sm pl-gutter-sm border-l border-light-outline-variant">
-          <img id="headerUserAvatar" src="assets/doctor-avatar.svg" alt="Profile avatar" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant">
-          <div class="flex flex-col">
-            <span id="headerUserName" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">My Account</span>
-            <span id="headerUserSub" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Healthcare Professional</span>
+        <div class="flex items-center gap-gutter-xs sm:gap-gutter-sm pl-gutter-xs sm:pl-gutter-sm border-l border-light-outline-variant min-w-0">
+          <img id="headerUserAvatar" src="assets/doctor-avatar.svg" alt="Profile avatar" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full object-cover border border-light-outline-variant shrink-0">
+          <div class="flex flex-col min-w-0 max-w-[120px] sm:max-w-none">
+            <span id="headerUserName" class="font-label text-label-md text-light-on-surface truncate" data-design-text-token="label-md">My Account</span>
+            <span id="headerUserSub" class="hidden sm:block font-label text-label-sm text-light-on-surface-variant truncate" data-design-text-token="label-sm">Healthcare Professional</span>
           </div>
         </div>
       </div>
@@ -209,11 +209,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </header>
 
   <!-- Dashboard Body: Sidebar + Main Content -->
-  <div class="flex-1 max-w-7xl w-full mx-auto px-gutter-md sm:px-page-margin py-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+  <div class="flex-1 max-w-7xl w-full mx-auto px-gutter-md sm:px-page-margin py-gutter-md sm:py-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-md sm:gap-gutter-xl items-start">
 
     <!-- Left Navigation Rail -->
-    <aside class="lg:col-span-3 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
-      <nav aria-label="Job Seeker Dashboard" class="flex flex-row lg:flex-col gap-gutter-xs overflow-x-auto">
+    <aside class="lg:col-span-3 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-sm sm:p-gutter-md flex flex-col gap-gutter-xs">
+      <nav aria-label="Job Seeker Dashboard" class="flex flex-wrap lg:flex-col gap-gutter-xs">
         <a href="index.html#jobs" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg shrink-0 transition-colors duration-state-change">
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">work_outline</span>
           <span data-i18n="navBrowse" data-design-text-token="label-lg">Browse Jobs</span>
@@ -258,7 +258,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <p class="font-body text-body-md text-light-on-surface-variant" data-i18n="pageSub" data-design-text-token="body-md">Keep your clinical credentials and CV updated for verified hospitals across Egypt.</p>
           </div>
 
-          <button id="saveProfileBtn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="self-start sm:self-auto inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm rounded font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change shrink-0">
+          <button id="saveProfileBtn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm rounded font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change shrink-0">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">save</span>
             <span id="saveProfileText" data-i18n="btnSave" data-design-text-token="label-lg">Save Changes</span>
           </button>

@@ -190,17 +190,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <a href="#sectors" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change" data-i18n="navSectors" data-design-text-token="label-lg">Specialties</a>
       </nav>
 
-      <div class="flex items-center gap-gutter-sm">
+      <div class="flex flex-wrap items-center justify-end gap-gutter-xs sm:gap-gutter-sm">
         <button id="langToggleBtn" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center gap-gutter-xs bg-light-surface-container-low text-light-on-surface border border-light-outline-variant px-gutter-sm sm:px-gutter-md py-gutter-sm rounded-full font-label text-label-md hover:bg-light-surface-variant transition-colors duration-state-change">
           <span class="material-symbols-outlined text-body-lg" aria-hidden="true">translate</span>
           <span id="langToggleLabel" data-design-text-token="label-md">العربية</span>
         </button>
 
-        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm bg-light-surface-container-lowest text-light-primary border border-light-outline px-gutter-md py-gutter-sm rounded font-label text-label-lg hover:bg-light-surface-variant transition-colors duration-state-change">
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm bg-light-surface-container-lowest text-light-primary border border-light-outline px-gutter-sm sm:px-gutter-md py-gutter-sm rounded font-label text-label-md sm:text-label-lg hover:bg-light-surface-variant transition-colors duration-state-change">
           <span data-i18n="signIn" data-design-text-token="label-lg">Sign In</span>
         </button>
 
-        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary px-gutter-md sm:px-gutter-lg py-gutter-sm rounded font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary px-gutter-sm sm:px-gutter-lg py-gutter-sm rounded font-label text-label-md sm:text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
           <span data-i18n="register" data-design-text-token="label-lg">Create Account</span>
         </button>
       </div>
@@ -209,7 +209,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <main id="top" class="flex-1">
     <!-- Search-First Split Hero -->
-    <section class="max-w-7xl mx-auto px-page-margin py-section lg:py-section-lg">
+    <section class="max-w-7xl mx-auto px-gutter-md sm:px-page-margin py-gutter-xl sm:py-section lg:py-section-lg">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
         <!-- Left Column: Copy & Tabbed Search -->
         <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
@@ -310,8 +310,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </section>
 
     <!-- Healthcare Sectors Directory -->
-    <section id="sectors" class="bg-light-surface-container-low border-y border-light-outline-variant py-section">
-      <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+    <section id="sectors" class="bg-light-surface-container-low border-y border-light-outline-variant py-gutter-xl sm:py-section">
+      <div class="max-w-7xl mx-auto px-gutter-md sm:px-page-margin flex flex-col gap-gutter-lg sm:gap-gutter-xl">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
           <div class="flex flex-col gap-gutter-xs">
             <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance" data-i18n="sectorsTitle" data-design-text-token="headline-lg">Browse by healthcare sector</h2>
@@ -349,7 +349,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </section>
 
     <!-- Live Job Feed -->
-    <section id="jobs" class="max-w-7xl mx-auto px-page-margin py-section lg:py-section-lg flex flex-col gap-gutter-xl">
+    <section id="jobs" class="max-w-7xl mx-auto px-gutter-md sm:px-page-margin py-gutter-xl sm:py-section lg:py-section-lg flex flex-col gap-gutter-lg sm:gap-gutter-xl">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
         <div class="flex flex-col gap-gutter-xs">
           <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-i18n="jobsTitle" data-design-text-token="headline-lg">Latest verified vacancies</h2>
@@ -375,8 +375,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </section>
 
     <!-- Two-Way Recruitment Strip -->
-    <section id="two-way" class="bg-light-surface-container-low border-t border-light-outline-variant py-section">
-      <div class="max-w-7xl mx-auto px-page-margin grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+    <section id="two-way" class="bg-light-surface-container-low border-t border-light-outline-variant py-gutter-xl sm:py-section">
+      <div class="max-w-7xl mx-auto px-gutter-md sm:px-page-margin grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
         <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-lg">
           <div class="flex flex-col gap-gutter-sm">
             <span class="font-label text-label-md text-light-primary" data-design-text-token="label-md">For Healthcare Professionals</span>

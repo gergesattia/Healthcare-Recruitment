@@ -179,13 +179,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <span class="hidden sm:inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm" data-i18n="portalBadge" data-design-text-token="label-sm">Employer Portal</span>
       </div>
 
-      <div class="flex items-center gap-gutter-sm">
+      <div class="flex flex-wrap items-center justify-end gap-gutter-xs sm:gap-gutter-sm">
         <button id="langToggleBtn" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center gap-gutter-xs bg-light-surface-container-low text-light-on-surface border border-light-outline-variant px-gutter-sm sm:px-gutter-md py-gutter-sm rounded-full font-label text-label-md hover:bg-light-surface-variant transition-colors duration-state-change">
           <span class="material-symbols-outlined text-body-lg" aria-hidden="true">translate</span>
           <span id="langToggleLabel" data-design-text-token="label-md">العربية</span>
         </button>
 
-        <a href="employer-dashboard.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary px-gutter-md sm:px-gutter-lg py-gutter-sm rounded font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+        <a href="employer-dashboard.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary px-gutter-sm sm:px-gutter-lg py-gutter-sm rounded font-label text-label-md sm:text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_circle</span>
           <span data-i18n="btnPublish" data-design-text-token="label-lg">Publish Vacancy</span>
         </a>
@@ -194,10 +194,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </header>
 
   <!-- Employer Workspace -->
-  <div class="flex-1 max-w-7xl w-full mx-auto px-gutter-md sm:px-page-margin py-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+  <div class="flex-1 max-w-7xl w-full mx-auto px-gutter-md sm:px-page-margin py-gutter-md sm:py-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-md sm:gap-gutter-xl items-start">
 
     <!-- Left Navigation Rail -->
-    <aside class="lg:col-span-3 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+    <aside class="lg:col-span-3 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-sm sm:p-gutter-md flex flex-col gap-gutter-md">
       <div class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
         <div class="flex flex-col">
           <span id="sidebarOrgName" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Organization</span>
@@ -209,7 +209,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </span>
       </div>
 
-      <nav aria-label="Employer Dashboard" class="flex flex-row lg:flex-col gap-gutter-xs overflow-x-auto">
+      <nav aria-label="Employer Dashboard" class="flex flex-wrap lg:flex-col gap-gutter-xs">
         <a href="employer-dashboard.html" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg shrink-0 transition-colors duration-state-change">
           <span class="flex items-center gap-gutter-sm">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
