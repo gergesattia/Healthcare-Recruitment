@@ -2034,7 +2034,7 @@ async function loadTalentSearch(user) {
   const organizationIds = memberships.map((membership) => membership.organization_id);
   const [profilesResult, jobsResult, citiesResult] = await Promise.all([
     supabase.from("job_seeker_profiles")
-      .select("id,first_name,last_name,headline,city:cities(name_en),expected_salary_min,expected_salary_max,salary_currency,availability_status,professional_specialties(specialty:specialties(name_en)),education(degree,institution,graduation_year),work_experiences(job_title,start_date)")
+      .select("id,first_name,last_name,headline,city:cities!job_seeker_profiles_city_id_fkey(name_en),expected_salary_min,expected_salary_max,salary_currency,availability_status,professional_specialties(specialty:specialties(name_en)),education(degree,institution,graduation_year),work_experiences(job_title,start_date)")
       .neq("profile_visibility", "private")
       .limit(100),
     supabase.from("jobs").select("id,title,organization_id").in("organization_id", organizationIds).eq("status", "published"),
