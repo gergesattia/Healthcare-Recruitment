@@ -1,0 +1,282 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مراجعة الـ CV (ATS) — MedLink Egypt</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D97706',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#005454',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0D6E6E',
+        'light-on-primary-container': '#9DEDEC',
+        'light-secondary': '#904D00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FE932C',
+        'light-on-secondary-container': '#663500',
+        'light-tertiary': '#743C1D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#915332',
+        'light-on-tertiary-container': '#FFD8C6',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FAF9',
+        'light-on-background': '#181C1C',
+        'light-surface': '#F7FAF9',
+        'light-surface-dim': '#D7DBDA',
+        'light-surface-bright': '#F7FAF9',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F3',
+        'light-surface-container': '#EBEEEE',
+        'light-surface-container-high': '#E6E9E8',
+        'light-surface-container-highest': '#E0E3E2',
+        'light-on-surface': '#181C1C',
+        'light-surface-variant': '#DAE5E4',
+        'light-on-surface-variant': '#3E4948',
+        'light-outline': '#6E7979',
+        'light-outline-variant': '#BEC9C8',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    html[dir="rtl"] body { font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif; }
+  </style>
+  <link rel="stylesheet" href="styles/app.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Top Dashboard Header -->
+  <header class="bg-light-surface-container-lowest border-b border-light-outline-variant sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-gutter-md sm:px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm sm:gap-gutter-lg">
+      <div class="flex items-center gap-gutter-md">
+        <a href="index.html" class="flex items-center gap-gutter-sm shrink-0">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-primary text-light-on-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">medical_services</span>
+          </span>
+          <span class="font-headline text-title-lg text-light-on-surface">MedLink Egypt</span>
+        </a>
+        <span class="hidden sm:inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm">ATS CV Review</span>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-end gap-gutter-xs sm:gap-gutter-sm">
+        <button id="langToggleBtn" type="button" class="inline-flex items-center justify-center gap-gutter-xs bg-light-surface-container-low text-light-on-surface border border-light-outline-variant px-gutter-sm sm:px-gutter-md py-gutter-sm rounded-full font-label text-label-md hover:bg-light-surface-variant transition-colors">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">translate</span>
+          <span id="langToggleLabel">English</span>
+        </button>
+
+        <div class="flex items-center gap-gutter-xs sm:gap-gutter-sm pl-gutter-xs sm:pl-gutter-sm border-l border-light-outline-variant min-w-0">
+          <img id="headerUserAvatar" src="assets/doctor-avatar.svg" alt="Profile avatar" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full object-cover border border-light-outline-variant shrink-0">
+          <div class="flex flex-col min-w-0 max-w-[120px] sm:max-w-none">
+            <span id="headerUserName" class="font-label text-label-md text-light-on-surface truncate">My Account</span>
+            <span id="headerUserSub" class="hidden sm:block font-label text-label-sm text-light-on-surface-variant truncate">Healthcare Professional</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Dashboard Body -->
+  <div class="flex-1 max-w-7xl w-full mx-auto px-gutter-md sm:px-page-margin py-gutter-md sm:py-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-md sm:gap-gutter-xl items-start">
+
+    <!-- Left Navigation Rail -->
+    <aside class="lg:col-span-3 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-sm sm:p-gutter-md flex flex-col gap-gutter-xs">
+      <nav aria-label="Job Seeker Dashboard" class="flex flex-wrap lg:flex-col gap-gutter-xs">
+        <a href="index.html#jobs" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg shrink-0 transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">work_outline</span>
+          <span data-i18n="navBrowse">تصفح الوظائف</span>
+        </a>
+        <a href="profile.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg shrink-0 transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+          <span data-i18n="navProfile">ملفي والسيرة الذاتية</span>
+        </a>
+        <a href="ats-review.html" aria-current="page" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg shrink-0">
+          <span class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">document_scanner</span>
+            <span data-i18n="navAts">مراجعة الـ CV (ATS)</span>
+          </span>
+          <span class="inline-flex items-center px-gutter-xs py-0.5 rounded-full bg-light-primary-container text-light-on-primary font-label text-label-sm">1/شهر</span>
+        </a>
+        <a href="applications.html" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg shrink-0 transition-colors">
+          <span class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">assignment_turned_in</span>
+            <span data-i18n="navApps">طلباتي</span>
+          </span>
+          <span id="navAppsCount" class="inline-flex items-center justify-center min-w-6 h-6 px-gutter-sm rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm tabular-nums">0</span>
+        </a>
+        <a href="applications.html?tab=saved" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg shrink-0 transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark_border</span>
+          <span data-i18n="navSaved">الوظائف المحفوظة</span>
+        </a>
+        <a href="applications.html?tab=interviews" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg shrink-0 transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">event_available</span>
+          <span data-i18n="navInterviews">المقابلات</span>
+        </a>
+        <a href="messages.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg shrink-0 transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat_bubble_outline</span>
+          <span data-i18n="navMessages">الرسائل</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main ATS Workspace -->
+    <main class="lg:col-span-9 flex flex-col gap-gutter-lg min-w-0">
+
+      <!-- Page Header + Quota Status -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 class="font-headline text-headline-lg-mobile md:text-headline-md text-light-on-surface" data-i18n="pageTitle">مراجعة السيرة الذاتية بنظام ATS</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-i18n="pageSub">تقييم صريح ومفصّل لسيرتك الذاتية مع توصيات عملية لزيادة فرص قبولك. متاح مجانًا مرة واحدة شهريًا لكل حساب.</p>
+          </div>
+          <span id="quotaBadge" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-variant text-light-on-surface-variant font-label text-label-md shrink-0 self-start">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">hourglass_top</span>
+            <span id="quotaBadgeText">جاري التحقق...</span>
+          </span>
+        </div>
+
+        <div id="statusAlert" hidden class="rounded-md p-gutter-md font-body text-body-md border"></div>
+      </section>
+
+      <!-- Auth Required State -->
+      <section id="authRequiredCard" hidden class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+        <span class="material-symbols-outlined text-display-lg text-light-primary" aria-hidden="true">lock</span>
+        <h2 class="font-title text-title-lg text-light-on-surface">سجّل دخولك لاستخدام مراجعة الـ CV</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant max-w-md">الميزة متاحة مجانًا مرة واحدة في الشهر لكل مستخدم مسجّل، وتُحفظ نتيجتك لتقدر ترجع لها في أي وقت.</p>
+        <a href="sign-in.html" class="inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm rounded font-label text-label-lg hover:bg-light-primary-container transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">login</span>
+          <span>تسجيل الدخول</span>
+        </a>
+      </section>
+
+      <!-- Input Form Card -->
+      <section id="reviewFormCard" hidden class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-title text-title-lg text-light-on-surface" data-i18n="formTitle">ابدأ مراجعة شهرك المجانية</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-i18n="formNote">ملاحظة: يتم تحليل النص المستخرج من الملف، لذلك لن يتم الحكم على التنسيق البصري أو الخطوط.</p>
+        </div>
+
+        <form id="atsForm" class="flex flex-col gap-gutter-md">
+          <!-- File Upload -->
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="cvFileInput" class="font-label text-label-md text-light-on-surface" data-i18n="uploadLabel">ارفع ملف الـ CV (PDF أو DOCX أو TXT)</label>
+            <div class="flex flex-col sm:flex-row sm:items-center gap-gutter-sm border border-dashed border-light-outline rounded-md p-gutter-md bg-light-surface-container-low">
+              <input id="cvFileInput" type="file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" class="block w-full text-body-md text-light-on-surface-variant file:mr-3 file:py-2 file:px-4 file:rounded file:border-0 file:text-label-md file:bg-light-primary file:text-light-on-primary hover:file:bg-light-primary-container">
+              <span id="extractStatus" class="font-label text-label-sm text-light-on-surface-variant shrink-0"></span>
+            </div>
+          </div>
+
+          <!-- Pasted CV Text -->
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="cvTextInput" class="font-label text-label-md text-light-on-surface" data-i18n="cvTextLabel">أو الصق نص السيرة الذاتية مباشرة</label>
+            <textarea id="cvTextInput" rows="7" placeholder="الصق نص الـ CV هنا أو ارفع ملف ليتم استخراج النص تلقائيًا..." class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"></textarea>
+          </div>
+
+          <!-- Optional Job Description -->
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="jdTextInput" class="font-label text-label-md text-light-on-surface" data-i18n="jdLabel">الوصف الوظيفي (اختياري — لمطابقة الكلمات المفتاحية بدقة أكبر)</label>
+            <textarea id="jdTextInput" rows="4" placeholder="الصق تفاصيل الوظيفة اللي بتقدّم عليها (اختياري)..." class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"></textarea>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
+            <p class="font-body text-body-md text-light-on-surface-variant" data-i18n="quotaWarning">بمجرد إتمام التحليل بنجاح تُستهلك مراجعتك المجانية لهذا الشهر.</p>
+            <button id="submitReviewBtn" type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary px-gutter-xl py-gutter-sm rounded font-label text-label-lg hover:bg-light-primary-container transition-colors disabled:opacity-60 disabled:cursor-not-allowed">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+              <span id="submitBtnText">تحليل السيرة الذاتية</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Report Output Container -->
+      <section id="reportSection" hidden class="flex flex-col gap-gutter-lg"></section>
+
+      <!-- Previous Monthly Reviews -->
+      <section id="historySection" hidden class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 class="font-title text-title-lg text-light-on-surface" data-i18n="historyTitle">سجل المراجعات السابقة</h2>
+        <div id="historyList" class="flex flex-col gap-gutter-sm"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Document text extraction libraries (loaded in browser only) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://unpkg.com/mammoth@1.8.0/mammoth.browser.min.js"></script>
+  <script src="scripts/app.js"></script>
+  <script src="scripts/supabase-config.js"></script>
+  <script type="module" src="scripts/ats-review.js"></script>
+</body></html>
