@@ -150,14 +150,31 @@ function parseJsonFromModel(text) {
   }
 }
 
+async function fetchWithTimeout(url, options = {}, timeoutMs = 10000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { ...options, signal: controller.signal });
+  } catch (err) {
+    if (err?.name === "AbortError") {
+      const timeoutErr = new Error(`request_timeout:${timeoutMs}`);
+      timeoutErr.code = "timeout";
+      throw timeoutErr;
+    }
+    throw err;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 async function verifyUser(accessToken) {
   const apiKey = SUPABASE_SERVICE_ROLE_KEY || SUPABASE_ANON_KEY;
-  const response = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
+  const response = await fetchWithTimeout(`${SUPABASE_URL}/auth/v1/user`, {
     headers: {
       Authorization: `Bearer ${accessToken}`,
       apikey: apiKey,
     },
-  });
+  }, 10000);
   if (!response.ok) return null;
   return response.json();
 }
@@ -177,9 +194,9 @@ function getDbHeaders(accessToken) {
 
 async function getMonthlyReview(userId, reviewMonth, accessToken) {
   const url = `${SUPABASE_URL}/rest/v1/cv_reviews?user_id=eq.${encodeURIComponent(userId)}&review_month=eq.${encodeURIComponent(reviewMonth)}&select=*&limit=1`;
-  const response = await fetch(url, {
+  const response = await fetchWithTimeout(url, {
     headers: getDbHeaders(accessToken),
-  });
+  }, 10000);
   if (!response.ok) {
     const errText = await response.text();
     if (errText.includes("PGRST205") || errText.includes("does not exist")) {
@@ -194,7 +211,7 @@ async function getMonthlyReview(userId, reviewMonth, accessToken) {
 }
 
 async function saveReview(record, accessToken) {
-  const response = await fetch(`${SUPABASE_URL}/rest/v1/cv_reviews`, {
+  const response = await fetchWithTimeout(`${SUPABASE_URL}/rest/v1/cv_reviews`, {
     method: "POST",
     headers: {
       ...getDbHeaders(accessToken),
@@ -202,7 +219,7 @@ async function saveReview(record, accessToken) {
       Prefer: "return=representation",
     },
     body: JSON.stringify(record),
-  });
+  }, 10000);
   if (response.status === 409) {
     return { conflict: true };
   }
@@ -246,30 +263,47 @@ async function callGemini(userPayload) {
 }
 
 async function callOpenRouter(userPayload) {
-  const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${OPENROUTER_API_KEY}`,
-      "HTTP-Referer": "https://healthcare-recruitment-zeta.vercel.app",
-      "X-Title": "MedLink Egypt ATS CV Review",
-    },
-    body: JSON.stringify({
-      model: OPENROUTER_MODEL,
-      temperature: 0.2,
-      messages: [
-        { role: "system", content: ATS_SYSTEM_PROMPT },
-        { role: "user", content: userPayload },
-      ],
-    }),
-  });
-  if (!response.ok) {
-    const errText = await response.text();
-    throw new Error(`openrouter_failed:${response.status}:${errText}`);
+  const models = [OPENROUTER_MODEL];
+  if (OPENROUTER_MODEL !== "openrouter/free") models.push("openrouter/free");
+  else models.push("openrouter/free");
+
+  let lastError = null;
+  for (let i = 0; i < models.length; i += 1) {
+    const model = models[i];
+    const started = Date.now();
+    try {
+      const response = await fetchWithTimeout("https://openrouter.ai/api/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${OPENROUTER_API_KEY}`,
+          "HTTP-Referer": "https://healthcare-recruitment-zeta.vercel.app",
+          "X-Title": "MedLink Egypt ATS CV Review",
+        },
+        body: JSON.stringify({
+          model,
+          temperature: 0.2,
+          max_tokens: 1800,
+          messages: [
+            { role: "system", content: ATS_SYSTEM_PROMPT },
+            { role: "user", content: userPayload },
+          ],
+        }),
+      }, 25000);
+      if (!response.ok) {
+        const errText = await response.text();
+        throw new Error(`openrouter_failed:${response.status}:${errText.slice(0, 300)}`);
+      }
+      const data = await response.json();
+      const text = data?.choices?.[0]?.message?.content || "";
+      console.log("openrouter_ok", { attempt: i + 1, requestedModel: model, usedModel: data?.model, ms: Date.now() - started });
+      return parseJsonFromModel(text);
+    } catch (err) {
+      lastError = err;
+      console.warn("openrouter_attempt_failed", { attempt: i + 1, model, ms: Date.now() - started, message: err?.message });
+    }
   }
-  const data = await response.json();
-  const text = data?.choices?.[0]?.message?.content || "";
-  return parseJsonFromModel(text);
+  throw lastError || new Error("openrouter_failed");
 }
 
 async function callOpenAI(userPayload) {
@@ -439,6 +473,12 @@ module.exports = async (req, res) => {
       return res.status(503).json({
         error: "table_missing",
         message: "جدول مراجعات الـ CV غير مُنشأ بعد في قاعدة البيانات. يرجى تشغيل ملف SQL الخاص بالميزة في Supabase.",
+      });
+    }
+    if (err?.code === "timeout") {
+      return res.status(504).json({
+        error: "ai_timeout",
+        message: "استغرق التحليل وقتًا أطول من المعتاد بسبب ضغط على مزوّد الذكاء الاصطناعي. لم تُستهلك محاولتك الشهرية، حاول مرة أخرى بعد قليل.",
       });
     }
     return res.status(500).json({

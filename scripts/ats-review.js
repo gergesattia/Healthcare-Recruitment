@@ -456,8 +456,16 @@ atsForm?.addEventListener("submit", async (event) => {
   }
 
   submitReviewBtn.disabled = true;
+  let elapsed = 0;
   submitBtnText.textContent = "جاري تحليل الـ CV...";
-  showAlert("جاري تحليل السيرة الذاتية، قد يستغرق الأمر بضع ثوانٍ...", "info");
+  showAlert("جاري تحليل السيرة الذاتية، قد يستغرق الأمر من 10 إلى 30 ثانية...", "info");
+  const timerId = setInterval(() => {
+    elapsed += 1;
+    submitBtnText.textContent = `جاري التحليل... (${elapsed} ث)`;
+  }, 1000);
+
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 65000);
 
   try {
     const res = await fetch("/api/ats-review", {
@@ -472,9 +480,17 @@ atsForm?.addEventListener("submit", async (event) => {
         filename: currentFilename,
         sourceType: currentSourceType,
       }),
+      signal: controller.signal,
     });
 
-    const data = await res.json();
+    const rawText = await res.text();
+    let data = {};
+    try {
+      data = rawText ? JSON.parse(rawText) : {};
+    } catch {
+      data = { message: "استغرق الخادم وقتًا أطول من المعتاد أو أرجع استجابة غير صالحة. لم تُستهلك محاولتك الشهرية، حاول مرة أخرى." };
+    }
+
     if (res.status === 429) {
       const nextDate = formatArabicDate(data.next_available_at);
       setQuotaBadge("used", `تم الاستخدام • المتاح في ${nextDate}`);
@@ -508,8 +524,14 @@ atsForm?.addEventListener("submit", async (event) => {
     reportSection.scrollIntoView({ behavior: "smooth", block: "start" });
   } catch (err) {
     console.error("Submit review error:", err);
-    showAlert("تعذر الاتصال بالخادم. لم تُستهلك محاولتك الشهرية، حاول مرة أخرى.", "error");
+    if (err?.name === "AbortError") {
+      showAlert("انتهى وقت الانتظار (65 ثانية). لم تُستهلك محاولتك الشهرية، حاول مرة أخرى.", "error");
+    } else {
+      showAlert("تعذر الاتصال بالخادم. لم تُستهلك محاولتك الشهرية، حاول مرة أخرى.", "error");
+    }
   } finally {
+    clearInterval(timerId);
+    clearTimeout(timeoutId);
     submitReviewBtn.disabled = false;
     submitBtnText.textContent = "تحليل السيرة الذاتية";
   }
