@@ -1,5 +1,5 @@
 const SUPABASE_URL = process.env.SUPABASE_URL || "https://zfwkjhnojwfsjleoipin.supabase.co";
-const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY || process.env.SUPABASE_PUBLISHABLE_KEY || "";
+const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY || process.env.SUPABASE_PUBLISHABLE_KEY || "sb_publishable_nvQM5NDLwpxFzMPGriCUpg_n3QDDxX1";
 const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || "";
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || "";
 const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
@@ -162,28 +162,42 @@ async function verifyUser(accessToken) {
   return response.json();
 }
 
-async function getMonthlyReview(userId, reviewMonth) {
-  const url = `${SUPABASE_URL}/rest/v1/cv_reviews?user_id=eq.${encodeURIComponent(userId)}&review_month=eq.${encodeURIComponent(reviewMonth)}&select=*&limit=1`;
-  const response = await fetch(url, {
-    headers: {
+function getDbHeaders(accessToken) {
+  if (SUPABASE_SERVICE_ROLE_KEY) {
+    return {
       apikey: SUPABASE_SERVICE_ROLE_KEY,
       Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`,
-    },
+    };
+  }
+  return {
+    apikey: SUPABASE_ANON_KEY,
+    Authorization: `Bearer ${accessToken}`,
+  };
+}
+
+async function getMonthlyReview(userId, reviewMonth, accessToken) {
+  const url = `${SUPABASE_URL}/rest/v1/cv_reviews?user_id=eq.${encodeURIComponent(userId)}&review_month=eq.${encodeURIComponent(reviewMonth)}&select=*&limit=1`;
+  const response = await fetch(url, {
+    headers: getDbHeaders(accessToken),
   });
   if (!response.ok) {
     const errText = await response.text();
+    if (errText.includes("PGRST205") || errText.includes("does not exist")) {
+      const err = new Error("table_missing");
+      err.code = "table_missing";
+      throw err;
+    }
     throw new Error(`db_read_failed:${response.status}:${errText}`);
   }
   const rows = await response.json();
   return Array.isArray(rows) && rows.length > 0 ? rows[0] : null;
 }
 
-async function saveReview(record) {
+async function saveReview(record, accessToken) {
   const response = await fetch(`${SUPABASE_URL}/rest/v1/cv_reviews`, {
     method: "POST",
     headers: {
-      apikey: SUPABASE_SERVICE_ROLE_KEY,
-      Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`,
+      ...getDbHeaders(accessToken),
       "Content-Type": "application/json",
       Prefer: "return=representation",
     },
@@ -196,6 +210,11 @@ async function saveReview(record) {
     const errText = await response.text();
     if (errText.includes("23505") || errText.includes("cv_reviews_one_per_month")) {
       return { conflict: true };
+    }
+    if (errText.includes("PGRST205") || errText.includes("does not exist")) {
+      const err = new Error("table_missing");
+      err.code = "table_missing";
+      throw err;
     }
     throw new Error(`db_write_failed:${response.status}:${errText}`);
   }
@@ -304,13 +323,6 @@ module.exports = async (req, res) => {
     return res.status(405).json({ error: "method_not_allowed", message: "Method not allowed." });
   }
 
-  if (!SUPABASE_SERVICE_ROLE_KEY) {
-    return res.status(503).json({
-      error: "service_unconfigured",
-      message: "خدمة مراجعة السيرة الذاتية غير مفعّلة حاليًا. يرجى المحاولة لاحقًا.",
-    });
-  }
-
   const authHeader = String(req.headers.authorization || "");
   const token = authHeader.startsWith("Bearer ") ? authHeader.slice(7).trim() : "";
   if (!token) {
@@ -333,7 +345,7 @@ module.exports = async (req, res) => {
 
   try {
     if (req.method === "GET") {
-      const existing = await getMonthlyReview(user.id, reviewMonth);
+      const existing = await getMonthlyReview(user.id, reviewMonth, token);
       return res.status(200).json({
         can_review: !existing,
         review_month: reviewMonth,
@@ -343,7 +355,7 @@ module.exports = async (req, res) => {
       });
     }
 
-    const existing = await getMonthlyReview(user.id, reviewMonth);
+    const existing = await getMonthlyReview(user.id, reviewMonth, token);
     if (existing) {
       return res.status(429).json({
         error: "monthly_limit_reached",
@@ -401,10 +413,10 @@ module.exports = async (req, res) => {
       is_cv: evaluation.is_cv,
       total_score: evaluation.total_score,
       result: evaluation,
-    });
+    }, token);
 
     if (saved.conflict) {
-      const latest = await getMonthlyReview(user.id, reviewMonth);
+      const latest = await getMonthlyReview(user.id, reviewMonth, token);
       return res.status(429).json({
         error: "monthly_limit_reached",
         message: "لقد استخدمت مراجعة الـ CV المجانية الخاصة بك لهذا الشهر.",
@@ -423,6 +435,12 @@ module.exports = async (req, res) => {
     });
   } catch (err) {
     console.error("ats-review error:", err);
+    if (err?.code === "table_missing") {
+      return res.status(503).json({
+        error: "table_missing",
+        message: "جدول مراجعات الـ CV غير مُنشأ بعد في قاعدة البيانات. يرجى تشغيل ملف SQL الخاص بالميزة في Supabase.",
+      });
+    }
     return res.status(500).json({
       error: "review_failed",
       message: "حدث خطأ أثناء تحليل السيرة الذاتية. لم يتم استهلاك محاولتك الشهرية، يرجى المحاولة مرة أخرى.",

@@ -19,8 +19,8 @@ CREATE INDEX IF NOT EXISTS cv_reviews_user_created_idx
 ALTER TABLE public.cv_reviews ENABLE ROW LEVEL SECURITY;
 
 REVOKE ALL ON TABLE public.cv_reviews FROM anon;
-REVOKE INSERT, UPDATE, DELETE ON TABLE public.cv_reviews FROM authenticated;
-GRANT SELECT ON TABLE public.cv_reviews TO authenticated;
+REVOKE UPDATE, DELETE ON TABLE public.cv_reviews FROM authenticated;
+GRANT SELECT, INSERT ON TABLE public.cv_reviews TO authenticated;
 
 DROP POLICY IF EXISTS "Users can view their own cv reviews" ON public.cv_reviews;
 CREATE POLICY "Users can view their own cv reviews"
@@ -28,3 +28,13 @@ CREATE POLICY "Users can view their own cv reviews"
   FOR SELECT
   TO authenticated
   USING ((SELECT auth.uid()) = user_id);
+
+DROP POLICY IF EXISTS "Users can insert one cv review per month" ON public.cv_reviews;
+CREATE POLICY "Users can insert one cv review per month"
+  ON public.cv_reviews
+  FOR INSERT
+  TO authenticated
+  WITH CHECK (
+    (SELECT auth.uid()) = user_id
+    AND review_month = date_trunc('month', now() at time zone 'utc')::date
+  );
