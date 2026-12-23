@@ -3,6 +3,8 @@ const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY || process.env.SUPABASE_
 const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || "";
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || "";
 const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+const OPENROUTER_API_KEY = process.env.OPENROUTER_API_KEY || "";
+const OPENROUTER_MODEL = process.env.OPENROUTER_MODEL || "openrouter/auto";
 const OPENAI_API_KEY = process.env.OPENAI_API_KEY || "";
 const OPENAI_MODEL = process.env.OPENAI_MODEL || "gpt-4o-mini";
 
@@ -136,7 +138,16 @@ function parseJsonFromModel(text) {
     .replace(/^```\s*/i, "")
     .replace(/\s*```$/, "")
     .trim();
-  return JSON.parse(cleaned);
+  try {
+    return JSON.parse(cleaned);
+  } catch {
+    const start = cleaned.indexOf("{");
+    const end = cleaned.lastIndexOf("}");
+    if (start !== -1 && end > start) {
+      return JSON.parse(cleaned.slice(start, end + 1));
+    }
+    throw new Error("invalid_json_from_model");
+  }
 }
 
 async function verifyUser(accessToken) {
@@ -212,6 +223,33 @@ async function callGemini(userPayload) {
   }
   const data = await response.json();
   const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+  return parseJsonFromModel(text);
+}
+
+async function callOpenRouter(userPayload) {
+  const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${OPENROUTER_API_KEY}`,
+      "HTTP-Referer": "https://healthcare-recruitment-zeta.vercel.app",
+      "X-Title": "MedLink Egypt ATS CV Review",
+    },
+    body: JSON.stringify({
+      model: OPENROUTER_MODEL,
+      temperature: 0.2,
+      messages: [
+        { role: "system", content: ATS_SYSTEM_PROMPT },
+        { role: "user", content: userPayload },
+      ],
+    }),
+  });
+  if (!response.ok) {
+    const errText = await response.text();
+    throw new Error(`openrouter_failed:${response.status}:${errText}`);
+  }
+  const data = await response.json();
+  const text = data?.choices?.[0]?.message?.content || "";
   return parseJsonFromModel(text);
 }
 
@@ -301,7 +339,7 @@ module.exports = async (req, res) => {
         review_month: reviewMonth,
         next_available_at: nextAvailableAt,
         current_review: existing,
-        ai_ready: Boolean(GEMINI_API_KEY || OPENAI_API_KEY),
+        ai_ready: Boolean(OPENROUTER_API_KEY || GEMINI_API_KEY || OPENAI_API_KEY),
       });
     }
 
@@ -316,7 +354,7 @@ module.exports = async (req, res) => {
       });
     }
 
-    if (!GEMINI_API_KEY && !OPENAI_API_KEY) {
+    if (!OPENROUTER_API_KEY && !GEMINI_API_KEY && !OPENAI_API_KEY) {
       return res.status(503).json({
         error: "ai_unconfigured",
         message: "خدمة التحليل الذكي غير مفعّلة حاليًا. يرجى المحاولة لاحقًا.",
@@ -347,9 +385,11 @@ module.exports = async (req, res) => {
       jobDescription ? `\n<JOB_DESCRIPTION_DATA>\n${jobDescription}\n</JOB_DESCRIPTION_DATA>` : "\n<JOB_DESCRIPTION_DATA>\n(Not provided)\n</JOB_DESCRIPTION_DATA>",
     ].join("\n");
 
-    const rawEvaluation = GEMINI_API_KEY
-      ? await callGemini(userPayload)
-      : await callOpenAI(userPayload);
+    const rawEvaluation = OPENROUTER_API_KEY
+      ? await callOpenRouter(userPayload)
+      : GEMINI_API_KEY
+        ? await callGemini(userPayload)
+        : await callOpenAI(userPayload);
 
     const evaluation = sanitizeResult(rawEvaluation);
 
