@@ -4,7 +4,7 @@ const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || "";
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || "";
 const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
 const OPENROUTER_API_KEY = process.env.OPENROUTER_API_KEY || "";
-const OPENROUTER_MODEL = process.env.OPENROUTER_MODEL || "openrouter/free";
+const OPENROUTER_MODEL = process.env.OPENROUTER_MODEL || "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free";
 const OPENAI_API_KEY = process.env.OPENAI_API_KEY || "";
 const OPENAI_MODEL = process.env.OPENAI_MODEL || "gpt-4o-mini";
 
@@ -150,11 +150,13 @@ function parseJsonFromModel(text) {
   }
 }
 
-async function fetchWithTimeout(url, options = {}, timeoutMs = 10000) {
+async function fetchTextWithTimeout(url, options = {}, timeoutMs = 10000) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    return await fetch(url, { ...options, signal: controller.signal });
+    const response = await fetch(url, { ...options, signal: controller.signal });
+    const text = await response.text();
+    return { response, text };
   } catch (err) {
     if (err?.name === "AbortError") {
       const timeoutErr = new Error(`request_timeout:${timeoutMs}`);
@@ -169,14 +171,14 @@ async function fetchWithTimeout(url, options = {}, timeoutMs = 10000) {
 
 async function verifyUser(accessToken) {
   const apiKey = SUPABASE_SERVICE_ROLE_KEY || SUPABASE_ANON_KEY;
-  const response = await fetchWithTimeout(`${SUPABASE_URL}/auth/v1/user`, {
+  const { response, text } = await fetchTextWithTimeout(`${SUPABASE_URL}/auth/v1/user`, {
     headers: {
       Authorization: `Bearer ${accessToken}`,
       apikey: apiKey,
     },
   }, 10000);
   if (!response.ok) return null;
-  return response.json();
+  return JSON.parse(text);
 }
 
 function getDbHeaders(accessToken) {
@@ -194,24 +196,23 @@ function getDbHeaders(accessToken) {
 
 async function getMonthlyReview(userId, reviewMonth, accessToken) {
   const url = `${SUPABASE_URL}/rest/v1/cv_reviews?user_id=eq.${encodeURIComponent(userId)}&review_month=eq.${encodeURIComponent(reviewMonth)}&select=*&limit=1`;
-  const response = await fetchWithTimeout(url, {
+  const { response, text } = await fetchTextWithTimeout(url, {
     headers: getDbHeaders(accessToken),
   }, 10000);
   if (!response.ok) {
-    const errText = await response.text();
-    if (errText.includes("PGRST205") || errText.includes("does not exist")) {
+    if (text.includes("PGRST205") || text.includes("does not exist")) {
       const err = new Error("table_missing");
       err.code = "table_missing";
       throw err;
     }
-    throw new Error(`db_read_failed:${response.status}:${errText}`);
+    throw new Error(`db_read_failed:${response.status}:${text}`);
   }
-  const rows = await response.json();
+  const rows = JSON.parse(text);
   return Array.isArray(rows) && rows.length > 0 ? rows[0] : null;
 }
 
 async function saveReview(record, accessToken) {
-  const response = await fetchWithTimeout(`${SUPABASE_URL}/rest/v1/cv_reviews`, {
+  const { response, text } = await fetchTextWithTimeout(`${SUPABASE_URL}/rest/v1/cv_reviews`, {
     method: "POST",
     headers: {
       ...getDbHeaders(accessToken),
@@ -224,18 +225,17 @@ async function saveReview(record, accessToken) {
     return { conflict: true };
   }
   if (!response.ok) {
-    const errText = await response.text();
-    if (errText.includes("23505") || errText.includes("cv_reviews_one_per_month")) {
+    if (text.includes("23505") || text.includes("cv_reviews_one_per_month")) {
       return { conflict: true };
     }
-    if (errText.includes("PGRST205") || errText.includes("does not exist")) {
+    if (text.includes("PGRST205") || text.includes("does not exist")) {
       const err = new Error("table_missing");
       err.code = "table_missing";
       throw err;
     }
-    throw new Error(`db_write_failed:${response.status}:${errText}`);
+    throw new Error(`db_write_failed:${response.status}:${text}`);
   }
-  const rows = await response.json();
+  const rows = JSON.parse(text);
   return { row: Array.isArray(rows) ? rows[0] : rows };
 }
 
@@ -263,16 +263,35 @@ async function callGemini(userPayload) {
 }
 
 async function callOpenRouter(userPayload) {
-  const models = [OPENROUTER_MODEL];
-  if (OPENROUTER_MODEL !== "openrouter/free") models.push("openrouter/free");
-  else models.push("openrouter/free");
+  const candidates = [
+    { model: "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free", disableReasoning: true, timeoutMs: 25000 },
+    { model: "nvidia/nemotron-3.5-lightning:free", disableReasoning: true, timeoutMs: 25000 },
+    { model: "openrouter/free", disableReasoning: false, timeoutMs: 28000 },
+  ];
+
+  if (OPENROUTER_MODEL && OPENROUTER_MODEL !== "openrouter/free"
+    && !candidates.some((c) => c.model === OPENROUTER_MODEL)) {
+    candidates.unshift({ model: OPENROUTER_MODEL, disableReasoning: false, timeoutMs: 25000 });
+  }
 
   let lastError = null;
-  for (let i = 0; i < models.length; i += 1) {
-    const model = models[i];
+  for (let i = 0; i < candidates.length; i += 1) {
+    const { model, disableReasoning, timeoutMs } = candidates[i];
     const started = Date.now();
     try {
-      const response = await fetchWithTimeout("https://openrouter.ai/api/v1/chat/completions", {
+      const bodyPayload = {
+        model,
+        temperature: 0.2,
+        max_tokens: 4096,
+        messages: [
+          { role: "system", content: ATS_SYSTEM_PROMPT },
+          { role: "user", content: userPayload },
+        ],
+      };
+      if (disableReasoning) {
+        bodyPayload.reasoning = { enabled: false };
+      }
+      const { response, text: rawBody } = await fetchTextWithTimeout("https://openrouter.ai/api/v1/chat/completions", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -280,21 +299,12 @@ async function callOpenRouter(userPayload) {
           "HTTP-Referer": "https://healthcare-recruitment-zeta.vercel.app",
           "X-Title": "MedLink Egypt ATS CV Review",
         },
-        body: JSON.stringify({
-          model,
-          temperature: 0.2,
-          max_tokens: 1800,
-          messages: [
-            { role: "system", content: ATS_SYSTEM_PROMPT },
-            { role: "user", content: userPayload },
-          ],
-        }),
-      }, 25000);
+        body: JSON.stringify(bodyPayload),
+      }, timeoutMs);
       if (!response.ok) {
-        const errText = await response.text();
-        throw new Error(`openrouter_failed:${response.status}:${errText.slice(0, 300)}`);
+        throw new Error(`openrouter_failed:${response.status}:${rawBody.slice(0, 300)}`);
       }
-      const data = await response.json();
+      const data = JSON.parse(rawBody);
       const text = data?.choices?.[0]?.message?.content || "";
       console.log("openrouter_ok", { attempt: i + 1, requestedModel: model, usedModel: data?.model, ms: Date.now() - started });
       return parseJsonFromModel(text);
