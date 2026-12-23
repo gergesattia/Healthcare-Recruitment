@@ -270,13 +270,7 @@ async function loadJobs() {
   const grid = document.getElementById("jobsGrid");
   if (!grid) return;
 
-  const user = await getCurrentUser();
-  if (user) {
-    const roles = await getRoles(user.id);
-    syncHeaderAuth(user, roles);
-  }
-
-  const [{ data: jobs, error }, { data: cities }] = await Promise.all([
+  const [{ data: jobs, error }, { data: cities }, user] = await Promise.all([
     supabase
       .from("jobs")
       .select("id,title,description,requirements,employment_type,experience_min,experience_max,salary_min,salary_max,salary_negotiable,salary_currency,vacancies,published_at,organization:organizations!inner(name),specialty:specialties(name_en),city:cities(name_en)")
@@ -284,25 +278,52 @@ async function loadJobs() {
       .order("published_at", { ascending: false })
       .limit(24),
     supabase.from("cities").select("name_en").order("name_en"),
+    getCurrentUser(),
   ]);
+  if (user) {
+    const roles = await getRoles(user.id);
+    syncHeaderAuth(user, roles);
+  }
   if (error) throw error;
+
+  const isArabic = document.documentElement.getAttribute("lang") === "ar";
+  const updateSectorCounts = (list) => {
+    document.querySelectorAll("[data-sector-count]").forEach((el) => {
+      const sec = el.getAttribute("data-sector-count");
+      const count = (list || []).filter((j) => {
+        const sp = j.specialty?.name_en || "";
+        const s = /lab/i.test(sp) ? "Labs" : (sp.split(" ")[0] || "");
+        return s === sec;
+      }).length;
+      el.textContent = isArabic
+        ? `${count} وظيفة متاحة`
+        : `${count} open role${count === 1 ? "" : "s"}`;
+    });
+  };
+  updateSectorCounts(jobs);
 
   const citySelect = document.getElementById("citySelect");
   if (citySelect && cities?.length) {
-    citySelect.replaceChildren(new Option("All Governorates", "all"));
+    citySelect.replaceChildren(new Option(isArabic ? "كل المحافظات" : "All Governorates", "all"));
     for (const c of cities) citySelect.add(new Option(c.name_en, c.name_en));
   }
 
   if (!jobs.length) {
-    showEmpty(grid, "There are no verified vacancies available right now. Employers can register & verify an organization to publish vacancies.");
+    showEmpty(grid, isArabic
+      ? "لا توجد وظائف موثقة متاحة حاليًا."
+      : "There are no verified vacancies available right now. Employers can register & verify an organization to publish vacancies.");
     const countLabel = document.getElementById("jobsCountLabel");
-    if (countLabel) countLabel.textContent = "Showing 0 open positions";
+    if (countLabel) countLabel.textContent = isArabic ? "عرض 0 وظيفة متاحة" : "Showing 0 open positions";
     return;
   }
 
   grid.replaceChildren();
   const countLabel = document.getElementById("jobsCountLabel");
-  if (countLabel) countLabel.textContent = `Showing ${jobs.length} open position${jobs.length === 1 ? "" : "s"}`;
+  if (countLabel) {
+    countLabel.textContent = isArabic
+      ? `عرض ${jobs.length} وظيفة متاحة`
+      : `Showing ${jobs.length} open position${jobs.length === 1 ? "" : "s"}`;
+  }
 
   for (const job of jobs) {
     const card = document.createElement("article");
@@ -316,7 +337,7 @@ async function loadJobs() {
     }[job.employment_type] || "";
     const city = job.city?.name_en || "";
     const specialty = job.specialty?.name_en || "";
-    const sector = specialty === "Medical Laboratory Sciences" ? "Labs" : (specialty.split(" ")[0] || "");
+    const sector = /lab/i.test(specialty) ? "Labs" : (specialty.split(" ")[0] || "");
     card.dataset.jobCard = "";
     card.dataset.jobId = job.id;
     card.dataset.sector = sector;

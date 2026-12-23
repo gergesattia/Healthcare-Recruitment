@@ -1,5 +1,19 @@
 (() => {
+  const LANG_KEY = "medlink_lang";
+
+  // Persist language choice whenever the user clicks the toggle button
   document.addEventListener("click", (event) => {
+    const langBtn = event.target.closest("#langToggleBtn");
+    if (langBtn) {
+      setTimeout(() => {
+        const lang = document.documentElement.getAttribute("lang");
+        if (lang === "ar" || lang === "en") {
+          try { localStorage.setItem(LANG_KEY, lang); } catch {}
+        }
+      }, 0);
+      return;
+    }
+
     const button = event.target.closest("button");
     if (!button) return;
 
@@ -20,4 +34,26 @@
       }
     }
   });
+
+  // Restore saved language seamlessly across all pages
+  const restoreLanguage = () => {
+    let saved = null;
+    try { saved = localStorage.getItem(LANG_KEY); } catch {}
+    if (saved !== "ar" && saved !== "en") return;
+    const current = document.documentElement.getAttribute("lang") === "ar" ? "ar" : "en";
+    if (saved === current) return;
+    const langBtn = document.getElementById("langToggleBtn");
+    if (langBtn) {
+      langBtn.click();
+    } else {
+      document.documentElement.setAttribute("lang", saved);
+      document.documentElement.setAttribute("dir", saved === "ar" ? "rtl" : "ltr");
+    }
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", restoreLanguage, { once: true });
+  } else {
+    restoreLanguage();
+  }
 })();

@@ -2,10 +2,44 @@
   display: none !important;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 html,
 body {
   max-width: 100%;
   overflow-x: hidden;
+}
+
+/* Consistent Arabic RTL alignment and spacing across all screens */
+html[dir="rtl"] body {
+  font-family: "Cairo", "Plus Jakarta Sans", sans-serif;
+}
+
+html[dir="rtl"] .text-left,
+html[dir="rtl"] .sector-tile {
+  text-align: right !important;
+}
+
+html[dir="rtl"] .border-l {
+  border-left-width: 0 !important;
+  border-right-width: 1px !important;
+}
+
+html[dir="rtl"] .pl-gutter-xs {
+  padding-left: 0 !important;
+  padding-right: 4px !important;
+}
+
+html[dir="rtl"] .pl-gutter-sm {
+  padding-left: 0 !important;
+  padding-right: 8px !important;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
 }
 
 @media (max-width: 1023px) {
@@ -29,5 +63,9 @@ body {
   header .font-headline.text-title-lg {
     font-size: 17px !important;
     line-height: 22px !important;
+  }
+
+  .sector-tile {
+    padding: 16px !important;
   }
 }

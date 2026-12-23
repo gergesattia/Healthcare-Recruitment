@@ -317,32 +317,32 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance" data-i18n="sectorsTitle" data-design-text-token="headline-lg">Browse by healthcare sector</h2>
             <p class="font-body text-body-md text-light-on-surface-variant max-w-prose" data-i18n="sectorsSubtitle" data-design-text-token="body-md">Select a clinical specialty to filter open vacancies across Egypt.</p>
           </div>
-          <button id="resetSectorBtn" type="button" class="self-start md:self-auto font-label text-label-lg text-light-primary hover:text-light-primary-container transition-colors duration-state-change" data-design-text-token="label-lg">View all 13 sectors</button>
+          <button id="resetSectorBtn" type="button" class="self-start md:self-auto font-label text-label-lg text-light-primary hover:text-light-primary-container transition-colors duration-state-change" data-i18n="viewAllSectors" data-design-text-token="label-lg">View all sectors</button>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
           <button type="button" data-sector="Medicine" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="sector-tile text-left h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm hover:border-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change">
             <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">stethoscope</span>
-            <h3 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Medicine &amp; Doctors</h3>
-            <p class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">142 open roles</p>
+            <h3 class="font-body text-title-md text-light-on-surface" data-i18n="sectorMedicine" data-design-text-token="title-md">Medicine &amp; Doctors</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-sector-count="Medicine" data-design-text-token="body-md">—</p>
           </button>
 
           <button type="button" data-sector="Pharmacy" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="sector-tile text-left h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm hover:border-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change">
             <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">medication</span>
-            <h3 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Pharmacy</h3>
-            <p class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">96 open roles</p>
+            <h3 class="font-body text-title-md text-light-on-surface" data-i18n="sectorPharmacy" data-design-text-token="title-md">Pharmacy</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-sector-count="Pharmacy" data-design-text-token="body-md">—</p>
           </button>
 
           <button type="button" data-sector="Nursing" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="sector-tile text-left h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm hover:border-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change">
             <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">vaccines</span>
-            <h3 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Nursing</h3>
-            <p class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">118 open roles</p>
+            <h3 class="font-body text-title-md text-light-on-surface" data-i18n="sectorNursing" data-design-text-token="title-md">Nursing</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-sector-count="Nursing" data-design-text-token="body-md">—</p>
           </button>
 
           <button type="button" data-sector="Labs" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="sector-tile text-left h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm hover:border-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change">
             <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">biotech</span>
-            <h3 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Medical Laboratories</h3>
-            <p class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">64 open roles</p>
+            <h3 class="font-body text-title-md text-light-on-surface" data-i18n="sectorLabs" data-design-text-token="title-md">Medical Laboratories</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-sector-count="Labs" data-design-text-token="body-md">—</p>
           </button>
         </div>
       </div>
@@ -353,13 +353,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
         <div class="flex flex-col gap-gutter-xs">
           <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-i18n="jobsTitle" data-design-text-token="headline-lg">Latest verified vacancies</h2>
-          <p id="jobsCountLabel" class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">Showing 4 open positions</p>
+          <p id="jobsCountLabel" class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">Loading open positions…</p>
         </div>
 
         <div class="flex flex-wrap items-center gap-gutter-sm">
-          <button type="button" data-emp-filter="all" class="emp-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">All Types</button>
-          <button type="button" data-emp-filter="Full-time" class="emp-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">Full-time</button>
-          <button type="button" data-emp-filter="Shift-based" class="emp-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">Shift-based</button>
+          <button type="button" data-emp-filter="all" class="emp-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change" data-i18n="filterAll" data-design-text-token="label-md">All Types</button>
+          <button type="button" data-emp-filter="Full-time" class="emp-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md transition-colors duration-state-change" data-i18n="filterFullTime" data-design-text-token="label-md">Full-time</button>
+          <button type="button" data-emp-filter="Shift-based" class="emp-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md transition-colors duration-state-change" data-i18n="filterShift" data-design-text-token="label-md">Shift-based</button>
         </div>
       </div>
 
@@ -473,6 +473,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         jobsCountLabel.textContent = lang === 'ar'
           ? `عرض ${visible} وظيفة متاحة`
           : `Showing ${visible} open position${visible === 1 ? '' : 's'}`;
+
+        document.querySelectorAll('[data-sector-count]').forEach((el) => {
+          const sec = el.getAttribute('data-sector-count');
+          const count = getJobCards().filter((card) => card.dataset.sector === sec).length;
+          el.textContent = lang === 'ar'
+            ? `${count} وظيفة متاحة`
+            : `${count} open role${count === 1 ? '' : 's'}`;
+        });
       }
 
       document.querySelectorAll('.sector-tile').forEach((tile) => {
@@ -547,6 +555,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           verifiedOrgsLabel: 'Verified Healthcare Employers',
           sectorsTitle: 'Browse by healthcare sector',
           sectorsSubtitle: 'Select a clinical specialty to filter open vacancies across Egypt.',
+          viewAllSectors: 'View all sectors',
+          sectorMedicine: 'Medicine & Doctors',
+          sectorPharmacy: 'Pharmacy',
+          sectorNursing: 'Nursing',
+          sectorLabs: 'Medical Laboratories',
+          filterAll: 'All Types',
+          filterFullTime: 'Full-time',
+          filterShift: 'Shift-based',
           jobsTitle: 'Latest verified vacancies',
           applyNow: 'Apply Now',
           toggleLabel: 'العربية'
@@ -573,6 +589,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           verifiedOrgsLabel: 'جهات عمل طبية موثقة',
           sectorsTitle: 'تصفح حسب القطاع الصحي',
           sectorsSubtitle: 'اختر تخصصاً طبياً لتصفية الوظائف المتاحة في مصر.',
+          viewAllSectors: 'عرض جميع التخصصات',
+          sectorMedicine: 'الطب والأطباء',
+          sectorPharmacy: 'الصيدلة',
+          sectorNursing: 'التمريض',
+          sectorLabs: 'معامل التحاليل الطبية',
+          filterAll: 'كل الأنواع',
+          filterFullTime: 'دوام كامل',
+          filterShift: 'نظام شيفتات',
           jobsTitle: 'أحدث الوظائف الموثقة',
           applyNow: 'تقديم الآن',
           toggleLabel: 'English'

@@ -537,11 +537,58 @@ atsForm?.addEventListener("submit", async (event) => {
   }
 });
 
+const atsI18n = {
+  ar: {
+    navBrowse: "تصفح الوظائف",
+    navProfile: "ملفي والسيرة الذاتية",
+    navAts: "مراجعة الـ CV (ATS)",
+    navApps: "طلباتي",
+    navSaved: "الوظائف المحفوظة",
+    navInterviews: "المقابلات",
+    navMessages: "الرسائل",
+    pageTitle: "مراجعة السيرة الذاتية بنظام ATS",
+    pageSub: "تقييم صريح ومفصّل لسيرتك الذاتية مع توصيات عملية لزيادة فرص قبولك. متاح مجانًا مرة واحدة شهريًا لكل حساب.",
+    formTitle: "ابدأ مراجعة شهرك المجانية",
+    formNote: "ملاحظة: يتم تحليل النص المستخرج من الملف، لذلك لن يتم الحكم على التنسيق البصري أو الخطوط.",
+    uploadLabel: "ارفع ملف الـ CV (PDF أو DOCX أو TXT)",
+    cvTextLabel: "أو الصق نص السيرة الذاتية مباشرة",
+    jdLabel: "الوصف الوظيفي (اختياري — لمطابقة الكلمات المفتاحية بدقة أكبر)",
+    quotaWarning: "بمجرد إتمام التحليل بنجاح تُستهلك مراجعتك المجانية لهذا الشهر.",
+    historyTitle: "سجل المراجعات السابقة",
+    toggleLabel: "English",
+  },
+  en: {
+    navBrowse: "Browse Jobs",
+    navProfile: "My Profile & CV",
+    navAts: "ATS CV Review",
+    navApps: "My Applications",
+    navSaved: "Saved Jobs",
+    navInterviews: "Interviews",
+    navMessages: "Messages",
+    pageTitle: "ATS Resume & CV Review",
+    pageSub: "Honest, specific, actionable evaluation of your CV to improve your hiring chances. Free once per month per account.",
+    formTitle: "Start your free monthly review",
+    formNote: "Note: Only extracted text is analyzed, so visual layout and fonts cannot be checked.",
+    uploadLabel: "Upload your CV (PDF, DOCX, or TXT)",
+    cvTextLabel: "Or paste your CV text directly",
+    jdLabel: "Job Description (optional — for sharper keyword matching)",
+    quotaWarning: "Once analysis succeeds, your free monthly review will be used.",
+    historyTitle: "Previous Reviews",
+    toggleLabel: "العربية",
+  },
+};
+
 langToggleBtn?.addEventListener("click", () => {
   const isArabic = document.documentElement.lang === "ar";
-  document.documentElement.lang = isArabic ? "en" : "ar";
-  document.documentElement.dir = isArabic ? "ltr" : "rtl";
-  if (langToggleLabel) langToggleLabel.textContent = isArabic ? "العربية" : "English";
+  const next = isArabic ? "en" : "ar";
+  document.documentElement.lang = next;
+  document.documentElement.dir = next === "ar" ? "rtl" : "ltr";
+  const dict = atsI18n[next];
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.getAttribute("data-i18n");
+    if (dict[key]) el.textContent = dict[key];
+  });
+  if (langToggleLabel) langToggleLabel.textContent = dict.toggleLabel;
 });
 
 init();
