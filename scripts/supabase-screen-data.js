@@ -2450,33 +2450,43 @@ async function loadAdminVerification() {
 /* --------------------------------------------------------------------------
  * 9. ADMIN USERS, REPORTS & SPECIALTIES MANAGEMENT
  * -------------------------------------------------------------------------- */
+let supplyDemandChartInstance = null;
+let platformMixChartInstance = null;
+
 async function loadAdminManagement() {
   const usersContainer = document.getElementById("adminUsers");
   const reportsContainer = document.getElementById("adminReports");
-  const specialtiesContainer = document.getElementById("specList");
-  if (!usersContainer || !reportsContainer || !specialtiesContainer) return;
+  if (!usersContainer || !reportsContainer) return;
 
   const [
     usersResult,
     rolesResult,
     reportsResult,
     specialtiesResult,
-    jobsCountResult,
-    appsCountResult,
+    jobsListResult,
+    appsListResult,
     orgsResult,
+    profSpecsResult,
   ] = await Promise.all([
     supabase.from("users").select("id,email,phone,status,created_at").order("created_at", { ascending: false }).limit(500),
     supabase.from("user_roles").select("user_id,role:roles(name)"),
     supabase.from("reports").select("id,target_type,target_id,reason,description,status,created_at").in("status", ["open", "in_review"]).order("created_at", { ascending: false }),
     supabase.from("specialties").select("id,name_en,name_ar,is_active").order("name_en"),
-    supabase.from("jobs").select("id", { count: "exact", head: true }).eq("status", "published"),
-    supabase.from("applications").select("id", { count: "exact", head: true }),
+    supabase.from("jobs").select("id,title,specialty_id,status"),
+    supabase.from("applications").select("id,job_id"),
     supabase.from("organizations").select("id,verification_status"),
+    supabase.from("professional_specialties").select("profile_id,specialty_id"),
   ]);
   if (usersResult.error) throw usersResult.error;
   if (rolesResult.error) throw rolesResult.error;
   if (reportsResult.error) throw reportsResult.error;
   if (specialtiesResult.error) throw specialtiesResult.error;
+
+  const allJobs = jobsListResult.data || [];
+  const publishedJobs = allJobs.filter((j) => j.status === "published");
+  const allApps = appsListResult.data || [];
+  const allProfSpecs = profSpecsResult.data || [];
+  const specialtiesData = specialtiesResult.data || [];
 
   const allUsers = usersResult.data || [];
   const allRoles = rolesResult.data || [];
@@ -2522,8 +2532,8 @@ async function loadAdminManagement() {
   setText("statTotalUsers", totalUsers);
   setText("statSeekers", seekersCount);
   setText("statEmployers", employersCount);
-  setText("statPublishedJobs", jobsCountResult.count ?? 0);
-  setText("statApplications", appsCountResult.count ?? 0);
+  setText("statPublishedJobs", publishedJobs.length);
+  setText("statApplications", allApps.length);
   setText("statOrganizations", orgsData.length);
 
   const isArabic = document.documentElement.getAttribute("lang") === "ar";
@@ -2581,6 +2591,154 @@ async function loadAdminManagement() {
         createText("span", "font-label text-label-sm text-light-on-surface-variant", tile.label),
       );
       activityContainer.append(box);
+    }
+  }
+
+  // Build supply vs demand breakdown by specialty
+  const jobsBySpec = new Map();
+  for (const job of publishedJobs) {
+    if (job.specialty_id != null) {
+      jobsBySpec.set(job.specialty_id, (jobsBySpec.get(job.specialty_id) || 0) + 1);
+    }
+  }
+  const seekersBySpec = new Map();
+  for (const ps of allProfSpecs) {
+    if (ps.specialty_id != null) {
+      seekersBySpec.set(ps.specialty_id, (seekersBySpec.get(ps.specialty_id) || 0) + 1);
+    }
+  }
+  const specRows = specialtiesData
+    .map((s) => ({
+      id: s.id,
+      label: isArabic ? s.name_ar : s.name_en,
+      jobs: jobsBySpec.get(s.id) || 0,
+      seekers: seekersBySpec.get(s.id) || 0,
+    }))
+    .filter((r) => r.jobs > 0 || r.seekers > 0)
+    .sort((a, b) => (b.jobs + b.seekers) - (a.jobs + a.seekers));
+
+  const chartRows = specRows.length > 0
+    ? specRows.slice(0, 10)
+    : specialtiesData.slice(0, 6).map((s) => ({
+      label: isArabic ? s.name_ar : s.name_en,
+      jobs: 0,
+      seekers: 0,
+    }));
+
+  if (window.Chart) {
+    const sdCanvas = document.getElementById("supplyDemandChart");
+    if (sdCanvas) {
+      if (supplyDemandChartInstance) supplyDemandChartInstance.destroy();
+      supplyDemandChartInstance = new window.Chart(sdCanvas, {
+        type: "bar",
+        data: {
+          labels: chartRows.map((r) => r.label),
+          datasets: [
+            {
+              label: isArabic ? "الوظائف المتاحة" : "Available Jobs",
+              data: chartRows.map((r) => r.jobs),
+              backgroundColor: "#005454",
+              borderRadius: 6,
+            },
+            {
+              label: isArabic ? "الباحثون عن عمل" : "Job Seekers",
+              data: chartRows.map((r) => r.seekers),
+              backgroundColor: "#D97706",
+              borderRadius: 6,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: "top" },
+          },
+          scales: {
+            y: { beginAtZero: true, ticks: { precision: 0 } },
+          },
+        },
+      });
+    }
+
+    const mixCanvas = document.getElementById("platformMixChart");
+    if (mixCanvas) {
+      if (platformMixChartInstance) platformMixChartInstance.destroy();
+      platformMixChartInstance = new window.Chart(mixCanvas, {
+        type: "doughnut",
+        data: {
+          labels: isArabic
+            ? ["وظائف منشورة", "باحثون عن عمل", "أصحاب عمل", "طلبات التوظيف"]
+            : ["Published Jobs", "Job Seekers", "Employers", "Applications"],
+          datasets: [{
+            data: [publishedJobs.length, seekersCount, employersCount, allApps.length],
+            backgroundColor: ["#15803D", "#005454", "#904D00", "#D97706"],
+            borderWidth: 2,
+            borderColor: "#FFFFFF",
+          }],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: "bottom" },
+          },
+        },
+      });
+    }
+  }
+
+  // Generate actionable decision insights straight from live data
+  const insightsContainer = document.getElementById("analyticsInsights");
+  if (insightsContainer) {
+    insightsContainer.replaceChildren();
+    const appliedJobIds = new Set(allApps.map((a) => a.job_id));
+    const zeroAppJobs = publishedJobs.filter((j) => !appliedJobIds.has(j.id));
+    const needsCandidates = specRows.filter((r) => r.jobs > r.seekers).sort((a, b) => (b.jobs - b.seekers) - (a.jobs - a.seekers));
+    const needsJobs = specRows.filter((r) => r.seekers > r.jobs).sort((a, b) => (b.seekers - b.jobs) - (a.seekers - a.jobs));
+
+    const insights = [];
+    if (needsCandidates.length > 0) {
+      const top = needsCandidates[0];
+      insights.push({
+        tone: "warning",
+        title: isArabic ? `تخصص يحتاج إعلانات لجذب مرشحين` : "Needs Candidate Marketing",
+        body: isArabic
+          ? `${top.label}: ${top.jobs} وظيفة مقابل ${top.seekers} باحث عن عمل فقط. زوّد الإعلانات لهذا التخصص.`
+          : `${top.label}: ${top.jobs} open jobs vs ${top.seekers} seekers. Boost ads for candidates here.`,
+      });
+    }
+    if (needsJobs.length > 0) {
+      const top = needsJobs[0];
+      insights.push({
+        tone: "primary",
+        title: isArabic ? `فرصة لجذب مستشفيات وعيادات` : "High Candidate Supply",
+        body: isArabic
+          ? `${top.label}: ${top.seekers} باحث عن عمل مقابل ${top.jobs} وظيفة متاحة. استقطب جهات توظيف لهذا التخصص.`
+          : `${top.label}: ${top.seekers} seekers vs ${top.jobs} open jobs. Recruit more employers in this sector.`,
+      });
+    }
+    insights.push({
+      tone: zeroAppJobs.length > 0 ? "error" : "success",
+      title: isArabic ? `وظائف بدون أي متقدمين` : "Jobs With 0 Applications",
+      body: isArabic
+        ? zeroAppJobs.length > 0
+          ? `يوجد ${zeroAppJobs.length} وظيفة منشورة لم تتلقَّ أي تقديم حتى الآن — يُنصح بترويجها أو مراجعة شروطها.`
+          : `ممتاز! جميع الوظائف المنشورة تلقت تقديمات بالفعل.`
+        : zeroAppJobs.length > 0
+          ? `${zeroAppJobs.length} published job(s) have no applications yet — promote them or review requirements.`
+          : "Great! Every published job has received applications.",
+    });
+
+    for (const ins of insights) {
+      const card = document.createElement("div");
+      const borderColor = ins.tone === "warning" ? "border-r-4 border-r-amber-600" : ins.tone === "error" ? "border-r-4 border-r-red-600" : ins.tone === "success" ? "border-r-4 border-r-green-600" : "border-r-4 border-r-teal-700";
+      card.className = `bg-light-surface-container-low rounded-md p-gutter-md flex flex-col gap-1 border border-light-outline-variant ${borderColor}`;
+      card.append(
+        createText("span", "font-label text-label-md text-light-on-surface", ins.title),
+        createText("p", "font-body text-body-md text-light-on-surface-variant", ins.body),
+      );
+      insightsContainer.append(card);
     }
   }
 
@@ -2649,36 +2807,167 @@ async function loadAdminManagement() {
     card.append(actions);
     reportsContainer.append(card);
   }
+}
 
-  specialtiesContainer.replaceChildren();
-  for (const specialty of specialtiesResult.data) {
-    const row = document.createElement("div");
-    row.className = "bg-light-surface-container-low rounded p-gutter-sm flex items-center justify-between gap-gutter-sm";
-    row.append(
-      createText("span", "font-body text-body-md text-light-on-surface", `${specialty.name_en} (${specialty.name_ar})`),
-      createText("span", "px-gutter-sm py-gutter-xs rounded-full bg-light-surface-variant font-label text-label-sm", specialty.is_active ? "Active" : "Inactive"),
-    );
-    specialtiesContainer.append(row);
+/* --------------------------------------------------------------------------
+ * 10. ADMIN DEDICATED MEDICAL SPECIALTIES CRUD
+ * -------------------------------------------------------------------------- */
+async function loadAdminSpecialties() {
+  const listEl = document.getElementById("specManagerList");
+  if (!listEl) return;
+
+  const isArabic = document.documentElement.getAttribute("lang") === "ar";
+  const createForm = document.getElementById("specCreateForm");
+  const searchInput = document.getElementById("specSearchInput");
+  const editModal = document.getElementById("editSpecModal");
+  const editForm = document.getElementById("editSpecForm");
+  const editId = document.getElementById("editSpecId");
+  const editEn = document.getElementById("editSpecEn");
+  const editAr = document.getElementById("editSpecAr");
+  const editActive = document.getElementById("editSpecActive");
+
+  let rowsCache = [];
+
+  function renderRows() {
+    const q = (searchInput?.value || "").trim().toLowerCase();
+    const filtered = rowsCache.filter((s) => !q || s.name_en.toLowerCase().includes(q) || s.name_ar.toLowerCase().includes(q));
+    listEl.replaceChildren();
+    if (!filtered.length) {
+      addEmptyMessage(listEl, isArabic ? "لا توجد تخصصات مطابقة." : "No matching specialties found.");
+      return;
+    }
+
+    for (const spec of filtered) {
+      const row = document.createElement("div");
+      row.className = "bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm";
+
+      const info = document.createElement("div");
+      info.className = "flex flex-col gap-0.5 min-w-0";
+      info.append(
+        createText("span", "font-label text-label-lg text-light-on-surface", spec.name_en),
+        createText("span", "font-body text-body-md text-light-on-surface-variant", spec.name_ar),
+      );
+
+      const controls = document.createElement("div");
+      controls.className = "flex flex-wrap items-center gap-gutter-xs shrink-0";
+
+      const badge = createText(
+        "span",
+        `px-gutter-sm py-1 rounded-full font-label text-label-sm ${spec.is_active ? "bg-success-container text-on-success-container" : "bg-warning-container text-on-warning-container"}`,
+        spec.is_active ? (isArabic ? "مفعّل" : "Active") : (isArabic ? "موقوف" : "Inactive"),
+      );
+
+      const editBtn = createText("button", "px-gutter-sm py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm text-light-primary hover:bg-light-surface-variant", isArabic ? "تعديل" : "Edit");
+      editBtn.type = "button";
+      editBtn.addEventListener("click", () => {
+        editId.value = String(spec.id);
+        editEn.value = spec.name_en;
+        editAr.value = spec.name_ar;
+        editActive.checked = Boolean(spec.is_active);
+        editModal.hidden = false;
+      });
+
+      const toggleBtn = createText("button", "px-gutter-sm py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm text-light-on-surface hover:bg-light-surface-variant", spec.is_active ? (isArabic ? "إيقاف" : "Deactivate") : (isArabic ? "تفعيل" : "Activate"));
+      toggleBtn.type = "button";
+      toggleBtn.addEventListener("click", async () => {
+        const { error } = await supabase.from("specialties").update({ is_active: !spec.is_active }).eq("id", spec.id);
+        if (error) feedback(error.message, true);
+        else {
+          feedback(isArabic ? "تم تحديث حالة التخصص في Supabase." : "Specialty status updated in Supabase.");
+          await refreshList();
+        }
+      });
+
+      const delBtn = createText("button", "px-gutter-sm py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm text-light-error hover:bg-light-error-container", isArabic ? "حذف" : "Delete");
+      delBtn.type = "button";
+      delBtn.addEventListener("click", async () => {
+        if (!window.confirm(isArabic ? `هل أنت متأكد من حذف تخصص "${spec.name_en}"؟` : `Delete specialty "${spec.name_en}"?`)) return;
+        const { error } = await supabase.from("specialties").delete().eq("id", spec.id);
+        if (error) {
+          if (error.code === "23503") {
+            feedback(isArabic ? "لا يمكن حذف هذا التخصص لأنه مرتبط بوظائف أو حسابات حالية — يمكنك إيقافه (Deactivate) بدلاً من الحذف." : "Cannot delete: specialty is linked to existing jobs or profiles. Deactivate it instead.", true);
+          } else if (error.code === "42501") {
+            feedback(isArabic ? "صلاحية الحذف غير مفعلة بعد في Supabase. شغّل migration: 20261224103500_grant_specialties_delete.sql" : "DELETE permission not granted yet. Run migration 20261224103500_grant_specialties_delete.sql in Supabase.", true);
+          } else {
+            feedback(error.message, true);
+          }
+        } else {
+          feedback(isArabic ? "تم حذف التخصص بنجاح من Supabase." : "Specialty deleted from Supabase.");
+          await refreshList();
+        }
+      });
+
+      controls.append(badge, editBtn, toggleBtn, delBtn);
+      row.append(info, controls);
+      listEl.append(row);
+    }
   }
 
-  const addSpecBtn = document.getElementById("addSpecBtn");
-  addSpecBtn?.addEventListener("click", async (event) => {
-    event.preventDefault();
-    event.stopImmediatePropagation();
-    const input = document.getElementById("newSpecInput");
-    const raw = (input?.value || "").trim();
-    if (!raw) return;
-    const [enPart, arPart] = raw.split("/").map((s) => s.trim());
-    const nameEn = enPart || raw;
-    const nameAr = arPart || nameEn;
-    const { error: sErr } = await supabase.from("specialties").insert({ name_en: nameEn, name_ar: nameAr, is_active: true });
-    if (sErr) feedback(sErr.message, true);
-    else {
-      input.value = "";
-      feedback(`Specialty "${nameEn}" added.`);
-      await loadAdminManagement();
+  async function refreshList() {
+    const { data, error } = await supabase.from("specialties").select("id,name_en,name_ar,is_active").order("name_en");
+    if (error) {
+      feedback(error.message, true);
+      return;
     }
-  }, { capture: true });
+    rowsCache = data || [];
+    const totalEl = document.getElementById("specTotalCount");
+    const activeEl = document.getElementById("specActiveCount");
+    const inactiveEl = document.getElementById("specInactiveCount");
+    const activeCount = rowsCache.filter((s) => s.is_active).length;
+    if (totalEl) totalEl.textContent = String(rowsCache.length);
+    if (activeEl) activeEl.textContent = String(activeCount);
+    if (inactiveEl) inactiveEl.textContent = String(rowsCache.length - activeCount);
+    renderRows();
+  }
+
+  if (!createForm.dataset.bound) {
+    createForm.dataset.bound = "1";
+    createForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const nameEn = (document.getElementById("newSpecEn")?.value || "").trim();
+      const nameAr = (document.getElementById("newSpecAr")?.value || "").trim();
+      if (!nameEn || !nameAr) return;
+      const { error } = await supabase.from("specialties").insert({ name_en: nameEn, name_ar: nameAr, is_active: true });
+      if (error) {
+        feedback(error.message, true);
+      } else {
+        createForm.reset();
+        feedback(isArabic ? `تم إضافة تخصص "${nameEn}" وحفظه في Supabase.` : `Specialty "${nameEn}" added to Supabase.`);
+        await refreshList();
+      }
+    });
+  }
+
+  if (!searchInput.dataset.bound) {
+    searchInput.dataset.bound = "1";
+    searchInput.addEventListener("input", renderRows);
+  }
+
+  const closeModal = () => { editModal.hidden = true; };
+  document.getElementById("closeEditSpecModal")?.addEventListener("click", closeModal);
+  document.getElementById("cancelEditSpecBtn")?.addEventListener("click", closeModal);
+
+  if (!editForm.dataset.bound) {
+    editForm.dataset.bound = "1";
+    editForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = Number(editId.value);
+      const nameEn = editEn.value.trim();
+      const nameAr = editAr.value.trim();
+      const isActive = editActive.checked;
+      if (!id || !nameEn || !nameAr) return;
+      const { error } = await supabase.from("specialties").update({ name_en: nameEn, name_ar: nameAr, is_active: isActive }).eq("id", id);
+      if (error) {
+        feedback(error.message, true);
+      } else {
+        closeModal();
+        feedback(isArabic ? "تم حفظ تعديلات التخصص في Supabase." : "Specialty updated in Supabase.");
+        await refreshList();
+      }
+    });
+  }
+
+  await refreshList();
 }
 
 /* --------------------------------------------------------------------------
@@ -2708,6 +2997,7 @@ async function initialize() {
       "messages.html": ["job_seeker", "employer", "admin"],
       "admin-verification.html": ["admin"],
       "admin-management.html": ["admin"],
+      "admin-specialties.html": ["admin"],
     };
     const allowedRoles = rolesByPage[page];
     if (allowedRoles) {
@@ -2720,6 +3010,7 @@ async function initialize() {
       else if (page === "messages.html") await loadMessages(user);
       else if (page === "admin-verification.html") await loadAdminVerification();
       else if (page === "admin-management.html") await loadAdminManagement();
+      else if (page === "admin-specialties.html") await loadAdminSpecialties();
     }
   } catch (error) {
     if (page === "index.html") showEmpty(document.getElementById("jobsGrid"), "Unable to load current vacancies.");

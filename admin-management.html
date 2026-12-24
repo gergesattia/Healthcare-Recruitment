@@ -185,7 +185,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span id="langToggleLabel" data-design-text-token="label-md">العربية</span>
         </button>
 
-        <a href="admin-verification.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-light-outline-variant font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low" data-design-text-token="label-lg">Verification Queue</a>
+        <a href="admin-specialties.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm sm:px-gutter-md py-gutter-sm rounded border border-light-outline-variant font-label text-label-md sm:text-label-lg text-light-on-surface hover:bg-light-surface-container-low" data-i18n="navSpecialties" data-design-text-token="label-lg">Specialties</a>
+        <a href="admin-verification.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm sm:px-gutter-md py-gutter-sm rounded border border-light-outline-variant font-label text-label-md sm:text-label-lg text-light-on-surface hover:bg-light-surface-container-low" data-i18n="navVerify" data-design-text-token="label-lg">Verification</a>
       </div>
     </div>
   </header>
@@ -252,6 +253,37 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
         </div>
       </div>
+
+      <!-- Interactive Decision Charts: Supply vs Demand -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md">
+        <div class="lg:col-span-8 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <h3 class="font-title text-title-md text-light-on-surface" data-i18n="chartSupplyDemandTitle">Available Jobs vs Job Seekers by Specialty</h3>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-i18n="chartSupplyDemandSub">Live Supabase comparison</span>
+          </div>
+          <div class="relative w-full h-72 sm:h-80">
+            <canvas id="supplyDemandChart" aria-label="Available jobs versus job seekers chart"></canvas>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-sm">
+          <h3 class="font-title text-title-md text-light-on-surface" data-i18n="chartMixTitle">Platform Mix</h3>
+          <div class="relative w-full h-64 sm:h-72 flex items-center justify-center">
+            <canvas id="platformMixChart" aria-label="Platform distribution chart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Auto-generated Actionable Insights -->
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">lightbulb</span>
+          <h3 class="font-title text-title-md text-light-on-surface" data-i18n="insightsTitle">Actionable Insights &amp; Ad Recommendations</h3>
+        </div>
+        <div id="analyticsInsights" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-sm">
+          <p class="font-body text-body-md text-light-on-surface-variant col-span-3">Analyzing platform balance…</p>
+        </div>
+      </div>
     </section>
 
     <!-- User Accounts Management -->
@@ -274,33 +306,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
     </section>
 
-    <!-- 2-Column Split: Reports Moderation + Medical Specialties -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
-
-      <!-- Reports & Content Moderation -->
-      <section class="lg:col-span-6 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+    <!-- Reports & Content Moderation -->
+    <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
         <h2 class="font-headline text-title-lg text-light-on-surface" data-i18n="reportsTitle" data-design-text-token="title-lg">User Reports &amp; Moderation</h2>
+        <a href="admin-specialties.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-primary hover:bg-light-surface-variant">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">category</span>
+          <span data-i18n="manageSpecsBtn">Manage Specialties Directory</span>
+        </a>
+      </div>
 
-        <div id="adminReports" class="flex flex-col gap-gutter-sm">
-          <p class="font-body text-body-md text-light-on-surface-variant">Loading reports…</p>
-        </div>
-      </section>
-
-      <!-- Medical Specialties Management -->
-      <section class="lg:col-span-6 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
-        <h2 class="font-headline text-title-lg text-light-on-surface" data-i18n="specTitle" data-design-text-token="title-lg">Medical Specialties Directory</h2>
-
-        <div id="specList" class="flex flex-col gap-gutter-xs">
-          <p class="font-body text-body-md text-light-on-surface-variant">Loading specialties…</p>
-        </div>
-
-        <form class="flex items-center gap-gutter-sm pt-gutter-xs" onsubmit="return false;">
-          <input id="newSpecInput" type="text" placeholder="Add specialty (EN / AR)..." class="flex-1 min-w-0 rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">
-          <button id="addSpecBtn" type="button" class="px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container shrink-0" data-design-text-token="label-lg">Add</button>
-        </form>
-      </section>
-
-    </div>
+      <div id="adminReports" class="flex flex-col gap-gutter-sm">
+        <p class="font-body text-body-md text-light-on-surface-variant">Loading reports…</p>
+      </div>
+    </section>
   </main>
 
   <script>
@@ -308,19 +327,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const i18n = {
         en: {
           brand: 'MedLink Egypt', portalBadge: 'Admin Console',
+          navSpecialties: 'Specialties', navVerify: 'Verification',
           statsTitle: 'Platform Statistics', statTotalUsers: 'Total Users', statSeekers: 'Job Seekers',
           statEmployers: 'Employers', statJobs: 'Published Jobs', statApps: 'Applications', statOrgs: 'Organizations',
           statusBreakdownTitle: 'User Account Status', activityTitle: 'Activity Summary',
+          chartSupplyDemandTitle: 'Available Jobs vs Job Seekers by Specialty',
+          chartSupplyDemandSub: 'Live Supabase comparison',
+          chartMixTitle: 'Platform Mix',
+          insightsTitle: 'Actionable Insights & Ad Recommendations',
           usersTitle: 'User Accounts & Role Control', reportsTitle: 'User Reports & Moderation',
-          specTitle: 'Medical Specialties Directory', toggleLabel: 'العربية'
+          manageSpecsBtn: 'Manage Specialties Directory', toggleLabel: 'العربية'
         },
         ar: {
           brand: 'ميدلينك مصر', portalBadge: 'لوحة الإدارة',
+          navSpecialties: 'التخصصات', navVerify: 'التوثيق',
           statsTitle: 'إحصائيات المنصة', statTotalUsers: 'إجمالي المستخدمين', statSeekers: 'باحثون عن عمل',
           statEmployers: 'أصحاب عمل', statJobs: 'وظائف منشورة', statApps: 'طلبات التوظيف', statOrgs: 'المؤسسات الطبية',
           statusBreakdownTitle: 'حالة حسابات المستخدمين', activityTitle: 'ملخص النشاط',
+          chartSupplyDemandTitle: 'الوظائف المتاحة مقابل الباحثين عن عمل حسب التخصص',
+          chartSupplyDemandSub: 'مقارنة حية من Supabase',
+          chartMixTitle: 'توزيع المنصة',
+          insightsTitle: 'توصيات ذكية لاتخاذ القرار والإعلانات',
           usersTitle: 'إدارة حسابات المستخدمين والصلاحيات', reportsTitle: 'البلاغات ومراجعة المحتوى',
-          specTitle: 'دليل التخصصات الطبية', toggleLabel: 'English'
+          manageSpecsBtn: 'إدارة دليل التخصصات الطبية', toggleLabel: 'English'
         }
       };
 
@@ -339,6 +368,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </script>
 
 
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 <script src="scripts/supabase-config.js"></script>
 <script type="module" src="scripts/supabase-screen-data.js"></script>
 <script src="scripts/app.js"></script></body></html>

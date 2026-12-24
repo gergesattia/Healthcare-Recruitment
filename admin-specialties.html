@@ -1,0 +1,259 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medical Specialties Directory — MedLink Egypt</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D97706',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#005454',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0D6E6E',
+        'light-on-primary-container': '#9DEDEC',
+        'light-secondary': '#904D00',
+        'light-on-secondary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FAF9',
+        'light-surface': '#F7FAF9',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F3',
+        'light-surface-container': '#EBEEEE',
+        'light-surface-container-high': '#E6E9E8',
+        'light-on-surface': '#181C1C',
+        'light-surface-variant': '#DAE5E4',
+        'light-on-surface-variant': '#3E4948',
+        'light-outline': '#6E7979',
+        'light-outline-variant': '#BEC9C8',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    html[dir="rtl"] body { font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif; }
+  </style>
+  <link rel="stylesheet" href="styles/app.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-screen flex flex-col">
+
+  <header class="bg-light-surface-container-lowest border-b border-light-outline-variant sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-gutter-md sm:px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm sm:gap-gutter-lg">
+      <div class="flex items-center gap-gutter-md">
+        <a href="index.html" class="flex items-center gap-gutter-sm shrink-0">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-primary text-light-on-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">admin_panel_settings</span>
+          </span>
+          <span class="font-headline text-title-lg text-light-on-surface" data-i18n="brand">MedLink Egypt</span>
+        </a>
+        <span class="hidden sm:inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-i18n="portalBadge">Admin Console</span>
+      </div>
+
+      <div class="flex items-center gap-gutter-xs sm:gap-gutter-sm">
+        <button id="langToggleBtn" type="button" class="inline-flex items-center justify-center gap-gutter-xs bg-light-surface-container-low text-light-on-surface border border-light-outline-variant px-gutter-sm sm:px-gutter-md py-gutter-sm rounded-full font-label text-label-md hover:bg-light-surface-variant transition-colors">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">translate</span>
+          <span id="langToggleLabel">العربية</span>
+        </button>
+
+        <a href="admin-management.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm sm:px-gutter-md py-gutter-sm rounded border border-light-outline-variant font-label text-label-md sm:text-label-lg text-light-on-surface hover:bg-light-surface-container-low" data-i18n="navUsers">Users &amp; Stats</a>
+        <a href="admin-verification.html" class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-light-outline-variant font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low" data-i18n="navVerify">Verification</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md sm:px-page-margin py-gutter-lg sm:py-gutter-xl flex flex-col gap-gutter-lg">
+
+    <!-- Page Title + KPIs -->
+    <section class="flex flex-col gap-gutter-md">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+        <div>
+          <h1 class="font-headline text-headline-md text-light-on-surface" data-i18n="pageTitle">Medical Specialties Directory</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-i18n="pageSub">Add, edit, activate, or remove healthcare specialties directly in Supabase.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-gutter-sm sm:gap-gutter-md">
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-0.5">
+          <span id="specTotalCount" class="font-headline text-headline-md text-light-on-surface tabular-nums">—</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-i18n="statTotal">Total Specialties</span>
+        </article>
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-0.5">
+          <span id="specActiveCount" class="font-headline text-headline-md text-success tabular-nums">—</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-i18n="statActive">Active</span>
+        </article>
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-0.5">
+          <span id="specInactiveCount" class="font-headline text-headline-md text-accent tabular-nums">—</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-i18n="statInactive">Inactive</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- Add New Specialty Form -->
+    <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md">
+      <h2 class="font-title text-title-lg text-light-on-surface" data-i18n="addTitle">Add New Specialty</h2>
+      <form id="specCreateForm" class="grid grid-cols-1 md:grid-cols-12 gap-gutter-sm items-end">
+        <label class="md:col-span-5 flex flex-col gap-1">
+          <span class="font-label text-label-md text-light-on-surface" data-i18n="labelEn">Name (English)</span>
+          <input id="newSpecEn" type="text" required placeholder="e.g. Cardiology" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">
+        </label>
+        <label class="md:col-span-5 flex flex-col gap-1">
+          <span class="font-label text-label-md text-light-on-surface" data-i18n="labelAr">Name (Arabic)</span>
+          <input id="newSpecAr" type="text" required placeholder="مثال: أمراض القلب" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">
+        </label>
+        <div class="md:col-span-2">
+          <button id="createSpecBtn" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-xs bg-light-primary text-light-on-primary px-gutter-md py-gutter-sm rounded font-label text-label-lg hover:bg-light-primary-container transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span data-i18n="btnAdd">Add</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Specialties List with Search, Edit & Delete -->
+    <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+        <h2 class="font-title text-title-lg text-light-on-surface" data-i18n="listTitle">All Specialties</h2>
+        <input id="specSearchInput" type="search" placeholder="Search specialties..." class="w-full sm:w-72 rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">
+      </div>
+
+      <div id="specManagerList" class="flex flex-col gap-gutter-sm">
+        <p class="font-body text-body-md text-light-on-surface-variant">Loading specialties…</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Edit Specialty Modal -->
+  <div id="editSpecModal" hidden class="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-gutter-md">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md w-full max-w-md p-gutter-lg flex flex-col gap-gutter-md shadow-lg">
+      <div class="flex items-center justify-between">
+        <h3 class="font-title text-title-lg text-light-on-surface" data-i18n="editTitle">Edit Specialty</h3>
+        <button id="closeEditSpecModal" type="button" class="text-light-on-surface-variant hover:text-light-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form id="editSpecForm" class="flex flex-col gap-gutter-sm">
+        <input id="editSpecId" type="hidden">
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-light-on-surface" data-i18n="labelEn">Name (English)</span>
+          <input id="editSpecEn" type="text" required class="w-full rounded border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-light-on-surface" data-i18n="labelAr">Name (Arabic)</span>
+          <input id="editSpecAr" type="text" required class="w-full rounded border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">
+        </label>
+        <label class="flex items-center gap-gutter-sm py-gutter-xs">
+          <input id="editSpecActive" type="checkbox" class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+          <span class="font-label text-label-md text-light-on-surface" data-i18n="labelActive">Active (visible to users)</span>
+        </label>
+        <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+          <button id="cancelEditSpecBtn" type="button" class="px-gutter-md py-gutter-sm rounded border border-light-outline-variant font-label text-label-md text-light-on-surface" data-i18n="btnCancel">Cancel</button>
+          <button type="submit" class="px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container" data-i18n="btnSave">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const i18n = {
+        en: {
+          brand: 'MedLink Egypt', portalBadge: 'Admin Console',
+          navUsers: 'Users & Stats', navVerify: 'Verification',
+          pageTitle: 'Medical Specialties Directory',
+          pageSub: 'Add, edit, activate, or remove healthcare specialties directly in Supabase.',
+          statTotal: 'Total Specialties', statActive: 'Active', statInactive: 'Inactive',
+          addTitle: 'Add New Specialty', labelEn: 'Name (English)', labelAr: 'Name (Arabic)',
+          btnAdd: 'Add', listTitle: 'All Specialties', editTitle: 'Edit Specialty',
+          labelActive: 'Active (visible to users)', btnCancel: 'Cancel', btnSave: 'Save Changes',
+          toggleLabel: 'العربية'
+        },
+        ar: {
+          brand: 'ميدلينك مصر', portalBadge: 'لوحة الإدارة',
+          navUsers: 'المستخدمون والإحصائيات', navVerify: 'طلبات التوثيق',
+          pageTitle: 'دليل التخصصات الطبية',
+          pageSub: 'إضافة أو تعديل أو تفعيل أو حذف التخصصات الطبية مباشرة من قاعدة البيانات.',
+          statTotal: 'إجمالي التخصصات', statActive: 'مفعّل', statInactive: 'غير مفعّل',
+          addTitle: 'إضافة تخصص جديد', labelEn: 'الاسم بالإنجليزية', labelAr: 'الاسم بالعربية',
+          btnAdd: 'إضافة', listTitle: 'جميع التخصصات', editTitle: 'تعديل التخصص',
+          labelActive: 'مفعّل (ظاهر للمستخدمين)', btnCancel: 'إلغاء', btnSave: 'حفظ التعديلات',
+          toggleLabel: 'English'
+        }
+      };
+
+      document.getElementById('langToggleBtn').addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('lang') === 'ar' ? 'en' : 'ar';
+        document.documentElement.setAttribute('lang', next);
+        document.documentElement.setAttribute('dir', next === 'ar' ? 'rtl' : 'ltr');
+        const dict = i18n[next];
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const k = el.getAttribute('data-i18n');
+          if (dict[k]) el.textContent = dict[k];
+        });
+        document.getElementById('langToggleLabel').textContent = dict.toggleLabel;
+      });
+    })();
+  </script>
+
+  <script src="scripts/supabase-config.js"></script>
+  <script type="module" src="scripts/supabase-screen-data.js"></script>
+  <script src="scripts/app.js"></script>
+</body></html>
