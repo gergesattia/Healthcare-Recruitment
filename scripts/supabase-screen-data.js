@@ -2454,9 +2454,8 @@ let supplyDemandChartInstance = null;
 let platformMixChartInstance = null;
 
 async function loadAdminManagement() {
-  const usersContainer = document.getElementById("adminUsers");
   const reportsContainer = document.getElementById("adminReports");
-  if (!usersContainer || !reportsContainer) return;
+  if (!reportsContainer) return;
 
   const [
     usersResult,
@@ -2742,42 +2741,6 @@ async function loadAdminManagement() {
     }
   }
 
-  usersContainer.replaceChildren();
-  if (!allUsers.length) addEmptyMessage(usersContainer, "No user accounts found.");
-  for (const account of allUsers.slice(0, 100)) {
-    const accountRoles = roleMap.get(account.id) || [];
-    const roleLabel = accountRoles.includes("admin") ? "Admin" : accountRoles.includes("employer") ? "Employer" : "Job Seeker";
-    const row = document.createElement("div");
-    row.dataset.userRow = "";
-    row.dataset.role = roleLabel;
-    row.className = "bg-light-surface-container-low rounded p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md";
-    row.append(
-      createText("span", "font-label text-label-lg text-light-on-surface", account.email || account.phone || account.id),
-      createText("span", "font-body text-body-md text-light-on-surface-variant", `${roleLabel} • ${account.status} • Joined ${formatDate(account.created_at)}`),
-    );
-    if (!accountRoles.includes("admin")) {
-      const isSusp = account.status === "suspended";
-      const btn = createText("button", "px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-md text-light-error", isSusp ? "Reactivate" : "Suspend");
-      btn.type = "button";
-      btn.addEventListener("click", async () => {
-        const nextStatus = isSusp ? "active" : "suspended";
-        const { error: uErr } = await supabase.from("users").update({ status: nextStatus }).eq("id", account.id);
-        if (uErr) feedback(uErr.message, true);
-        else {
-          feedback(`User ${nextStatus}.`);
-          await loadAdminManagement();
-        }
-      });
-      row.append(btn);
-    }
-    usersContainer.append(row);
-  }
-  document.getElementById("roleFilter")?.addEventListener("change", (event) => {
-    usersContainer.querySelectorAll("[data-user-row]").forEach((row) => {
-      row.hidden = event.target.value !== "all" && row.dataset.role !== event.target.value;
-    });
-  });
-
   reportsContainer.replaceChildren();
   if (!reportsResult.data.length) addEmptyMessage(reportsContainer, "No open reports.");
   for (const report of reportsResult.data) {
@@ -2807,6 +2770,127 @@ async function loadAdminManagement() {
     card.append(actions);
     reportsContainer.append(card);
   }
+}
+
+/* --------------------------------------------------------------------------
+ * 9b. ADMIN DEDICATED USER ACCOUNTS & ROLE CONTROL
+ * -------------------------------------------------------------------------- */
+async function loadAdminUsers() {
+  const usersContainer = document.getElementById("adminUsers");
+  if (!usersContainer) return;
+
+  const isArabic = document.documentElement.getAttribute("lang") === "ar";
+  const searchInput = document.getElementById("userSearchInput");
+  const roleFilter = document.getElementById("roleFilter");
+  const statusFilter = document.getElementById("statusFilter");
+
+  let allUsers = [];
+  let roleMap = new Map();
+
+  function renderUsers() {
+    const q = (searchInput?.value || "").trim().toLowerCase();
+    const roleVal = roleFilter?.value || "all";
+    const statusVal = statusFilter?.value || "all";
+
+    const filtered = allUsers.filter((account) => {
+      const roles = roleMap.get(account.id) || [];
+      const roleLabel = roles.includes("admin") ? "Admin" : roles.includes("employer") ? "Employer" : "Job Seeker";
+      const hay = `${account.email || ""} ${account.phone || ""} ${account.id}`.toLowerCase();
+      if (q && !hay.includes(q)) return false;
+      if (roleVal !== "all" && roleLabel !== roleVal) return false;
+      if (statusVal !== "all" && account.status !== statusVal) return false;
+      return true;
+    });
+
+    usersContainer.replaceChildren();
+    if (!filtered.length) {
+      addEmptyMessage(usersContainer, isArabic ? "لا توجد حسابات مطابقة." : "No matching user accounts found.");
+      return;
+    }
+
+    for (const account of filtered.slice(0, 200)) {
+      const roles = roleMap.get(account.id) || [];
+      const roleLabel = roles.includes("admin") ? "Admin" : roles.includes("employer") ? "Employer" : "Job Seeker";
+      const row = document.createElement("div");
+      row.className = "bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm";
+
+      const left = document.createElement("div");
+      left.className = "flex flex-col gap-0.5 min-w-0";
+      left.append(
+        createText("span", "font-label text-label-lg text-light-on-surface truncate", account.email || account.phone || account.id),
+        createText("span", "font-body text-body-md text-light-on-surface-variant", `${roleLabel} • ${account.status} • Joined ${formatDate(account.created_at)}`),
+      );
+
+      const right = document.createElement("div");
+      right.className = "flex items-center gap-gutter-xs shrink-0";
+      const statusBadgeClass = account.status === "active"
+        ? "bg-success-container text-on-success-container"
+        : account.status === "suspended"
+          ? "bg-light-error-container text-light-on-error-container"
+          : "bg-warning-container text-on-warning-container";
+      right.append(createText("span", `px-gutter-sm py-1 rounded-full font-label text-label-sm ${statusBadgeClass}`, account.status));
+
+      if (!roles.includes("admin")) {
+        const isSusp = account.status === "suspended";
+        const btn = createText("button", "px-gutter-md py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm text-light-error hover:bg-light-error-container", isSusp ? (isArabic ? "إعادة تفعيل" : "Reactivate") : (isArabic ? "إيقاف" : "Suspend"));
+        btn.type = "button";
+        btn.addEventListener("click", async () => {
+          const nextStatus = isSusp ? "active" : "suspended";
+          const { error: uErr } = await supabase.from("users").update({ status: nextStatus }).eq("id", account.id);
+          if (uErr) feedback(uErr.message, true);
+          else {
+            feedback(isArabic ? `تم تحديث حالة الحساب إلى ${nextStatus}.` : `User ${nextStatus}.`);
+            await refreshUsers();
+          }
+        });
+        right.append(btn);
+      }
+
+      row.append(left, right);
+      usersContainer.append(row);
+    }
+  }
+
+  async function refreshUsers() {
+    const [usersResult, rolesResult] = await Promise.all([
+      supabase.from("users").select("id,email,phone,status,created_at").order("created_at", { ascending: false }).limit(500),
+      supabase.from("user_roles").select("user_id,role:roles(name)"),
+    ]);
+    if (usersResult.error) throw usersResult.error;
+    if (rolesResult.error) throw rolesResult.error;
+
+    allUsers = usersResult.data || [];
+    roleMap = new Map();
+    for (const row of rolesResult.data || []) {
+      if (!roleMap.has(row.user_id)) roleMap.set(row.user_id, []);
+      if (row.role?.name) roleMap.get(row.user_id).push(row.role.name);
+    }
+
+    const setVal = (id, v) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = String(v);
+    };
+    setVal("usersStatTotal", allUsers.length);
+    setVal("usersStatActive", allUsers.filter((u) => u.status === "active").length);
+    setVal("usersStatPending", allUsers.filter((u) => u.status === "pending").length);
+    setVal("usersStatSuspended", allUsers.filter((u) => u.status === "suspended").length);
+    renderUsers();
+  }
+
+  if (searchInput && !searchInput.dataset.bound) {
+    searchInput.dataset.bound = "1";
+    searchInput.addEventListener("input", renderUsers);
+  }
+  if (roleFilter && !roleFilter.dataset.bound) {
+    roleFilter.dataset.bound = "1";
+    roleFilter.addEventListener("change", renderUsers);
+  }
+  if (statusFilter && !statusFilter.dataset.bound) {
+    statusFilter.dataset.bound = "1";
+    statusFilter.addEventListener("change", renderUsers);
+  }
+
+  await refreshUsers();
 }
 
 /* --------------------------------------------------------------------------
@@ -2997,6 +3081,7 @@ async function initialize() {
       "messages.html": ["job_seeker", "employer", "admin"],
       "admin-verification.html": ["admin"],
       "admin-management.html": ["admin"],
+      "admin-users.html": ["admin"],
       "admin-specialties.html": ["admin"],
     };
     const allowedRoles = rolesByPage[page];
@@ -3010,6 +3095,7 @@ async function initialize() {
       else if (page === "messages.html") await loadMessages(user);
       else if (page === "admin-verification.html") await loadAdminVerification();
       else if (page === "admin-management.html") await loadAdminManagement();
+      else if (page === "admin-users.html") await loadAdminUsers();
       else if (page === "admin-specialties.html") await loadAdminSpecialties();
     }
   } catch (error) {

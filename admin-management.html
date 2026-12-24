@@ -185,8 +185,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span id="langToggleLabel" data-design-text-token="label-md">العربية</span>
         </button>
 
-        <a href="admin-specialties.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm sm:px-gutter-md py-gutter-sm rounded border border-light-outline-variant font-label text-label-md sm:text-label-lg text-light-on-surface hover:bg-light-surface-container-low" data-i18n="navSpecialties" data-design-text-token="label-lg">Specialties</a>
-        <a href="admin-verification.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm sm:px-gutter-md py-gutter-sm rounded border border-light-outline-variant font-label text-label-md sm:text-label-lg text-light-on-surface hover:bg-light-surface-container-low" data-i18n="navVerify" data-design-text-token="label-lg">Verification</a>
+        <a href="admin-users.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm sm:px-gutter-md py-gutter-sm rounded border border-light-outline-variant font-label text-label-md sm:text-label-lg text-light-on-surface hover:bg-light-surface-container-low" data-i18n="navUsers" data-design-text-token="label-lg">Users</a>
+        <a href="admin-specialties.html" class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-light-outline-variant font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low" data-i18n="navSpecialties" data-design-text-token="label-lg">Specialties</a>
+        <a href="admin-verification.html" class="hidden md:inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-light-outline-variant font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low" data-i18n="navVerify" data-design-text-token="label-lg">Verification</a>
       </div>
     </div>
   </header>
@@ -286,34 +287,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
     </section>
 
-    <!-- User Accounts Management -->
-    <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
-        <div class="flex flex-col gap-gutter-xs">
-          <h1 class="font-headline text-headline-md text-light-on-surface" data-i18n="usersTitle" data-design-text-token="headline-md">User Accounts &amp; Role Control</h1>
-          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Review account statuses, suspend policy violators, or reactivate verified members.</p>
-        </div>
-        <select id="roleFilter" class="rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">
-          <option value="all">All Roles</option>
-          <option value="Job Seeker">Job Seeker</option>
-          <option value="Employer">Employer</option>
-          <option value="Admin">Admin</option>
-        </select>
-      </div>
-
-      <div id="adminUsers" class="flex flex-col gap-gutter-sm">
-        <p class="font-body text-body-md text-light-on-surface-variant">Loading accounts…</p>
-      </div>
-    </section>
-
     <!-- Reports & Content Moderation -->
     <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
         <h2 class="font-headline text-title-lg text-light-on-surface" data-i18n="reportsTitle" data-design-text-token="title-lg">User Reports &amp; Moderation</h2>
-        <a href="admin-specialties.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-primary hover:bg-light-surface-variant">
-          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">category</span>
-          <span data-i18n="manageSpecsBtn">Manage Specialties Directory</span>
-        </a>
+        <div class="flex flex-wrap gap-gutter-xs">
+          <a href="admin-users.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-primary hover:bg-light-surface-variant">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">manage_accounts</span>
+            <span data-i18n="manageUsersBtn">Manage User Accounts</span>
+          </a>
+          <a href="admin-specialties.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-primary hover:bg-light-surface-variant">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">category</span>
+            <span data-i18n="manageSpecsBtn">Manage Specialties Directory</span>
+          </a>
+        </div>
       </div>
 
       <div id="adminReports" class="flex flex-col gap-gutter-sm">
@@ -327,7 +314,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const i18n = {
         en: {
           brand: 'MedLink Egypt', portalBadge: 'Admin Console',
-          navSpecialties: 'Specialties', navVerify: 'Verification',
+          navUsers: 'Users', navSpecialties: 'Specialties', navVerify: 'Verification',
           statsTitle: 'Platform Statistics', statTotalUsers: 'Total Users', statSeekers: 'Job Seekers',
           statEmployers: 'Employers', statJobs: 'Published Jobs', statApps: 'Applications', statOrgs: 'Organizations',
           statusBreakdownTitle: 'User Account Status', activityTitle: 'Activity Summary',
@@ -335,12 +322,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           chartSupplyDemandSub: 'Live Supabase comparison',
           chartMixTitle: 'Platform Mix',
           insightsTitle: 'Actionable Insights & Ad Recommendations',
-          usersTitle: 'User Accounts & Role Control', reportsTitle: 'User Reports & Moderation',
+          reportsTitle: 'User Reports & Moderation',
+          manageUsersBtn: 'Manage User Accounts',
           manageSpecsBtn: 'Manage Specialties Directory', toggleLabel: 'العربية'
         },
         ar: {
           brand: 'ميدلينك مصر', portalBadge: 'لوحة الإدارة',
-          navSpecialties: 'التخصصات', navVerify: 'التوثيق',
+          navUsers: 'المستخدمون', navSpecialties: 'التخصصات', navVerify: 'التوثيق',
           statsTitle: 'إحصائيات المنصة', statTotalUsers: 'إجمالي المستخدمين', statSeekers: 'باحثون عن عمل',
           statEmployers: 'أصحاب عمل', statJobs: 'وظائف منشورة', statApps: 'طلبات التوظيف', statOrgs: 'المؤسسات الطبية',
           statusBreakdownTitle: 'حالة حسابات المستخدمين', activityTitle: 'ملخص النشاط',
@@ -348,7 +336,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           chartSupplyDemandSub: 'مقارنة حية من Supabase',
           chartMixTitle: 'توزيع المنصة',
           insightsTitle: 'توصيات ذكية لاتخاذ القرار والإعلانات',
-          usersTitle: 'إدارة حسابات المستخدمين والصلاحيات', reportsTitle: 'البلاغات ومراجعة المحتوى',
+          reportsTitle: 'البلاغات ومراجعة المحتوى',
+          manageUsersBtn: 'إدارة حسابات المستخدمين',
           manageSpecsBtn: 'إدارة دليل التخصصات الطبية', toggleLabel: 'English'
         }
       };
