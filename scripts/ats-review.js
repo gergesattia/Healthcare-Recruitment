@@ -21,6 +21,8 @@ const langToggleLabel = document.getElementById("langToggleLabel");
 let currentFilename = "pasted-cv.txt";
 let currentSourceType = "text";
 let currentSession = null;
+let extractedCvText = "";
+let currentStructureMetrics = null;
 
 if (window.pdfjsLib) {
   window.pdfjsLib.GlobalWorkerOptions.workerSrc =
@@ -311,28 +313,143 @@ function renderHistory(rows) {
   });
 }
 
-async function extractTextFromFile(file) {
+function analyzeTextStructure(text) {
+  const clean = String(text || "").trim();
+  const lower = clean.toLowerCase();
+  const words = clean ? clean.split(/\s+/).length : 0;
+  return {
+    word_count: words,
+    has_email: /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i.test(clean),
+    has_phone: /(\+?\d[\d\s\-()]{7,}\d)/.test(clean),
+    has_linkedin: /linkedin\.com/i.test(clean),
+    sections_found: {
+      summary: /\b(summary|objective|profile|about me)\b|ملخص|نبذة|الهدف/i.test(lower),
+      experience: /\b(experience|employment|work history|career)\b|الخبرات|الخبرة العملية|التاريخ الوظيفي/i.test(lower),
+      education: /\b(education|academic|university|degree|b\.?sc|m\.?sc|mbbs|mbbch|md)\b|التعليم|المؤهل|الجامعة/i.test(lower),
+      skills: /\b(skills|competencies|technical skills|tools)\b|المهارات/i.test(lower),
+      certifications: /\b(certifications?|licenses?|certificates?|courses?|training)\b|الشهادات|الدورات|التراخيص/i.test(lower),
+    },
+    measurable_numbers_count: (clean.match(/\b\d+(\.\d+)?\s*(%|\+|k|m|years?|months?|patients?|beds?|cases?|shifts?)?/gi) || []).length,
+  };
+}
+
+function renderStructureBadges(metrics) {
+  const container = document.getElementById("structureBadges");
+  if (!container || !metrics) return;
+  container.replaceChildren();
+  const badges = [];
+  if (metrics.page_count != null) badges.push({ label: `${metrics.page_count} صفحة`, ok: metrics.page_count <= 2 });
+  if (metrics.layout_columns === "multi") badges.push({ label: "أعمدة متعددة ⚠", ok: false });
+  else if (metrics.layout_columns === "single") badges.push({ label: "عمود واحد ✓", ok: true });
+  if (metrics.has_tables) badges.push({ label: "يحتوي جداول ⚠", ok: false });
+  if (metrics.has_images) badges.push({ label: "يحتوي صور ⚠", ok: false });
+  if (metrics.has_header_footer_text) badges.push({ label: "نص بالهيدر/الفوتر ⚠", ok: false });
+  if (metrics.font_count != null) badges.push({ label: `${metrics.font_count} خطوط`, ok: metrics.font_count <= 4 });
+  if (metrics.sections_found?.experience) badges.push({ label: "الخبرات ✓", ok: true });
+  if (metrics.sections_found?.education) badges.push({ label: "التعليم ✓", ok: true });
+  if (metrics.sections_found?.skills) badges.push({ label: "المهارات ✓", ok: true });
+  if (metrics.has_email && metrics.has_phone) badges.push({ label: "التواصل ✓", ok: true });
+
+  badges.forEach((b) => {
+    const cls = b.ok
+      ? "px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm"
+      : "px-gutter-sm py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm";
+    container.append(escapeEl("span", cls, b.label));
+  });
+}
+
+async function extractAndAnalyzeFile(file) {
   const name = (file.name || "").toLowerCase();
   if (name.endsWith(".txt")) {
-    return file.text();
+    const text = (await file.text()).trim();
+    return {
+      text,
+      metrics: {
+        file_type: "txt",
+        has_selectable_text: text.length > 0,
+        ...analyzeTextStructure(text),
+      },
+    };
   }
   if (name.endsWith(".pdf")) {
     if (!window.pdfjsLib) throw new Error("pdf_lib_missing");
     const buffer = await file.arrayBuffer();
     const pdf = await window.pdfjsLib.getDocument({ data: buffer }).promise;
     const pages = [];
+    const fontSet = new Set();
+    let multiColumnPages = 0;
+    let headerFooterItems = 0;
+
     for (let i = 1; i <= pdf.numPages; i += 1) {
       const page = await pdf.getPage(i);
+      const viewport = page.getViewport({ scale: 1 });
       const content = await page.getTextContent();
-      pages.push(content.items.map((item) => item.str).join(" "));
+      const pageText = content.items.map((item) => item.str).join(" ");
+      pages.push(pageText);
+
+      const leftXs = new Set();
+      const rightXs = new Set();
+      for (const item of content.items) {
+        if (!item.str || !item.str.trim()) continue;
+        if (item.fontName) fontSet.add(item.fontName);
+        const x = item.transform?.[4] ?? 0;
+        const y = item.transform?.[5] ?? 0;
+        if (y > viewport.height * 0.92 || y < viewport.height * 0.08) {
+          headerFooterItems += 1;
+        }
+        if (x < viewport.width * 0.42) leftXs.add(Math.round(y / 12));
+        if (x > viewport.width * 0.52) rightXs.add(Math.round(y / 12));
+      }
+      let overlappingRows = 0;
+      for (const rowY of leftXs) {
+        if (rightXs.has(rowY)) overlappingRows += 1;
+      }
+      if (overlappingRows >= 5) multiColumnPages += 1;
     }
-    return pages.join("\n\n").trim();
+
+    const text = pages.join("\n\n").trim();
+    return {
+      text,
+      metrics: {
+        file_type: "pdf",
+        page_count: pdf.numPages,
+        has_selectable_text: text.length >= 30,
+        layout_columns: multiColumnPages > 0 ? "multi" : "single",
+        multi_column_pages: multiColumnPages,
+        font_count: fontSet.size,
+        has_header_footer_text: headerFooterItems >= 2,
+        ...analyzeTextStructure(text),
+      },
+    };
   }
   if (name.endsWith(".docx")) {
     if (!window.mammoth) throw new Error("mammoth_lib_missing");
     const buffer = await file.arrayBuffer();
-    const result = await window.mammoth.extractRawText({ arrayBuffer: buffer });
-    return (result.value || "").trim();
+    const [rawResult, htmlResult] = await Promise.all([
+      window.mammoth.extractRawText({ arrayBuffer: buffer }),
+      window.mammoth.convertToHtml({ arrayBuffer: buffer }),
+    ]);
+    const text = (rawResult.value || "").trim();
+    const html = htmlResult.value || "";
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(html, "text/html");
+    const hasTables = doc.querySelectorAll("table").length > 0;
+    const hasImages = doc.querySelectorAll("img").length > 0;
+    const headingCount = doc.querySelectorAll("h1,h2,h3,h4").length;
+    const listItemCount = doc.querySelectorAll("li").length;
+    return {
+      text,
+      metrics: {
+        file_type: "docx",
+        has_selectable_text: text.length >= 30,
+        has_tables: hasTables,
+        has_images: hasImages,
+        heading_count: headingCount,
+        list_item_count: listItemCount,
+        layout_columns: hasTables ? "multi" : "single",
+        ...analyzeTextStructure(text),
+      },
+    };
   }
   throw new Error("unsupported_format");
 }
@@ -419,27 +536,54 @@ cvFileInput?.addEventListener("change", async () => {
     return;
   }
 
-  extractStatus.textContent = "جاري قراءة الملف...";
+  extractStatus.textContent = "جاري فحص الملف وبنيته...";
   try {
-    const text = await extractTextFromFile(file);
+    const { text, metrics } = await extractAndAnalyzeFile(file);
     if (!text || text.length < 30) {
-      extractStatus.textContent = "لم يتم استخراج نص كافٍ (ربما الملف صورة ممسوحة ضوئيًا). الصق النص يدويًا.";
+      extractedCvText = "";
+      currentStructureMetrics = null;
+      extractStatus.textContent = "الملف يبدو صورة ممسوحة ضوئيًا (لا يحتوي نصًا قابلًا للتحديد). ارفع PDF نصي أو استخدم اللصق اليدوي.";
       return;
     }
-    cvTextInput.value = text;
+    // Keep extracted text in memory only (never dump raw text into visible UI)
+    extractedCvText = text;
+    currentStructureMetrics = metrics;
     currentFilename = file.name;
     currentSourceType = "file";
-    extractStatus.textContent = `تم استخراج ${text.length} حرف ✓`;
+    extractStatus.textContent = "جاهز للتحليل ✓";
+
+    const card = document.getElementById("uploadedFileCard");
+    const nameEl = document.getElementById("uploadedFileName");
+    const metaEl = document.getElementById("uploadedFileMeta");
+    const kb = Math.max(1, Math.round(file.size / 1024));
+    if (nameEl) nameEl.textContent = file.name;
+    if (metaEl) metaEl.textContent = `${kb} KB • ${metrics.word_count || 0} كلمة • تم فحص البنية والمحتوى في الخلفية`;
+    renderStructureBadges(metrics);
+    if (card) card.hidden = false;
+    const pasteDetails = document.getElementById("manualPasteDetails");
+    if (pasteDetails) pasteDetails.open = false;
   } catch (err) {
     console.error("Extract error:", err);
-    extractStatus.textContent = "تعذر قراءة الملف. جرّب ملف PDF/DOCX/TXT آخر أو الصق النص يدويًا.";
+    extractStatus.textContent = "تعذر قراءة الملف. جرّب ملف PDF/DOCX/TXT آخر.";
   }
+});
+
+document.getElementById("removeFileBtn")?.addEventListener("click", () => {
+  cvFileInput.value = "";
+  extractedCvText = "";
+  currentStructureMetrics = null;
+  currentFilename = "pasted-cv.txt";
+  currentSourceType = "text";
+  extractStatus.textContent = "";
+  const card = document.getElementById("uploadedFileCard");
+  if (card) card.hidden = true;
 });
 
 cvTextInput?.addEventListener("input", () => {
   if (!cvFileInput?.files?.length) {
     currentFilename = "pasted-cv.txt";
     currentSourceType = "text";
+    currentStructureMetrics = analyzeTextStructure(cvTextInput.value);
   }
 });
 
@@ -447,18 +591,18 @@ atsForm?.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (!currentSession?.access_token) return;
 
-  const cvText = cvTextInput.value.trim();
+  const cvText = (currentSourceType === "file" ? extractedCvText : cvTextInput.value).trim();
   const jobDescription = jdTextInput.value.trim();
 
   if (cvText.length < 30) {
-    showAlert("يرجى رفع ملف CV أو لصق محتوى السيرة الذاتية أولاً.", "error");
+    showAlert("يرجى رفع ملف CV واضح أو لصق محتوى السيرة الذاتية أولاً.", "error");
     return;
   }
 
   submitReviewBtn.disabled = true;
   let elapsed = 0;
   submitBtnText.textContent = "جاري تحليل الـ CV...";
-  showAlert("جاري تحليل السيرة الذاتية، قد يستغرق الأمر من 10 إلى 30 ثانية...", "info");
+  showAlert("جاري تحليل البنية والمحتوى، قد يستغرق الأمر من 10 إلى 30 ثانية...", "info");
   const timerId = setInterval(() => {
     elapsed += 1;
     submitBtnText.textContent = `جاري التحليل... (${elapsed} ث)`;
@@ -476,6 +620,7 @@ atsForm?.addEventListener("submit", async (event) => {
       },
       body: JSON.stringify({
         cvText,
+        structureMetrics: currentStructureMetrics || analyzeTextStructure(cvText),
         jobDescription,
         filename: currentFilename,
         sourceType: currentSourceType,

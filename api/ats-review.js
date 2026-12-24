@@ -421,7 +421,10 @@ module.exports = async (req, res) => {
     const cvText = String(body.cvText || "").trim();
     const jobDescription = String(body.jobDescription || "").trim().slice(0, MAX_JD_LENGTH);
     const cvFilename = String(body.filename || "pasted-cv.txt").trim().slice(0, 180);
-    const sourceType = body.sourceType === "file" ? "extracted_text_from_file" : "pasted_text";
+    const sourceType = body.sourceType === "file" ? "file_with_structure_metrics" : "pasted_text";
+    const structureMetrics = body.structureMetrics && typeof body.structureMetrics === "object"
+      ? body.structureMetrics
+      : null;
 
     if (cvText.length < 30) {
       return res.status(400).json({
@@ -432,9 +435,13 @@ module.exports = async (req, res) => {
 
     const truncatedCv = cvText.slice(0, MAX_CV_TEXT_LENGTH);
     const userPayload = [
-      `INPUT_SOURCE: ${sourceType} (You only received extracted text, NOT visual layout.)`,
+      `INPUT_SOURCE: ${sourceType}`,
       `CV_FILENAME: ${cvFilename}`,
+      structureMetrics
+        ? `\n<DOCUMENT_STRUCTURE_METRICS>\n${JSON.stringify(structureMetrics)}\n</DOCUMENT_STRUCTURE_METRICS>`
+        : "\n<DOCUMENT_STRUCTURE_METRICS>\n(Not available — only pasted text provided)\n</DOCUMENT_STRUCTURE_METRICS>",
       "",
+      "Evaluate BOTH the structural/layout metrics above (format & structure scores) AND the full content quality (keywords, experience, skills, language).",
       "<CV_DATA>",
       truncatedCv,
       "</CV_DATA>",
