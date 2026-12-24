@@ -110,18 +110,23 @@ function syncHeaderAuth(user, roles = []) {
       ? "employer-dashboard.html"
       : "profile.html";
 
+  const isArabic = document.documentElement.getAttribute("lang") === "ar";
   if (signInBtn) {
     const link = document.createElement("a");
     link.href = dashHref;
     link.className = signInBtn.className.replace("hidden sm:inline-flex", "inline-flex");
-    link.textContent = roles.includes("admin") ? "Admin Console" : roles.includes("employer") ? "Employer Dashboard" : "My Profile";
+    link.textContent = roles.includes("admin")
+      ? (isArabic ? "الإدارة" : "Admin")
+      : roles.includes("employer")
+        ? (isArabic ? "لوحة العمل" : "Dashboard")
+        : (isArabic ? "ملفي" : "Profile");
     signInBtn.replaceWith(link);
   }
   if (regBtn) {
     const out = document.createElement("button");
     out.type = "button";
-    out.className = "inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-surface-variant";
-    out.textContent = "Sign Out";
+    out.className = "inline-flex items-center justify-center px-gutter-sm sm:px-gutter-md py-gutter-sm rounded border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-surface-variant shrink-0";
+    out.textContent = isArabic ? "خروج" : "Sign Out";
     out.addEventListener("click", async () => {
       await supabase.auth.signOut();
       window.location.href = "sign-in.html";
@@ -132,7 +137,7 @@ function syncHeaderAuth(user, roles = []) {
     out.type = "button";
     out.dataset.medlinkSignout = "1";
     out.className = "inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-surface-variant shrink-0";
-    out.textContent = "Sign Out";
+    out.textContent = isArabic ? "خروج" : "Sign Out";
     out.addEventListener("click", async () => {
       await supabase.auth.signOut();
       window.location.href = "sign-in.html";

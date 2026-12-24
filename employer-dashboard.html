@@ -394,8 +394,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
           <div class="flex flex-col gap-gutter-xs">
-            <h1 class="font-headline text-headline-md text-light-on-surface" data-i18n="pageTitle" data-design-text-token="headline-md">Applicants for ICU Specialist Physician</h1>
-            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Maadi Branch • 2 vacancies • 35,000 – 45,000 EGP</p>
+            <h1 class="font-headline text-headline-md text-light-on-surface" data-i18n="pageTitle" data-design-text-token="headline-md">Job Applicants</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Review and manage applications for your published vacancies.</p>
           </div>
           <select id="stageFilter" class="w-full sm:w-auto rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">
             <option value="all">All Stages</option>
@@ -435,13 +435,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const i18n = {
         en: {
           brand: 'MedLink Egypt', portalBadge: 'Employer Portal', btnPublish: 'Publish Vacancy',
-          navATS: 'Applicants & ATS', navTalent: 'Talent Search', navMessages: 'Messages', navJobs: 'Manage Jobs (6)',
-          pageTitle: 'Applicants for ICU Specialist Physician', toggleLabel: 'العربية'
+          navATS: 'Applicants & ATS', navTalent: 'Talent Search', navMessages: 'Messages', navJobs: 'Manage Jobs',
+          pageTitle: 'Job Applicants', toggleLabel: 'العربية'
         },
         ar: {
           brand: 'ميدلينك مصر', portalBadge: 'بوابة أصحاب العمل', btnPublish: 'نشر وظيفة',
-          navATS: 'المتقدمون والترشيح', navTalent: 'البحث عن كفاءات', navMessages: 'الرسائل', navJobs: 'إدارة الوظائف (6)',
-          pageTitle: 'المتقدمون لوظيفة أخصائي عناية مركزة', toggleLabel: 'English'
+          navATS: 'المتقدمون والترشيح', navTalent: 'البحث عن كفاءات', navMessages: 'الرسائل', navJobs: 'إدارة الوظائف',
+          pageTitle: 'المتقدمون للوظائف', toggleLabel: 'English'
         }
       };
       document.getElementById('langToggleBtn').addEventListener('click', () => {
