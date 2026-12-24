@@ -190,7 +190,69 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </div>
   </header>
 
-  <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md sm:px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md sm:px-page-margin py-gutter-lg sm:py-gutter-xl flex flex-col gap-gutter-lg sm:gap-gutter-xl">
+
+    <!-- Platform Statistics Overview -->
+    <section class="flex flex-col gap-gutter-md">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-xs">
+        <h2 class="font-headline text-title-lg text-light-on-surface" data-i18n="statsTitle" data-design-text-token="title-lg">Platform Statistics</h2>
+        <span id="statsUpdatedAt" class="font-label text-label-sm text-light-on-surface-variant">Loading metrics…</span>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-gutter-sm sm:gap-gutter-md">
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+          <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">groups</span>
+          <span id="statTotalUsers" class="font-headline text-headline-md text-light-on-surface tabular-nums">—</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-i18n="statTotalUsers">Total Users</span>
+        </article>
+
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+          <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">medical_information</span>
+          <span id="statSeekers" class="font-headline text-headline-md text-light-on-surface tabular-nums">—</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-i18n="statSeekers">Job Seekers</span>
+        </article>
+
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+          <span class="material-symbols-outlined text-title-lg text-light-secondary" aria-hidden="true">business_center</span>
+          <span id="statEmployers" class="font-headline text-headline-md text-light-on-surface tabular-nums">—</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-i18n="statEmployers">Employers</span>
+        </article>
+
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+          <span class="material-symbols-outlined text-title-lg text-success" aria-hidden="true">work</span>
+          <span id="statPublishedJobs" class="font-headline text-headline-md text-light-on-surface tabular-nums">—</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-i18n="statJobs">Published Jobs</span>
+        </article>
+
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+          <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">assignment_turned_in</span>
+          <span id="statApplications" class="font-headline text-headline-md text-light-on-surface tabular-nums">—</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-i18n="statApps">Applications</span>
+        </article>
+
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+          <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">domain_verification</span>
+          <span id="statOrganizations" class="font-headline text-headline-md text-light-on-surface tabular-nums">—</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-i18n="statOrgs">Organizations</span>
+        </article>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-sm">
+          <h3 class="font-title text-title-md text-light-on-surface" data-i18n="statusBreakdownTitle">User Account Status</h3>
+          <div id="userStatusBars" class="flex flex-col gap-gutter-sm">
+            <p class="font-body text-body-md text-light-on-surface-variant">Loading…</p>
+          </div>
+        </div>
+
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-sm">
+          <h3 class="font-title text-title-md text-light-on-surface" data-i18n="activityTitle">Activity Summary</h3>
+          <div id="activitySummary" class="grid grid-cols-2 gap-gutter-sm">
+            <p class="font-body text-body-md text-light-on-surface-variant col-span-2">Loading…</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- User Accounts Management -->
     <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
@@ -203,6 +265,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <option value="all">All Roles</option>
           <option value="Job Seeker">Job Seeker</option>
           <option value="Employer">Employer</option>
+          <option value="Admin">Admin</option>
         </select>
       </div>
 
@@ -245,11 +308,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const i18n = {
         en: {
           brand: 'MedLink Egypt', portalBadge: 'Admin Console',
+          statsTitle: 'Platform Statistics', statTotalUsers: 'Total Users', statSeekers: 'Job Seekers',
+          statEmployers: 'Employers', statJobs: 'Published Jobs', statApps: 'Applications', statOrgs: 'Organizations',
+          statusBreakdownTitle: 'User Account Status', activityTitle: 'Activity Summary',
           usersTitle: 'User Accounts & Role Control', reportsTitle: 'User Reports & Moderation',
           specTitle: 'Medical Specialties Directory', toggleLabel: 'العربية'
         },
         ar: {
           brand: 'ميدلينك مصر', portalBadge: 'لوحة الإدارة',
+          statsTitle: 'إحصائيات المنصة', statTotalUsers: 'إجمالي المستخدمين', statSeekers: 'باحثون عن عمل',
+          statEmployers: 'أصحاب عمل', statJobs: 'وظائف منشورة', statApps: 'طلبات التوظيف', statOrgs: 'المؤسسات الطبية',
+          statusBreakdownTitle: 'حالة حسابات المستخدمين', activityTitle: 'ملخص النشاط',
           usersTitle: 'إدارة حسابات المستخدمين والصلاحيات', reportsTitle: 'البلاغات ومراجعة المحتوى',
           specTitle: 'دليل التخصصات الطبية', toggleLabel: 'English'
         }

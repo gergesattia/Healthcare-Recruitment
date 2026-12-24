@@ -2456,21 +2456,138 @@ async function loadAdminManagement() {
   const specialtiesContainer = document.getElementById("specList");
   if (!usersContainer || !reportsContainer || !specialtiesContainer) return;
 
-  const [usersResult, rolesResult, reportsResult, specialtiesResult] = await Promise.all([
-    supabase.from("users").select("id,email,phone,status,created_at").order("created_at", { ascending: false }).limit(100),
+  const [
+    usersResult,
+    rolesResult,
+    reportsResult,
+    specialtiesResult,
+    jobsCountResult,
+    appsCountResult,
+    orgsResult,
+  ] = await Promise.all([
+    supabase.from("users").select("id,email,phone,status,created_at").order("created_at", { ascending: false }).limit(500),
     supabase.from("user_roles").select("user_id,role:roles(name)"),
     supabase.from("reports").select("id,target_type,target_id,reason,description,status,created_at").in("status", ["open", "in_review"]).order("created_at", { ascending: false }),
     supabase.from("specialties").select("id,name_en,name_ar,is_active").order("name_en"),
+    supabase.from("jobs").select("id", { count: "exact", head: true }).eq("status", "published"),
+    supabase.from("applications").select("id", { count: "exact", head: true }),
+    supabase.from("organizations").select("id,verification_status"),
   ]);
   if (usersResult.error) throw usersResult.error;
   if (rolesResult.error) throw rolesResult.error;
   if (reportsResult.error) throw reportsResult.error;
   if (specialtiesResult.error) throw specialtiesResult.error;
 
+  const allUsers = usersResult.data || [];
+  const allRoles = rolesResult.data || [];
+  const roleMap = new Map();
+  for (const row of allRoles) {
+    if (!roleMap.has(row.user_id)) roleMap.set(row.user_id, []);
+    if (row.role?.name) roleMap.get(row.user_id).push(row.role.name);
+  }
+
+  let seekersCount = 0;
+  let employersCount = 0;
+  let adminsCount = 0;
+  let activeCount = 0;
+  let pendingCount = 0;
+  let suspendedCount = 0;
+  let newLast7Days = 0;
+  const sevenDaysAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
+
+  for (const u of allUsers) {
+    const r = roleMap.get(u.id) || [];
+    if (r.includes("admin")) adminsCount += 1;
+    else if (r.includes("employer")) employersCount += 1;
+    else seekersCount += 1;
+
+    if (u.status === "active") activeCount += 1;
+    else if (u.status === "pending") pendingCount += 1;
+    else if (u.status === "suspended") suspendedCount += 1;
+
+    if (u.created_at && new Date(u.created_at).getTime() >= sevenDaysAgo) {
+      newLast7Days += 1;
+    }
+  }
+
+  const setText = (id, val) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = String(val);
+  };
+  const totalUsers = allUsers.length;
+  const orgsData = orgsResult.data || [];
+  const approvedOrgs = orgsData.filter((o) => o.verification_status === "approved").length;
+  const activeSpecs = (specialtiesResult.data || []).filter((s) => s.is_active).length;
+
+  setText("statTotalUsers", totalUsers);
+  setText("statSeekers", seekersCount);
+  setText("statEmployers", employersCount);
+  setText("statPublishedJobs", jobsCountResult.count ?? 0);
+  setText("statApplications", appsCountResult.count ?? 0);
+  setText("statOrganizations", orgsData.length);
+
+  const isArabic = document.documentElement.getAttribute("lang") === "ar";
+  const updatedEl = document.getElementById("statsUpdatedAt");
+  if (updatedEl) {
+    const t = new Date().toLocaleTimeString(isArabic ? "ar-EG" : "en-US", { hour: "2-digit", minute: "2-digit" });
+    updatedEl.textContent = isArabic ? `آخر تحديث: ${t}` : `Updated: ${t}`;
+  }
+
+  const barsContainer = document.getElementById("userStatusBars");
+  if (barsContainer) {
+    barsContainer.replaceChildren();
+    const statuses = [
+      { label: isArabic ? "نشط (Active)" : "Active", count: activeCount, color: "#15803D" },
+      { label: isArabic ? "قيد التفعيل (Pending)" : "Pending", count: pendingCount, color: "#D97706" },
+      { label: isArabic ? "موقوف (Suspended)" : "Suspended", count: suspendedCount, color: "#BA1A1A" },
+    ];
+    for (const s of statuses) {
+      const pct = totalUsers > 0 ? Math.round((s.count / totalUsers) * 100) : 0;
+      const item = document.createElement("div");
+      item.className = "flex flex-col gap-1";
+      const top = document.createElement("div");
+      top.className = "flex items-center justify-between font-label text-label-md";
+      top.append(
+        createText("span", "text-light-on-surface", s.label),
+        createText("span", "font-mono text-mono-md text-light-on-surface-variant tabular-nums", `${s.count} (${pct}%)`),
+      );
+      const track = document.createElement("div");
+      track.className = "w-full h-2.5 rounded-full bg-light-surface-container-high overflow-hidden";
+      const fill = document.createElement("div");
+      fill.className = "h-full rounded-full";
+      fill.style.width = `${pct}%`;
+      fill.style.backgroundColor = s.color;
+      track.append(fill);
+      item.append(top, track);
+      barsContainer.append(item);
+    }
+  }
+
+  const activityContainer = document.getElementById("activitySummary");
+  if (activityContainer) {
+    activityContainer.replaceChildren();
+    const tiles = [
+      { label: isArabic ? "مستخدمون جدد (7 أيام)" : "New Users (7d)", value: newLast7Days },
+      { label: isArabic ? "مؤسسات موثقة" : "Verified Orgs", value: approvedOrgs },
+      { label: isArabic ? "بلاغات مفتوحة" : "Open Reports", value: (reportsResult.data || []).length },
+      { label: isArabic ? "تخصصات مفعّلة" : "Active Specialties", value: activeSpecs },
+      { label: isArabic ? "حسابات الإدارة" : "Admins", value: adminsCount },
+    ];
+    for (const tile of tiles) {
+      const box = document.createElement("div");
+      box.className = "bg-light-surface-container-low rounded p-gutter-sm flex flex-col gap-0.5";
+      box.append(
+        createText("span", "font-headline text-title-lg text-light-primary tabular-nums", String(tile.value)),
+        createText("span", "font-label text-label-sm text-light-on-surface-variant", tile.label),
+      );
+      activityContainer.append(box);
+    }
+  }
+
   usersContainer.replaceChildren();
-  if (!usersResult.data.length) addEmptyMessage(usersContainer, "No user accounts found.");
-  for (const account of usersResult.data) {
-    const accountRoles = rolesResult.data.filter((row) => row.user_id === account.id).map((row) => row.role?.name);
+  if (!allUsers.length) addEmptyMessage(usersContainer, "No user accounts found.");
+  for (const account of allUsers.slice(0, 100)) {
+    const accountRoles = roleMap.get(account.id) || [];
     const roleLabel = accountRoles.includes("admin") ? "Admin" : accountRoles.includes("employer") ? "Employer" : "Job Seeker";
     const row = document.createElement("div");
     row.dataset.userRow = "";
